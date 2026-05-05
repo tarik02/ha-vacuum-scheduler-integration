@@ -1,0 +1,39 @@
+name: Lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install Dependencies
+        run: uv sync --locked
+
+      - name: Validate integration
+        run: |
+          uv run python -m compileall custom_components/vacuum_scheduler
+          uv run python - <<'PY'
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(
+              Path("custom_components/vacuum_scheduler/manifest.json").read_text()
+          )
+          assert manifest["domain"] == "vacuum_scheduler"
+          assert manifest["config_flow"] is True
+          print("integration manifest ok")
+          PY

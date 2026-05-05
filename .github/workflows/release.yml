@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install Dependencies
+        run: uv sync --locked
+
+      - name: Bump manifest version
+        run: uv run python scripts/bump_version ${{ github.ref_name }}
+
+      - name: Create zip package
+        working-directory: custom_components/vacuum_scheduler
+        run: zip -r vacuum-scheduler.zip .
+
+      - name: Upload zip to release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: custom_components/vacuum_scheduler/vacuum-scheduler.zip
+          asset_name: vacuum-scheduler.zip
+          tag: ${{ github.ref }}
+          overwrite: true
