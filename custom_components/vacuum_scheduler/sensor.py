@@ -31,7 +31,7 @@ class VacuumSchedulerStatusSensor(SensorEntity):
     def native_value(self) -> str:
         run = self._scheduler.active_run
         if run:
-            return "running"
+            return str(run["status"])
         if self._scheduler.last_skip_reason:
             return "skipped"
         return "idle"

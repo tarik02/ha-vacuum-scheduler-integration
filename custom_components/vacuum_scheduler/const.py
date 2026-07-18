@@ -9,6 +9,7 @@ CONF_VALETUDO_ROBOT_ID: Final = "valetudo_robot_id"
 CONF_ENABLED: Final = "enabled"
 CONF_SCHEDULE: Final = "schedule"
 CONF_ROOMS: Final = "rooms"
+CONF_ROOM_ORDER: Final = "room_order"
 CONF_MISSED_RUN_GRACE_MINUTES: Final = "missed_run_grace_minutes"
 CONF_MOP_AFTER_VACUUM_STRATEGY: Final = "mop_after_vacuum_strategy"
 
@@ -17,6 +18,7 @@ DEFAULT_REPEATS: Final = 1
 DEFAULT_CLEANING_MODE: Final = "vacuum_mop"
 DEFAULT_SUCTION_LEVEL: Final = 2
 DEFAULT_WATER_VOLUME: Final = 2
+DEFAULT_MOP_PASSES: Final = 1
 DEFAULT_MISSED_RUN_GRACE_MINUTES: Final = 180
 DEFAULT_MOP_AFTER_VACUUM_STRATEGY: Final = "per_room"
 
@@ -33,7 +35,7 @@ MOP_AFTER_VACUUM_STRATEGIES: Final = {
 
 DOCKED_STATES: Final = {"docked", "charging"}
 BUSY_STATES: Final = {"cleaning", "paused", "returning"}
-BAD_STATES: Final = {"unavailable", "unknown", "error"}
+BAD_STATES: Final = {"unavailable", "unknown", "error", "errored"}
 
 DEFAULT_SCHEDULE: Final = []
 

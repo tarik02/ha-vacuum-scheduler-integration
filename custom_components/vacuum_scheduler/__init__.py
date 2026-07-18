@@ -22,6 +22,27 @@ from .scheduler import VacuumScheduler
 
 PLATFORMS = ["sensor"]
 
+VACUUM_PLAN_STEP_SCHEMA = vol.Schema(
+    {
+        vol.Required("room_id"): str,
+        vol.Required("kind"): "vacuum",
+        vol.Required("iterations"): vol.All(int, vol.Range(min=1, max=4)),
+        vol.Required("suction_level"): vol.All(int, vol.Range(min=0, max=3)),
+    },
+    extra=vol.PREVENT_EXTRA,
+)
+MOP_PLAN_STEP_SCHEMA = vol.Schema(
+    {
+        vol.Required("room_id"): str,
+        vol.Required("kind"): "mop",
+        vol.Required("water_volume"): vol.All(int, vol.Range(min=1, max=5)),
+    },
+    extra=vol.PREVENT_EXTRA,
+)
+PLAN_STEP_SCHEMA = vol.Any(VACUUM_PLAN_STEP_SCHEMA, MOP_PLAN_STEP_SCHEMA)
+PLAN_STEPS_SCHEMA = vol.All([PLAN_STEP_SCHEMA], vol.Length(min=1))
+RUN_SOURCE_SCHEMA = vol.In({"scheduled", "due", "custom"})
+
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     scheduler = VacuumScheduler(hass, entry)
@@ -247,8 +268,8 @@ def _register_websocket(hass: HomeAssistant) -> None:
             _get_scheduler_payload(msg),
             require_unique=True,
         )
-        result = await scheduler.async_clean_due_rooms(dry_run=msg["dry_run"])
-        connection.send_result(msg["id"], result)
+        await scheduler.async_clean_due_rooms(dry_run=msg["dry_run"])
+        connection.send_result(msg["id"], scheduler.serialize_state())
 
     @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/clean_rooms", vol.Optional("scheduler_id"): str, vol.Required("room_ids"): list, vol.Optional("dry_run", default=False): bool})
     @websocket_api.async_response
@@ -258,8 +279,8 @@ def _register_websocket(hass: HomeAssistant) -> None:
             _get_scheduler_payload(msg),
             require_unique=True,
         )
-        result = await scheduler.async_clean_rooms(msg["room_ids"], dry_run=msg["dry_run"])
-        connection.send_result(msg["id"], result)
+        await scheduler.async_clean_rooms(msg["room_ids"], dry_run=msg["dry_run"])
+        connection.send_result(msg["id"], scheduler.serialize_state())
 
     @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/dismiss_today", vol.Optional("scheduler_id"): str})
     @websocket_api.async_response
@@ -302,32 +323,141 @@ def _register_websocket(hass: HomeAssistant) -> None:
             _get_scheduler_payload(msg),
             require_unique=True,
         )
-        result = await scheduler.async_debug_apply_room_config(msg["room_id"])
-        connection.send_result(msg["id"], result)
+        await scheduler.async_debug_apply_room_config(msg["room_id"])
+        connection.send_result(msg["id"], scheduler.serialize_state())
 
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/skip_task", vol.Optional("scheduler_id"): str, vol.Required("task_id"): str})
+    @websocket_api.websocket_command(
+        {
+            vol.Required("type"): "vacuum_scheduler/preview_plan",
+            vol.Optional("scheduler_id"): str,
+            vol.Required("room_ids"): [str],
+        }
+    )
     @websocket_api.async_response
-    async def ws_skip_task(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    async def ws_preview_plan(
+        hass: HomeAssistant,
+        connection: websocket_api.ActiveConnection,
+        msg: dict[str, Any],
+    ) -> None:
+        steps = await _get_scheduler(
+            hass,
+            _get_scheduler_payload(msg),
+            require_unique=True,
+        ).async_preview_plan(msg["room_ids"])
+        connection.send_result(msg["id"], steps)
+
+    @websocket_api.websocket_command(
+        {
+            vol.Required("type"): "vacuum_scheduler/start_plan",
+            vol.Optional("scheduler_id"): str,
+            vol.Required("source"): RUN_SOURCE_SCHEMA,
+            vol.Required("steps"): PLAN_STEPS_SCHEMA,
+        }
+    )
+    @websocket_api.async_response
+    async def ws_start_plan(
+        hass: HomeAssistant,
+        connection: websocket_api.ActiveConnection,
+        msg: dict[str, Any],
+    ) -> None:
         scheduler = _get_scheduler(
             hass,
             _get_scheduler_payload(msg),
             require_unique=True,
         )
-        result = await scheduler.async_skip_task(msg["task_id"])
-        connection.send_result(msg["id"], result)
+        result = await scheduler.async_start_plan(msg["source"], msg["steps"])
+        if not result["started"]:
+            raise ValueError(f"Could not start plan: {result['reason']}")
+        connection.send_result(msg["id"], scheduler.serialize_state())
 
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/defer_task", vol.Optional("scheduler_id"): str, vol.Required("task_id"): str})
+    @websocket_api.websocket_command(
+        {
+            vol.Required("type"): "vacuum_scheduler/append_steps",
+            vol.Optional("scheduler_id"): str,
+            vol.Required("run_id"): str,
+            vol.Required("steps"): PLAN_STEPS_SCHEMA,
+        }
+    )
     @websocket_api.async_response
-    async def ws_defer_task(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    async def ws_append_steps(
+        hass: HomeAssistant,
+        connection: websocket_api.ActiveConnection,
+        msg: dict[str, Any],
+    ) -> None:
         scheduler = _get_scheduler(
             hass,
             _get_scheduler_payload(msg),
             require_unique=True,
         )
-        result = await scheduler.async_defer_task(msg["task_id"])
-        connection.send_result(msg["id"], result)
+        await scheduler.async_append_steps(msg["run_id"], msg["steps"])
+        connection.send_result(msg["id"], scheduler.serialize_state())
 
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/pause_run", vol.Optional("scheduler_id"): str})
+    @websocket_api.websocket_command(
+        {
+            vol.Required("type"): "vacuum_scheduler/reorder_pending_steps",
+            vol.Optional("scheduler_id"): str,
+            vol.Required("run_id"): str,
+            vol.Required("step_ids"): [str],
+        }
+    )
+    @websocket_api.async_response
+    async def ws_reorder_pending_steps(
+        hass: HomeAssistant,
+        connection: websocket_api.ActiveConnection,
+        msg: dict[str, Any],
+    ) -> None:
+        scheduler = _get_scheduler(
+            hass,
+            _get_scheduler_payload(msg),
+            require_unique=True,
+        )
+        await scheduler.async_reorder_pending_steps(msg["run_id"], msg["step_ids"])
+        connection.send_result(msg["id"], scheduler.serialize_state())
+
+    @websocket_api.websocket_command(
+        {
+            vol.Required("type"): "vacuum_scheduler/remove_pending_step",
+            vol.Optional("scheduler_id"): str,
+            vol.Required("run_id"): str,
+            vol.Required("step_id"): str,
+        }
+    )
+    @websocket_api.async_response
+    async def ws_remove_pending_step(
+        hass: HomeAssistant,
+        connection: websocket_api.ActiveConnection,
+        msg: dict[str, Any],
+    ) -> None:
+        scheduler = _get_scheduler(
+            hass,
+            _get_scheduler_payload(msg),
+            require_unique=True,
+        )
+        await scheduler.async_remove_pending_step(msg["run_id"], msg["step_id"])
+        connection.send_result(msg["id"], scheduler.serialize_state())
+
+    @websocket_api.websocket_command(
+        {
+            vol.Required("type"): "vacuum_scheduler/send_home",
+            vol.Optional("scheduler_id"): str,
+            vol.Required("run_id"): str,
+        }
+    )
+    @websocket_api.async_response
+    async def ws_send_home(
+        hass: HomeAssistant,
+        connection: websocket_api.ActiveConnection,
+        msg: dict[str, Any],
+    ) -> None:
+        scheduler = _get_scheduler(
+            hass,
+            _get_scheduler_payload(msg),
+            require_unique=True,
+        )
+        await scheduler.async_send_home(msg["run_id"])
+        connection.send_result(msg["id"], scheduler.serialize_state())
+
+    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/pause_run", vol.Optional("scheduler_id"): str, vol.Required("run_id"): str})
     @websocket_api.async_response
     async def ws_pause_run(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
         scheduler = _get_scheduler(
@@ -335,10 +465,10 @@ def _register_websocket(hass: HomeAssistant) -> None:
             _get_scheduler_payload(msg),
             require_unique=True,
         )
-        result = await scheduler.async_pause_active_run()
-        connection.send_result(msg["id"], result)
+        await scheduler.async_pause_active_run(msg["run_id"])
+        connection.send_result(msg["id"], scheduler.serialize_state())
 
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/resume_run", vol.Optional("scheduler_id"): str})
+    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/resume_run", vol.Optional("scheduler_id"): str, vol.Required("run_id"): str})
     @websocket_api.async_response
     async def ws_resume_run(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
         scheduler = _get_scheduler(
@@ -346,10 +476,10 @@ def _register_websocket(hass: HomeAssistant) -> None:
             _get_scheduler_payload(msg),
             require_unique=True,
         )
-        result = await scheduler.async_resume_active_run()
-        connection.send_result(msg["id"], result)
+        await scheduler.async_resume_active_run(msg["run_id"])
+        connection.send_result(msg["id"], scheduler.serialize_state())
 
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/cancel_run", vol.Optional("scheduler_id"): str})
+    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/cancel_run", vol.Optional("scheduler_id"): str, vol.Required("run_id"): str})
     @websocket_api.async_response
     async def ws_cancel_run(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
         scheduler = _get_scheduler(
@@ -357,8 +487,8 @@ def _register_websocket(hass: HomeAssistant) -> None:
             _get_scheduler_payload(msg),
             require_unique=True,
         )
-        result = await scheduler.async_cancel_active_run()
-        connection.send_result(msg["id"], result)
+        await scheduler.async_cancel_active_run(msg["run_id"])
+        connection.send_result(msg["id"], scheduler.serialize_state())
 
     websocket_api.async_register_command(hass, ws_list)
     websocket_api.async_register_command(hass, ws_get_state)
@@ -370,8 +500,12 @@ def _register_websocket(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_mark_room_clean)
     websocket_api.async_register_command(hass, ws_skip_rooms_today)
     websocket_api.async_register_command(hass, ws_debug_apply_room_config)
-    websocket_api.async_register_command(hass, ws_skip_task)
-    websocket_api.async_register_command(hass, ws_defer_task)
+    websocket_api.async_register_command(hass, ws_preview_plan)
+    websocket_api.async_register_command(hass, ws_start_plan)
+    websocket_api.async_register_command(hass, ws_append_steps)
+    websocket_api.async_register_command(hass, ws_reorder_pending_steps)
+    websocket_api.async_register_command(hass, ws_remove_pending_step)
+    websocket_api.async_register_command(hass, ws_send_home)
     websocket_api.async_register_command(hass, ws_pause_run)
     websocket_api.async_register_command(hass, ws_resume_run)
     websocket_api.async_register_command(hass, ws_cancel_run)

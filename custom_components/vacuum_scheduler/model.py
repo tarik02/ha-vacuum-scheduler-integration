@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from copy import deepcopy
 from datetime import date, datetime, time, timedelta
 from typing import Any
 
@@ -9,12 +8,14 @@ from .const import (
     CONF_ENABLED,
     CONF_MISSED_RUN_GRACE_MINUTES,
     CONF_MOP_AFTER_VACUUM_STRATEGY,
+    CONF_ROOM_ORDER,
     CONF_ROOMS,
     CONF_SCHEDULE,
     DEFAULT_CLEANING_MODE,
     DEFAULT_FREQUENCY_DAYS,
     DEFAULT_MISSED_RUN_GRACE_MINUTES,
     DEFAULT_MOP_AFTER_VACUUM_STRATEGY,
+    DEFAULT_MOP_PASSES,
     DEFAULT_REPEATS,
     DEFAULT_ROOMS,
     DEFAULT_SCHEDULE,
@@ -24,12 +25,7 @@ from .const import (
     WEEKDAYS,
 )
 
-VALETUDO_MODE_PRESETS = {
-    "vacuum": "vacuum",
-    "mop": "mop",
-    "vacuum_mop": "vacuum_and_mop",
-    "mop_after_vacuum": "vacuum_then_mop",
-}
+VALETUDO_MODE_PRESETS = {"vacuum": "vacuum", "mop": "mop"}
 
 VALETUDO_FAN_PRESETS = {
     0: "low",
@@ -46,16 +42,6 @@ VALETUDO_WATER_PRESETS = {
     5: "max",
 }
 
-TASK_MODE_LABELS = {
-    "vacuum": "Vacuum",
-    "mop": "Mop",
-    "vacuum_mop": "Vacuum + mop",
-    "mop_after_vacuum": "Mop after vacuum",
-}
-
-TERMINAL_TASK_STATUSES = {"done", "skipped", "cancelled", "failed"}
-
-
 def default_room_config(room_id: str, room: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": room_id,
@@ -67,6 +53,7 @@ def default_room_config(room_id: str, room: dict[str, Any]) -> dict[str, Any]:
         "repeats": DEFAULT_REPEATS,
         "suction_level": DEFAULT_SUCTION_LEVEL,
         "water_volume": DEFAULT_WATER_VOLUME,
+        "mop_passes": DEFAULT_MOP_PASSES,
         "last_cleaned": None,
         "skipped_date": None,
     }
@@ -82,6 +69,7 @@ def default_options() -> dict[str, Any]:
             room_id: default_room_config(room_id, room)
             for room_id, room in DEFAULT_ROOMS.items()
         },
+        CONF_ROOM_ORDER: list(DEFAULT_ROOMS),
         "dismissed_dates": [],
     }
 
@@ -108,6 +96,11 @@ def normalize_options(options: dict[str, Any] | None) -> dict[str, Any]:
             value = rooms.get(room_id)
             if isinstance(value, dict):
                 base.update(normalize_room_patch(value))
+
+    normalized[CONF_ROOM_ORDER] = normalize_room_order(
+        options.get(CONF_ROOM_ORDER),
+        normalized[CONF_ROOMS],
+    )
 
     dismissed_dates = options.get("dismissed_dates")
     if isinstance(dismissed_dates, list):
@@ -170,11 +163,29 @@ def normalize_room_patch(data: dict[str, Any]) -> dict[str, Any]:
         patch["suction_level"] = min(3, max(0, int(data["suction_level"])))
     if "water_volume" in data:
         patch["water_volume"] = min(5, max(1, int(data["water_volume"])))
+    if "mop_passes" in data:
+        patch["mop_passes"] = min(2, max(1, int(data["mop_passes"])))
     if "last_cleaned" in data:
         patch["last_cleaned"] = data["last_cleaned"] if data["last_cleaned"] else None
     if "skipped_date" in data:
         patch["skipped_date"] = data["skipped_date"] if data["skipped_date"] else None
     return patch
+
+
+def normalize_room_order(value: Any, rooms: dict[str, dict[str, Any]]) -> list[str]:
+    configured_room_ids = list(rooms)
+    if not isinstance(value, list):
+        return configured_room_ids
+
+    room_order: list[str] = []
+    for room_id in value:
+        normalized_id = str(room_id)
+        if normalized_id in rooms and normalized_id not in room_order:
+            room_order.append(normalized_id)
+    room_order.extend(
+        room_id for room_id in configured_room_ids if room_id not in room_order
+    )
+    return room_order
 
 
 def normalize_time(value: Any, fallback: str) -> str:
@@ -210,8 +221,11 @@ def due_room_ids(options: dict[str, Any], now: datetime) -> list[str]:
     today = now.date()
     return [
         room_id
-        for room_id, room in options[CONF_ROOMS].items()
-        if room.get("enabled", True) and room_due_date(room, today) <= today
+        for room_id in normalize_room_order(
+            options.get(CONF_ROOM_ORDER), options[CONF_ROOMS]
+        )
+        if (room := options[CONF_ROOMS][room_id]).get("enabled", True)
+        and room_due_date(room, today) <= today
         and room.get("skipped_date") != today.isoformat()
     ]
 
@@ -247,121 +261,135 @@ def next_schedule_after(options: dict[str, Any], after: datetime) -> datetime | 
 
     return min(candidates) if candidates else None
 
-def build_task_payload(task: dict[str, Any]) -> dict[str, Any]:
-    cleaning_mode = str(task["cleaning_mode"])
-    return {
-        "segment_ids": [str(task["segment_id"])],
-        "iterations": 1 if cleaning_mode == "mop" else int(task["repeats"]),
-        "mode_preset": VALETUDO_MODE_PRESETS[cleaning_mode],
-        "fan_preset": VALETUDO_FAN_PRESETS[int(task["suction_level"])],
-        "water_preset": VALETUDO_WATER_PRESETS[int(task["water_volume"])],
-    }
-
-
-def build_task_title(task: dict[str, Any]) -> str:
-    return f"{task['room_name']} · {TASK_MODE_LABELS[str(task['cleaning_mode'])]}"
-
-
-def build_run_tasks(
-    rooms: list[dict[str, Any]], mop_after_vacuum_strategy: str
+def compile_plan_steps(
+    options: dict[str, Any], room_ids: list[str] | tuple[str, ...]
 ) -> list[dict[str, Any]]:
-    immediate_tasks: list[dict[str, Any]] = []
-    deferred_mop_tasks: list[dict[str, Any]] = []
+    selected_room_ids: list[str] = []
+    for room_id in room_ids:
+        normalized_id = str(room_id)
+        if normalized_id not in options[CONF_ROOMS]:
+            raise ValueError(f"Unknown room_id: {normalized_id}")
+        if normalized_id not in selected_room_ids:
+            selected_room_ids.append(normalized_id)
 
-    for room in rooms:
-        room_id = str(room["id"])
-        base_task = {
-            "room_id": room_id,
-            "room_name": room["name"],
-            "segment_id": int(room["segment_id"]),
-            "repeats": int(room["repeats"]),
-            "suction_level": int(room["suction_level"]),
-            "water_volume": int(room["water_volume"]),
-        }
-        if room["cleaning_mode"] != "mop_after_vacuum":
-            task = {
-                **base_task,
-                "task_id": f"{room_id}:{room['cleaning_mode']}",
-                "cleaning_mode": str(room["cleaning_mode"]),
-                "finalize_room": True,
-            }
-            immediate_tasks.append({**task, "title": build_task_title(task)})
+    ordered_rooms = [
+        (room_id, options[CONF_ROOMS][room_id]) for room_id in selected_room_ids
+    ]
+    immediate_steps: list[dict[str, Any]] = []
+    deferred_mop_steps: list[dict[str, Any]] = []
+    strategy = options[CONF_MOP_AFTER_VACUUM_STRATEGY]
+
+    for room_id, room in ordered_rooms:
+        cleaning_mode = str(room["cleaning_mode"])
+        if cleaning_mode in {"vacuum", "vacuum_mop", "mop_after_vacuum"}:
+            immediate_steps.append(
+                {
+                    "room_id": room_id,
+                    "kind": "vacuum",
+                    "iterations": int(room["repeats"]),
+                    "suction_level": int(room["suction_level"]),
+                }
+            )
+
+        if cleaning_mode not in {"mop", "vacuum_mop", "mop_after_vacuum"}:
             continue
-
-        vacuum_task = {
-            **base_task,
-            "task_id": f"{room_id}:vacuum",
-            "cleaning_mode": "vacuum",
-            "finalize_room": False,
-        }
-        mop_task = {
-            **base_task,
-            "task_id": f"{room_id}:mop",
-            "cleaning_mode": "mop",
-            "repeats": 1,
-            "finalize_room": True,
-        }
-        immediate_tasks.append({**vacuum_task, "title": build_task_title(vacuum_task)})
-        if mop_after_vacuum_strategy == "after_all":
-            deferred_mop_tasks.append({**mop_task, "title": build_task_title(mop_task)})
-        else:
-            immediate_tasks.append({**mop_task, "title": build_task_title(mop_task)})
-
-    return immediate_tasks + deferred_mop_tasks
-
-
-def build_active_run(
-    tasks: list[dict[str, Any]],
-    *,
-    source: str,
-    requested_room_ids: list[str],
-    started: str,
-) -> dict[str, Any]:
-    timeline_items = []
-    for index, task in enumerate(tasks):
-        item = deepcopy(task)
-        item.update(
+        mop_steps = [
             {
-                "status": "pending",
-                "created_order": index,
-                "deferred_count": 0,
-                "started_at": None,
-                "finished_at": None,
-                "skip_reason": None,
+                "room_id": room_id,
+                "kind": "mop",
+                "water_volume": int(room["water_volume"]),
             }
-        )
-        timeline_items.append(item)
+            for _ in range(int(room["mop_passes"]))
+        ]
+        if (
+            cleaning_mode in {"vacuum_mop", "mop_after_vacuum"}
+            and strategy == "after_all"
+        ):
+            deferred_mop_steps.extend(mop_steps)
+        else:
+            immediate_steps.extend(mop_steps)
 
-    return {
-        "source": source,
-        "started": started,
-        "status": "running",
-        "requested_room_ids": list(requested_room_ids),
-        "timeline_items": timeline_items,
-        "current_task_id": None,
-        "completed_room_ids": [],
-        "last_state": None,
+    return immediate_steps + deferred_mop_steps
+
+
+def validate_plan_steps(
+    steps: list[dict[str, Any]] | tuple[dict[str, Any], ...],
+    rooms: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    normalized_steps: list[dict[str, Any]] = []
+    step_counts: dict[str, dict[str, int]] = {}
+
+    for step in steps:
+        if not isinstance(step, dict):
+            raise ValueError("Plan steps must be objects")
+        room_id = step.get("room_id")
+        kind = step.get("kind")
+        if not isinstance(room_id, str) or room_id not in rooms:
+            raise ValueError(f"Unknown room_id: {room_id}")
+        if kind == "vacuum":
+            if set(step) != {"room_id", "kind", "iterations", "suction_level"}:
+                raise ValueError("Vacuum steps require room_id, kind, iterations, and suction_level")
+            iterations = step["iterations"]
+            suction_level = step["suction_level"]
+            if (
+                not isinstance(iterations, int)
+                or isinstance(iterations, bool)
+                or not 1 <= iterations <= 4
+            ):
+                raise ValueError("Vacuum iterations must be between 1 and 4")
+            if (
+                not isinstance(suction_level, int)
+                or isinstance(suction_level, bool)
+                or not 0 <= suction_level <= 3
+            ):
+                raise ValueError("Vacuum suction_level must be between 0 and 3")
+            normalized_step = {
+                "room_id": room_id,
+                "kind": kind,
+                "iterations": iterations,
+                "suction_level": suction_level,
+            }
+        elif kind == "mop":
+            if set(step) != {"room_id", "kind", "water_volume"}:
+                raise ValueError("Mop steps require room_id, kind, and water_volume")
+            water_volume = step["water_volume"]
+            if (
+                not isinstance(water_volume, int)
+                or isinstance(water_volume, bool)
+                or not 1 <= water_volume <= 5
+            ):
+                raise ValueError("Mop water_volume must be between 1 and 5")
+            normalized_step = {
+                "room_id": room_id,
+                "kind": kind,
+                "water_volume": water_volume,
+            }
+        else:
+            raise ValueError("Plan step kind must be vacuum or mop")
+
+        room_counts = step_counts.setdefault(room_id, {"vacuum": 0, "mop": 0})
+        room_counts[kind] += 1
+        if room_counts["vacuum"] > 1 or room_counts["mop"] > 2:
+            raise ValueError("A run allows at most one vacuum and two mop steps per room")
+        normalized_steps.append(normalized_step)
+
+    return normalized_steps
+
+
+def build_step_payload(step: dict[str, Any]) -> dict[str, Any]:
+    kind = str(step["kind"])
+    payload = {
+        "segment_ids": [str(step["segment_id"])],
+        "iterations": int(step["iterations"]) if kind == "vacuum" else 1,
+        "mode_preset": VALETUDO_MODE_PRESETS[kind],
     }
+    if kind == "vacuum":
+        payload["fan_preset"] = VALETUDO_FAN_PRESETS[int(step["suction_level"])]
+    else:
+        payload["water_preset"] = VALETUDO_WATER_PRESETS[int(step["water_volume"])]
+    return payload
 
 
-def count_room_success_tasks(
-    timeline_items: list[dict[str, Any]], room_id: str
-) -> tuple[int, int]:
-    relevant = [
-        item
-        for item in timeline_items
-        if str(item.get("room_id")) == room_id
-    ]
-    successful = [
-        item
-        for item in relevant
-        if item.get("status") == "done"
-    ]
-    return len(successful), len(relevant)
-
-
-def room_is_fully_completed(
-    timeline_items: list[dict[str, Any]], room_id: str
-) -> bool:
-    successful, total = count_room_success_tasks(timeline_items, room_id)
-    return total > 0 and successful == total
+def room_is_fully_completed(steps: list[dict[str, Any]], room_id: str) -> bool:
+    room_steps = [step for step in steps if str(step.get("room_id")) == room_id]
+    return bool(room_steps) and all(step.get("status") == "done" for step in room_steps)
