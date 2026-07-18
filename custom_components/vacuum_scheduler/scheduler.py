@@ -57,7 +57,12 @@ class VacuumScheduler:
         self.hass = hass
         self.entry = entry
         self.options = normalize_options(dict(entry.options))
-        self.store = Store(hass, 2, f"{DOMAIN}.{entry.entry_id}")
+        self.store = Store(
+            hass,
+            1,
+            f"{DOMAIN}.{entry.entry_id}",
+            minor_version=2,
+        )
         self.active_run: dict[str, Any] | None = None
         self.last_error: str | None = None
         self.last_skip_reason: str | None = None
