@@ -17,7 +17,6 @@ from .const import (
     DEFAULT_MOP_AFTER_VACUUM_STRATEGY,
     DEFAULT_MOP_PASSES,
     DEFAULT_REPEATS,
-    DEFAULT_ROOMS,
     DEFAULT_SCHEDULE,
     DEFAULT_SUCTION_LEVEL,
     DEFAULT_WATER_VOLUME,
@@ -42,11 +41,12 @@ VALETUDO_WATER_PRESETS = {
     5: "max",
 }
 
-def default_room_config(room_id: str, room: dict[str, Any]) -> dict[str, Any]:
+
+def default_room_config(room_id: str, name: str, segment_id: int) -> dict[str, Any]:
     return {
         "id": room_id,
-        "name": room["name"],
-        "segment_id": int(room["segment_id"]),
+        "name": name,
+        "segment_id": segment_id,
         "enabled": True,
         "frequency_days": DEFAULT_FREQUENCY_DAYS,
         "cleaning_mode": DEFAULT_CLEANING_MODE,
@@ -65,11 +65,8 @@ def default_options() -> dict[str, Any]:
         CONF_SCHEDULE: list(DEFAULT_SCHEDULE),
         CONF_MISSED_RUN_GRACE_MINUTES: DEFAULT_MISSED_RUN_GRACE_MINUTES,
         CONF_MOP_AFTER_VACUUM_STRATEGY: DEFAULT_MOP_AFTER_VACUUM_STRATEGY,
-        CONF_ROOMS: {
-            room_id: default_room_config(room_id, room)
-            for room_id, room in DEFAULT_ROOMS.items()
-        },
-        CONF_ROOM_ORDER: list(DEFAULT_ROOMS),
+        CONF_ROOMS: {},
+        CONF_ROOM_ORDER: [],
         "dismissed_dates": [],
     }
 
@@ -92,10 +89,25 @@ def normalize_options(options: dict[str, Any] | None) -> dict[str, Any]:
 
     rooms = options.get(CONF_ROOMS)
     if isinstance(rooms, dict):
-        for room_id, base in normalized[CONF_ROOMS].items():
-            value = rooms.get(room_id)
-            if isinstance(value, dict):
-                base.update(normalize_room_patch(value))
+        for raw_room_id, value in rooms.items():
+            if not isinstance(value, dict):
+                continue
+            room_id = str(raw_room_id)
+            name = value.get("name")
+            segment_id = value.get("segment_id")
+            if not isinstance(name, str) or not name.strip():
+                continue
+            try:
+                normalized_segment_id = int(segment_id)
+            except (TypeError, ValueError):
+                continue
+            room = default_room_config(
+                room_id,
+                name.strip(),
+                normalized_segment_id,
+            )
+            room.update(normalize_room_patch(value))
+            normalized[CONF_ROOMS][room_id] = room
 
     normalized[CONF_ROOM_ORDER] = normalize_room_order(
         options.get(CONF_ROOM_ORDER),

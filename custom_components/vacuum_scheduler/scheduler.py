@@ -11,6 +11,7 @@ from uuid import uuid4
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import Event, HomeAssistant, State, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import entity_registry
 from homeassistant.helpers.event import async_track_state_change_event, async_track_time_interval
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
@@ -32,6 +33,7 @@ from .const import (
 from .model import (
     build_step_payload,
     compile_plan_steps,
+    default_room_config,
     due_room_ids,
     next_schedule_after,
     normalize_options,
@@ -74,6 +76,7 @@ class VacuumScheduler:
         self._unsub: list[Callable[[], None]] = []
         self._run_lock = asyncio.Lock()
         self._valetudo_robot_id: str | None = None
+        self._map_segments_entity: str | None = None
 
     @property
     def vacuum_entity(self) -> str:
@@ -96,6 +99,11 @@ class VacuumScheduler:
             self.last_dry_run = stored.get("last_dry_run")
 
         self._refresh_valetudo_binding()
+        self._map_segments_entity = self._find_map_segments_entity()
+        if self._map_segments_entity is not None:
+            await self._sync_rooms_from_map_segments(
+                self.hass.states.get(self._map_segments_entity)
+            )
         await self._ensure_next_scheduled(dt_util.now())
 
         self._unsub.append(
@@ -116,6 +124,14 @@ class VacuumScheduler:
                 self._handle_vacuum_state_change,
             )
         )
+        if self._map_segments_entity is not None:
+            self._unsub.append(
+                async_track_state_change_event(
+                    self.hass,
+                    [self._map_segments_entity],
+                    self._handle_map_segments_change,
+                )
+            )
 
         self.hass.async_create_task(self.async_maybe_run(dt_util.now()))
         self.hass.async_create_task(self._reconcile_active_run("startup"))
@@ -1015,6 +1031,68 @@ class VacuumScheduler:
 
     def _refresh_valetudo_binding(self) -> None:
         self._valetudo_robot_id = self.valetudo_robot_id
+
+    def _find_map_segments_entity(self) -> str | None:
+        registry = entity_registry.async_get(self.hass)
+        vacuum_entry = registry.async_get(self.vacuum_entity)
+        if vacuum_entry is None or vacuum_entry.device_id is None:
+            return None
+
+        expected_unique_id = f"{self.valetudo_robot_id}_sensor_MapSegments"
+        device_entries = entity_registry.async_entries_for_device(
+            registry,
+            vacuum_entry.device_id,
+        )
+        for entry in device_entries:
+            if entry.domain == "sensor" and entry.unique_id == expected_unique_id:
+                return entry.entity_id
+        return None
+
+    @callback
+    def _handle_map_segments_change(self, event: Event) -> None:
+        self.hass.async_create_task(
+            self._sync_rooms_from_map_segments(event.data.get("new_state"))
+        )
+
+    async def _sync_rooms_from_map_segments(self, state: State | None) -> None:
+        if state is None:
+            return
+
+        segments: dict[str, str] = {}
+        for raw_segment_id, raw_name in state.attributes.items():
+            try:
+                segment_id = int(raw_segment_id)
+            except (TypeError, ValueError):
+                continue
+            if isinstance(raw_name, str) and raw_name:
+                segments[str(segment_id)] = raw_name
+        if not segments:
+            return
+
+        current_rooms = self.options[CONF_ROOMS]
+        rooms: dict[str, dict[str, Any]] = {}
+        for room_id, name in segments.items():
+            room = current_rooms.get(room_id)
+            if room is None:
+                room = default_room_config(room_id, name, int(room_id))
+            else:
+                room = deepcopy(room)
+                room["name"] = name
+                room["segment_id"] = int(room_id)
+            rooms[room_id] = room
+
+        room_order = [
+            room_id
+            for room_id in self.options[CONF_ROOM_ORDER]
+            if room_id in rooms
+        ]
+        room_order.extend(room_id for room_id in rooms if room_id not in room_order)
+        if rooms == current_rooms and room_order == self.options[CONF_ROOM_ORDER]:
+            return
+
+        self.options[CONF_ROOMS] = rooms
+        self.options[CONF_ROOM_ORDER] = room_order
+        await self._save_options()
 
     def _runtime_vacuum_entity(self) -> str:
         return self.vacuum_entity

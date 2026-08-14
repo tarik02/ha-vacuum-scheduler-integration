@@ -49,16 +49,6 @@ WEEKDAYS: Final = (
     "sunday",
 )
 
-DEFAULT_ROOMS: Final = {
-    "3": {"name": "Вітальня", "segment_id": 3},
-    "6": {"name": "Кухня", "segment_id": 6},
-    "9": {"name": "Ванна кімната", "segment_id": 9},
-    "10": {"name": "Коридор", "segment_id": 10},
-    "11": {"name": "Робоча кімната", "segment_id": 11},
-    "16": {"name": "Зал", "segment_id": 16},
-    "18": {"name": "Спальня", "segment_id": 18},
-}
-
 SERVICE_CLEAN_DUE_ROOMS: Final = "clean_due_rooms"
 SERVICE_CLEAN_ROOMS: Final = "clean_rooms"
 SERVICE_DISMISS_TODAY: Final = "dismiss_today"
