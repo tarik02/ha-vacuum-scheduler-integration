@@ -1,25 +1,52 @@
-# vacuum scheduler integration
+# Vacuum Scheduler
 
-This package contains the Home Assistant backend integration used by the card.
+A Home Assistant integration and dashboard card for Valetudo vacuums. Build a queue of
+room vacuuming and mopping steps, reorder pending work and schedule recurring cleaning.
 
-## scope
+## Install with HACS
 
-- integration implementation in `custom_components/vacuum_scheduler/`
-- manifest and config flow metadata in `custom_components/vacuum_scheduler/manifest.json`
-- package config in `pyproject.toml`
+1. Set up Valetudo MQTT discovery in Home Assistant. Check that the vacuum, map segments,
+   battery level and error entities are available.
+2. In HACS, open **Custom repositories** and add
+   `https://github.com/tarik02/ha-vacuum-scheduler-integration` as an **Integration**.
+3. Download a published release and restart Home Assistant.
+4. In **Settings → Devices & services**, add **Vacuum Scheduler** and select the vacuum.
+5. Refresh the browser and add **Vacuum Scheduler Card** to a dashboard.
 
-## local setup
+The release includes the card. The integration registers it automatically. If you previously
+installed the standalone card, remove its old resource from **Settings → Dashboards → Resources**
+and reload the page to avoid loading two versions. Existing cards keep the same type.
 
-From `ha-vacuum-scheduler-integration/`:
+```yaml
+type: custom:vacuum-scheduler-card
+```
 
-- `uv sync`
-- `uv run python -m compileall custom_components/vacuum_scheduler`
+## Interrupted cleaning
 
-## validation
+- A step must reach `cleaning` before an automatic return or docking can complete it.
+  If the robot stays at the dock or idle for 15 seconds after a start command,
+  the queue pauses. **Resume** retries that step.
+- A Valetudo `Low battery` error returns the interrupted step to the queue. Once the robot
+  is docked, reports 100% and has cleared the error, it retries the whole step.
+  **Pause** or **Home** stops the automatic retry. **Cancel** clears the queue.
+- A room is marked clean only after every step for that room is done. **Mark done**
+  can explicitly complete the current step.
 
-The manifest and module layout are validated by `just check-integration` via checks run from the root `justfile`.
+## Development
 
-## deployment
+Python sources live in `custom_components/vacuum_scheduler/`. The Preact card and its
+Storybook examples live in `frontend/`. Use Python 3.14, uv, Node.js 24 and pnpm 10.
 
-- `just deploy-integration` syncs the integration package to `HA_HOST` and `HA_CONFIG_DIR`.
-- defaults are set in the root `justfile` (`HA_HOST=root@homeassistant`, `HA_CONFIG_DIR=/homeassistant`).
+```sh
+uv run --locked --python 3.14 --with homeassistant==2026.12.2 --with pytest python -m pytest tests
+cd frontend
+pnpm install --frozen-lockfile
+pnpm check
+cd ..
+(cd custom_components/vacuum_scheduler && zip -r ../../vacuum-scheduler.zip . -x '*/__pycache__/*' '*.pyc')
+```
+
+The card checks rebuild `custom_components/vacuum_scheduler/www/vacuum-scheduler-card.js`.
+Commit the updated bundle with any frontend changes. For a manual install,
+extract `vacuum-scheduler.zip` into `config/custom_components/vacuum_scheduler/` and restart HA.
+Publishing a GitHub release attaches the HACS zip with the release version and the committed card.

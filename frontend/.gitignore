@@ -1,0 +1,12 @@
+dist-storybook/
+dist/
+node_modules/
+test-results/
+playwright-report/
+coverage/
+artifacts/
+artifacts/ui/
+.vite/
+.DS_Store
+debug-storybook.log
+*.log

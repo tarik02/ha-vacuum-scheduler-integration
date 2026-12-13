@@ -8,6 +8,12 @@
           "vacuum_entity": "Vacuum entity"
         }
       }
+    },
+    "error": {
+      "valetudo_required": "Select a Valetudo vacuum discovered through MQTT."
+    },
+    "abort": {
+      "already_configured": "This vacuum already has a scheduler."
     }
   }
 }

@@ -1,13 +1,17 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.components import websocket_api
+from homeassistant.components import frontend, websocket_api
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.typing import ConfigType
+from homeassistant.loader import async_get_integration
 
 from .const import (
     DOMAIN,
@@ -20,7 +24,10 @@ from .const import (
 )
 from .scheduler import VacuumScheduler
 
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 PLATFORMS = ["sensor"]
+CARD_FILE = "vacuum-scheduler-card.js"
+CARD_URL = f"/{DOMAIN}/{CARD_FILE}"
 
 VACUUM_PLAN_STEP_SCHEMA = vol.Schema(
     {
@@ -42,6 +49,15 @@ MOP_PLAN_STEP_SCHEMA = vol.Schema(
 PLAN_STEP_SCHEMA = vol.Any(VACUUM_PLAN_STEP_SCHEMA, MOP_PLAN_STEP_SCHEMA)
 PLAN_STEPS_SCHEMA = vol.All([PLAN_STEP_SCHEMA], vol.Length(min=1))
 RUN_SOURCE_SCHEMA = vol.In({"scheduled", "due", "custom"})
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Load one card module for all scheduler entries."""
+    integration = await async_get_integration(hass, DOMAIN)
+    card = Path(__file__).parent / "www" / CARD_FILE
+    await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(card))])
+    frontend.add_extra_js_url(hass, f"{CARD_URL}?v={integration.version}")
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -438,6 +454,54 @@ def _register_websocket(hass: HomeAssistant) -> None:
 
     @websocket_api.websocket_command(
         {
+            vol.Required("type"): "vacuum_scheduler/skip_current_step",
+            vol.Optional("scheduler_id"): str,
+            vol.Required("run_id"): str,
+            vol.Required("step_id"): str,
+        }
+    )
+    @websocket_api.async_response
+    async def ws_skip_current_step(
+        hass: HomeAssistant,
+        connection: websocket_api.ActiveConnection,
+        msg: dict[str, Any],
+    ) -> None:
+        scheduler = _get_scheduler(
+            hass,
+            _get_scheduler_payload(msg),
+            require_unique=True,
+        )
+        await scheduler.async_finish_current_step(
+            msg["run_id"], msg["step_id"], "skipped"
+        )
+        connection.send_result(msg["id"], scheduler.serialize_state())
+
+    @websocket_api.websocket_command(
+        {
+            vol.Required("type"): "vacuum_scheduler/mark_current_step_done",
+            vol.Optional("scheduler_id"): str,
+            vol.Required("run_id"): str,
+            vol.Required("step_id"): str,
+        }
+    )
+    @websocket_api.async_response
+    async def ws_mark_current_step_done(
+        hass: HomeAssistant,
+        connection: websocket_api.ActiveConnection,
+        msg: dict[str, Any],
+    ) -> None:
+        scheduler = _get_scheduler(
+            hass,
+            _get_scheduler_payload(msg),
+            require_unique=True,
+        )
+        await scheduler.async_finish_current_step(
+            msg["run_id"], msg["step_id"], "done"
+        )
+        connection.send_result(msg["id"], scheduler.serialize_state())
+
+    @websocket_api.websocket_command(
+        {
             vol.Required("type"): "vacuum_scheduler/send_home",
             vol.Optional("scheduler_id"): str,
             vol.Required("run_id"): str,
@@ -505,6 +569,8 @@ def _register_websocket(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_append_steps)
     websocket_api.async_register_command(hass, ws_reorder_pending_steps)
     websocket_api.async_register_command(hass, ws_remove_pending_step)
+    websocket_api.async_register_command(hass, ws_skip_current_step)
+    websocket_api.async_register_command(hass, ws_mark_current_step_done)
     websocket_api.async_register_command(hass, ws_send_home)
     websocket_api.async_register_command(hass, ws_pause_run)
     websocket_api.async_register_command(hass, ws_resume_run)

@@ -1,11 +1,13 @@
 {
   "domain": "vacuum_scheduler",
   "name": "Vacuum Scheduler",
-  "codeowners": [],
+  "codeowners": ["@tarik02"],
   "config_flow": true,
-  "documentation": "https://www.home-assistant.io/integrations/vacuum/",
+  "dependencies": ["frontend", "http", "mqtt", "websocket_api"],
+  "documentation": "https://github.com/tarik02/ha-vacuum-scheduler-integration",
   "integration_type": "hub",
   "iot_class": "local_push",
+  "issue_tracker": "https://github.com/tarik02/ha-vacuum-scheduler-integration/issues",
   "requirements": [],
   "version": "0.1.0"
 }
