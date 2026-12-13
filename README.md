@@ -35,7 +35,7 @@ type: custom:vacuum-scheduler-card
 ## Development
 
 Python sources live in `custom_components/vacuum_scheduler/`. The Preact card and its
-Storybook examples live in `frontend/`. Use Python 3.14, uv, Node.js 24 and pnpm 10.
+Storybook examples live in `frontend/`. Use Python 3.14, uv, Node.js 24 and pnpm 12.
 
 ```sh
 uv run --locked --python 3.14 --with homeassistant==2026.12.2 --with pytest python -m pytest tests

@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite-plus';
-import preact from '@preact/preset-vite';
+import prefresh from '@prefresh/vite';
 
 export default defineConfig({
   base: '',
-  plugins: [preact()],
+  plugins: process.env.VITEST ? [] : [prefresh()],
+  oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   resolve: {
     alias: {
       react: 'preact/compat',
