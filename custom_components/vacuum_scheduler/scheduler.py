@@ -366,12 +366,17 @@ class VacuumScheduler:
         await self._save_runtime()
 
     async def async_dismiss_today(self) -> None:
-        today = dt_util.now().date().isoformat()
+        now = dt_util.now()
+        today = now.date().isoformat()
         dismissed = list(self.options.get("dismissed_dates", []))
         if today not in dismissed:
             dismissed.append(today)
         self.options["dismissed_dates"] = dismissed[-30:]
         await self._save_options()
+        await self._advance_next_schedule(
+            datetime.combine(now.date(), time.max, tzinfo=now.tzinfo),
+            skip_reason="Schedule skipped for today.",
+        )
 
     async def async_mark_rooms_clean(self, room_ids: list[str] | tuple[str, ...]) -> None:
         cleaned = dt_util.now().isoformat()
@@ -604,6 +609,35 @@ class VacuumScheduler:
 
         await self._reconcile_active_run("step_removed")
 
+    async def async_finish_current_step(
+        self, run_id: str, step_id: str, status: str
+    ) -> None:
+        if status not in {"done", "skipped"}:
+            raise ValueError("Current step status must be done or skipped")
+
+        async with self._run_lock:
+            self._require_active_run(run_id)
+            current_step = self._current_step()
+            if current_step is None or str(current_step["step_id"]) != step_id:
+                raise ValueError("The active cleaning step changed")
+
+            state = self._runtime_vacuum_state()
+            vacuum_state = state.state if state else "unavailable"
+            if (
+                vacuum_state != "returning" and vacuum_state not in DOCKED_STATES
+            ):
+                await self.hass.services.async_call(
+                    "vacuum",
+                    "return_to_base",
+                    {"entity_id": self.vacuum_entity},
+                    blocking=True,
+                )
+            if self.active_run is not None:
+                self.active_run["status"] = "running"
+            await self._finish_current_step(status)
+
+        await self._reconcile_active_run(f"current_step_{status}")
+
     async def async_pause_active_run(self, run_id: str) -> None:
         should_pause_vacuum = False
         async with self._run_lock:
@@ -631,20 +665,60 @@ class VacuumScheduler:
                 blocking=True,
             )
 
+    def _requeue_current_step(self) -> None:
+        step = self._current_step()
+        if self.active_run is None or step is None:
+            return
+        step.update(status="pending", started_at=None, finished_at=None)
+        step.pop("cleaning_confirmed", None)
+        step.pop("payload", None)
+        self.active_run["current_step_id"] = None
+        self.active_run["next_step_not_before"] = None
+
+    def _low_battery(self) -> bool:
+        error = self._related_state(self.vacuum_entity, "sensor", "error")
+        return error is not None and error.state == "Low battery"
+
+    async def _wait_for_charge(self) -> None:
+        if self.active_run is None:
+            return
+        self._requeue_current_step()
+        self.active_run["status"] = "waiting_for_charge"
+        self.last_error = None
+        await self._save_runtime()
+
     async def async_resume_active_run(self, run_id: str) -> None:
-        should_resume_vacuum = False
         async with self._run_lock:
             active_run = self._require_active_run(run_id)
             state = self._runtime_vacuum_state()
             vacuum_state = state.state if state else "unavailable"
+            current_step = self._current_step()
+            if active_run["status"] == "cancel_requested":
+                raise ValueError("Run is being cancelled")
+            if self._low_battery():
+                await self._wait_for_charge()
+                return
             if (
-                self._current_step() is not None
+                current_step is None
+                and self._pending_steps()
+                and vacuum_state in RESUMABLE_VACUUM_STATES
+            ):
+                active_run["status"] = "running"
+                active_run.pop("waiting_for_dock", None)
+                self.last_error = None
+                await self._save_runtime()
+                await self._start_next_step()
+                return
+            if (
+                current_step is not None
                 and vacuum_state in RESUMABLE_VACUUM_STATES
                 and active_run.get("status")
                 not in {"home_requested", "cancel_requested"}
             ):
                 active_run["status"] = "resume_requested"
-                should_resume_vacuum = True
+                await self._save_runtime()
+                await self._restart_current_step(current_step)
+                return
             elif active_run.get("status") in {
                 "paused",
                 "pause_requested",
@@ -655,44 +729,30 @@ class VacuumScheduler:
                 raise ValueError("Run is not resumable")
             await self._save_runtime()
 
-        if should_resume_vacuum:
-            await self.hass.services.async_call(
-                "vacuum",
-                "start",
-                {"entity_id": self.vacuum_entity},
-                blocking=True,
-            )
-        else:
-            await self._reconcile_active_run("manual_resume")
+        await self._reconcile_active_run("manual_resume")
 
     async def async_send_home(self, run_id: str) -> None:
         async with self._run_lock:
             active_run = self._require_active_run(run_id)
-            if active_run.get("status") in {"home_requested", "paused_at_home"}:
+            state = self._runtime_vacuum_state()
+            vacuum_state = state.state if state else "unavailable"
+            if active_run.get("status") == "paused_at_home" or (
+                active_run.get("status") == "home_requested"
+                and vacuum_state not in RESUMABLE_VACUUM_STATES
+            ):
                 raise ValueError("Vacuum is already paused at home or returning home")
 
-            current_step = self._current_step()
-            if current_step is not None:
-                current_step.update(
-                    {
-                        "status": "pending",
-                        "started_at": None,
-                        "finished_at": None,
-                    }
-                )
-                current_step.pop("has_seen_busy", None)
-                current_step.pop("payload", None)
-            active_run["current_step_id"] = None
+            await self.hass.services.async_call(
+                "vacuum",
+                "return_to_base",
+                {"entity_id": self.vacuum_entity},
+                blocking=True,
+            )
+            self._requeue_current_step()
             active_run["status"] = "home_requested"
-            active_run["next_step_not_before"] = None
+            self.last_error = None
             await self._save_runtime()
 
-        await self.hass.services.async_call(
-            "vacuum",
-            "return_to_base",
-            {"entity_id": self.vacuum_entity},
-            blocking=True,
-        )
         await self._reconcile_active_run("send_home")
 
     async def async_cancel_active_run(self, run_id: str) -> None:
@@ -730,15 +790,20 @@ class VacuumScheduler:
 
     @callback
     def _handle_vacuum_state_change(self, event: Event) -> None:
+        old_state = event.data.get("old_state")
         new_state = event.data.get("new_state")
         if new_state is None:
             return
         if self.active_run is not None:
             self.active_run["last_state"] = new_state.state
-        self.hass.async_create_task(self._reconcile_active_run(f"state:{new_state.state}"))
+        previous_state = old_state.state if old_state is not None else "unavailable"
+        self.hass.async_create_task(
+            self._reconcile_active_run(
+                f"state:{previous_state}:{new_state.state}"
+            )
+        )
 
     async def _reconcile_active_run(self, trigger: str) -> None:
-        del trigger
         if not self._has_live_run():
             return
 
@@ -752,56 +817,89 @@ class VacuumScheduler:
             self.active_run["last_state"] = vacuum_state
             run_status = str(self.active_run.get("status", "running"))
             current_step = self._current_step()
+            resume_is_stable = (
+                current_step is not None
+                and current_step.get("cleaning_confirmed") is True
+                and self._start_grace_elapsed(current_step)
+            )
+
+            if current_step is not None and run_status in {
+                "paused",
+                "pause_requested",
+            }:
+                if run_status == "paused" and trigger == "state:paused:cleaning":
+                    await self._restart_current_step(current_step)
+                    return
+                if vacuum_state == "paused":
+                    if run_status != "paused":
+                        self.active_run["status"] = "paused"
+                        self.last_error = None
+                        await self._save_runtime()
+                    return
+                if vacuum_state == "returning" or vacuum_state in READY_STATES:
+                    self._requeue_current_step()
+                    if vacuum_state in DOCKED_STATES:
+                        self.active_run["status"] = "paused_at_home"
+                    elif vacuum_state == "returning":
+                        self.active_run["status"] = "home_requested"
+                    else:
+                        self.active_run["status"] = "paused"
+                    self.last_error = None
+                    await self._save_runtime()
+                    return
+                if run_status == "pause_requested" and vacuum_state in {
+                    "error",
+                    "errored",
+                }:
+                    self.active_run["status"] = "paused"
+                    self.last_error = "Vacuum could not pause. Resolve the error and resume"
+                    await self._save_runtime()
+                    return
 
             if run_status == "home_requested":
                 if vacuum_state in DOCKED_STATES:
                     self.active_run["status"] = "paused_at_home"
+                    self.last_error = None
+                elif vacuum_state in {"error", "errored"}:
+                    self.last_error = (
+                        "Vacuum could not return home. Resume the queue or try Home again"
+                    )
+                elif vacuum_state == "returning":
+                    self.last_error = None
                 await self._save_runtime()
                 return
 
             if run_status == "cancel_requested":
-                if current_step is None and vacuum_state in READY_STATES:
+                if vacuum_state in READY_STATES:
                     await self._finish_active_run("cancelled")
-                    return
-                if (
-                    current_step is not None
-                    and vacuum_state in READY_STATES
-                    and self._step_looks_finished(current_step)
-                ):
-                    await self._finish_active_run("cancelled")
-                    return
-                await self._save_runtime()
                 return
 
+            if run_status == "waiting_for_charge" and self._pending_steps():
+                battery = self._related_state(self.vacuum_entity, "sensor", "battery_level")
+                error = self._related_state(self.vacuum_entity, "sensor", "error")
+                if (
+                    vacuum_state not in DOCKED_STATES
+                    or battery is None
+                    or battery.state != "100"
+                    or error is None
+                    or error.state != "No error"
+                ):
+                    self._notify()
+                    return
+                self.active_run["status"] = "running"
+
             if current_step is not None:
-                if vacuum_state in BUSY_STATES:
-                    if not current_step.get("has_seen_busy"):
-                        current_step["has_seen_busy"] = True
-                        if run_status == "pause_requested" and vacuum_state == "paused":
-                            self.active_run["status"] = "paused"
-                        elif run_status == "resume_requested" and vacuum_state == "cleaning":
-                            self.active_run["status"] = "running"
-                        self.last_error = None
-                        await self._save_runtime()
-                    elif run_status == "pause_requested" and vacuum_state == "paused":
-                        self.active_run["status"] = "paused"
-                        await self._save_runtime()
-                    elif (
-                        run_status == "resume_requested"
-                        and vacuum_state == "cleaning"
-                    ):
-                        self.active_run["status"] = "running"
-                        self.last_error = None
-                        await self._save_runtime()
-                    return
-
                 if run_status in {"paused", "pause_requested"}:
-                    if vacuum_state == "paused":
-                        self.active_run["status"] = "paused"
-                        await self._save_runtime()
                     return
 
-                if vacuum_state == "error":
+                if self._low_battery():
+                    await self._wait_for_charge()
+                    return
+
+                if vacuum_state in {"error", "errored"}:
+                    # An interrupted attempt cannot complete by returning to base.
+                    current_step["cleaning_confirmed"] = False
+                    self.active_run["status"] = "running"
                     self.last_error = (
                         f"Vacuum reported an error during {current_step['room_name']}. "
                         "Waiting for it to recover."
@@ -814,21 +912,54 @@ class VacuumScheduler:
                     await self._save_runtime()
                     return
 
-                if (
-                    vacuum_state in READY_STATES
-                    and self._step_looks_finished(current_step)
-                ):
-                    await self._finish_current_step()
-                    current_step = None
-
-                if current_step is not None:
+                if vacuum_state == "paused":
+                    self.active_run["status"] = "paused"
+                    self.last_error = None
                     await self._save_runtime()
                     return
 
-            if self.active_run is None:
+                confirmed = current_step.get("cleaning_confirmed") is True
+                if vacuum_state == "cleaning":
+                    if not confirmed or self.last_error or run_status == "resume_requested":
+                        current_step["cleaning_confirmed"] = True
+                        if run_status == "resume_requested" and resume_is_stable:
+                            self.active_run["status"] = "running"
+                        self.last_error = None
+                        await self._save_runtime()
+                    return
+
+                if vacuum_state == "returning" or vacuum_state in DOCKED_STATES:
+                    if confirmed and (run_status != "resume_requested" or resume_is_stable):
+                        self.active_run["status"] = "running"
+                        await self._finish_current_step()
+                        return
+
+                # A start command can be accepted by MQTT without the robot moving.
+                # A timeout is a reason to pause, never evidence of completion.
+                if vacuum_state == "returning" or (
+                    vacuum_state in READY_STATES and self._start_grace_elapsed(current_step)
+                ):
+                    self._requeue_current_step()
+                    if vacuum_state == "returning":
+                        self.active_run["status"] = "home_requested"
+                    elif vacuum_state in DOCKED_STATES:
+                        self.active_run["status"] = "paused_at_home"
+                    else:
+                        self.active_run["status"] = "paused"
+                    self.last_error = (
+                        f"Cleaning in {current_step['room_name']} was not confirmed. "
+                        "Resume to retry the step."
+                    )
+                    await self._save_runtime()
                 return
 
             if not self._pending_steps() and self._current_step() is None:
+                if (
+                    self.active_run.get("waiting_for_dock")
+                    and vacuum_state not in DOCKED_STATES
+                ):
+                    await self._save_runtime()
+                    return
                 await self._finish_active_run("completed")
                 return
 
@@ -850,6 +981,13 @@ class VacuumScheduler:
                 await self._save_runtime()
                 return
 
+            if (
+                self.active_run.get("waiting_for_dock")
+                and vacuum_state not in DOCKED_STATES
+            ):
+                await self._save_runtime()
+                return
+
             if vacuum_state in READY_STATES:
                 next_step_not_before = parse_datetime(
                     self.active_run.get("next_step_not_before")
@@ -861,11 +999,10 @@ class VacuumScheduler:
                     await self._save_runtime()
                     return
                 self.active_run["status"] = "running"
+                self.active_run.pop("waiting_for_dock", None)
                 await self._start_next_step()
 
-    def _step_looks_finished(self, step: dict[str, Any]) -> bool:
-        if step.get("has_seen_busy"):
-            return True
+    def _start_grace_elapsed(self, step: dict[str, Any]) -> bool:
         started_at = parse_datetime(step.get("started_at"))
         if started_at is None:
             return False
@@ -890,42 +1027,89 @@ class VacuumScheduler:
         step.update(
             {
                 "started_at": started_at,
-                "has_seen_busy": False,
+                "cleaning_confirmed": False,
                 "payload": payload,
                 "status": "running",
             }
         )
         self.active_run["current_step_id"] = str(step["step_id"])
         self.active_run["next_step_not_before"] = None
+        self.active_run.pop("waiting_for_dock", None)
         self.last_started = started_at
         self.last_error = None
         await self._save_runtime()
 
         try:
-            await self._apply_step_configuration(step, payload)
-            await asyncio.sleep(1)
-            await self._publish_mqtt(
-                "MapSegmentationCapability/clean/set",
-                {
-                    "action": "start_segment_action",
-                    "segment_ids": payload["segment_ids"],
-                    "iterations": payload["iterations"],
-                    "customOrder": True,
-                },
-            )
+            await self._send_step_start(step, payload)
         except (HomeAssistantError, RuntimeError) as err:
             self.last_error = str(err)
             self.last_skip_reason = "mqtt_publish_failed"
             if self.active_run is not None:
                 step["status"] = "pending"
                 step["started_at"] = None
-                step["has_seen_busy"] = False
+                step["cleaning_confirmed"] = False
                 step["payload"] = payload
                 self.active_run["current_step_id"] = None
             await self._save_runtime()
             return
 
         await self._save_runtime()
+
+    async def _restart_current_step(self, step: dict[str, Any]) -> None:
+        if self.active_run is None:
+            return
+
+        payload = build_step_payload(step)
+        started_at = dt_util.now().isoformat()
+        step.update(
+            {
+                "started_at": started_at,
+                "finished_at": None,
+                "cleaning_confirmed": False,
+                "payload": payload,
+                "status": "running",
+            }
+        )
+        self.active_run["current_step_id"] = str(step["step_id"])
+        self.active_run["next_step_not_before"] = None
+        self.active_run["status"] = "resume_requested"
+        self.last_started = started_at
+        self.last_error = None
+        self.last_skip_reason = None
+        await self._save_runtime()
+
+        try:
+            await self._send_step_start(step, payload)
+        except (HomeAssistantError, RuntimeError) as err:
+            self.active_run["status"] = "paused"
+            self.last_error = f"Could not restore the current cleaning step: {err}"
+            self.last_skip_reason = "mqtt_publish_failed"
+            try:
+                await self.hass.services.async_call(
+                    "vacuum",
+                    "pause",
+                    {"entity_id": self.vacuum_entity},
+                    blocking=True,
+                )
+            except HomeAssistantError:
+                pass
+
+        await self._save_runtime()
+
+    async def _send_step_start(
+        self, step: dict[str, Any], payload: dict[str, Any]
+    ) -> None:
+        await self._apply_step_configuration(step, payload)
+        await asyncio.sleep(1)
+        await self._publish_mqtt(
+            "MapSegmentationCapability/clean/set",
+            {
+                "action": "start_segment_action",
+                "segment_ids": payload["segment_ids"],
+                "iterations": payload["iterations"],
+                "customOrder": True,
+            },
+        )
 
     async def _apply_step_configuration(
         self, step: dict[str, Any], payload: dict[str, Any]
@@ -946,7 +1130,7 @@ class VacuumScheduler:
                 str(payload["water_preset"]),
             )
 
-    async def _finish_current_step(self) -> None:
+    async def _finish_current_step(self, status: str = "done") -> None:
         if self.active_run is None:
             return
 
@@ -954,9 +1138,10 @@ class VacuumScheduler:
         if current_step is None:
             return
 
-        current_step["status"] = "done"
+        current_step["status"] = status
         current_step["finished_at"] = dt_util.now().isoformat()
         self.active_run["current_step_id"] = None
+        self.active_run["waiting_for_dock"] = True
         self.active_run["next_step_not_before"] = (
             dt_util.now() + NEXT_STEP_START_DELAY
         ).isoformat()
@@ -1003,6 +1188,7 @@ class VacuumScheduler:
             or not isinstance(started_at, str)
             or status
             not in {
+                "waiting_for_charge",
                 "running",
                 "pause_requested",
                 "paused",
@@ -1027,6 +1213,7 @@ class VacuumScheduler:
             "steps": [step for step in steps if isinstance(step, dict)],
             "last_state": value.get("last_state"),
             "next_step_not_before": value.get("next_step_not_before"),
+            "waiting_for_dock": bool(value.get("waiting_for_dock", False)),
         }
 
     def _refresh_valetudo_binding(self) -> None:
@@ -1160,6 +1347,8 @@ class VacuumScheduler:
             "scheduler_id": self.entry.entry_id,
             "scheduler_name": self.entry.title,
             "enabled": self.options.get(CONF_ENABLED, False),
+            "dismissed_today": today.isoformat()
+            in self.options.get("dismissed_dates", []),
             "schedule": deepcopy(self.options[CONF_SCHEDULE]),
             "missed_run_grace_minutes": self.options[CONF_MISSED_RUN_GRACE_MINUTES],
             "mop_after_vacuum_strategy": self.options[CONF_MOP_AFTER_VACUUM_STRATEGY],
