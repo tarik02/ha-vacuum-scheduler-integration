@@ -1,0 +1,148 @@
+name: Storybook preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: read
+
+# Never interrupt an in-flight upload with a delete for the same Worker.
+concurrency:
+  group: storybook-pr-${{ github.event.number }}
+  cancel-in-progress: false
+
+env:
+  WORKER: ha-vacuum-scheduler-pr-${{ github.event.number }}
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  build:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
+        with:
+          package_json_file: frontend/package.json
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm story:build
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: storybook
+          path: frontend/dist-storybook/
+          if-no-files-found: error
+          retention-days: 1
+
+  # Only publish trusted branches. Never check out PR code in this job.
+  preview:
+    needs: build
+    if: >-
+      always() && !cancelled() &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]' &&
+      (needs.build.result == 'success' || github.event.action == 'closed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: bash
+    permissions:
+      pull-requests: read
+      deployments: write
+    steps:
+      - name: Ignore stale runs after a push, close or reopen
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
+          if [[ "$ACTION" == closed && $(jq -r .state "$RUNNER_TEMP/pr.json") == closed ]]; then
+            echo "operation=delete" >> "$GITHUB_OUTPUT"
+          elif [[ "$ACTION" != closed ]] && jq -e --arg sha "$HEAD_SHA" \
+            '.state == "open" and .head.sha == $sha' "$RUNNER_TEMP/pr.json"; then
+            echo "operation=deploy" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: steps.pr.outputs.operation == 'deploy'
+        with:
+          name: storybook
+          path: site
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        if: steps.pr.outputs.operation
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install Wrangler
+        if: steps.pr.outputs.operation
+        run: npm install --prefix "$RUNNER_TEMP/cli" --no-audit --ignore-scripts wrangler@4.173.1
+      - name: Publish or remove static assets
+        id: worker
+        if: steps.pr.outputs.operation
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          OPERATION: ${{ steps.pr.outputs.operation }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler.jsonl
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the CLOUDFLARE_ACCOUNT_ID repository variable}"
+          : "${CLOUDFLARE_API_TOKEN:?Set the CLOUDFLARE_API_TOKEN repository secret}"
+          wrangler="$RUNNER_TEMP/cli/node_modules/.bin/wrangler"
+          if [[ "$OPERATION" == delete ]]; then
+            # A failed build or a second cleanup can leave no Worker to remove.
+            if ! "$wrangler" delete "$WORKER" --force; then
+              jq -e '.type == "command-failed" and (.code == 10007 or .code == 10090)' \
+                "$WRANGLER_OUTPUT_FILE_PATH"
+            fi
+            exit 0
+          fi
+          cat > wrangler.json <<'JSON'
+          {
+            "compatibility_date": "2026-01-01",
+            "workers_dev": true,
+            "preview_urls": false,
+            "assets": { "directory": "./site" }
+          }
+          JSON
+          "$wrangler" deploy --name "$WORKER" --config wrangler.json
+          url=$(jq -er 'select(.type == "deploy") | .targets[] | select(endswith(".workers.dev"))' \
+            "$WRANGLER_OUTPUT_FILE_PATH")
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 15 \
+            "$url/index.json" | jq -e '.entries | length > 0'
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "[Open Storybook]($url)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Update the PR deployment
+        if: steps.pr.outputs.operation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          URL: ${{ steps.worker.outputs.url }}
+        run: |
+          deployments="repos/$GITHUB_REPOSITORY/deployments"
+          if [[ -z "$URL" ]]; then
+            gh api "$deployments?environment=$WORKER&per_page=1" --jq '.[].id' |
+              while read -r id; do
+                gh api "$deployments/$id/statuses" -f state=inactive --silent
+              done
+            exit 0
+          fi
+          id=$(gh api "$deployments" -f ref="$HEAD_SHA" -f environment="$WORKER" \
+            -F auto_merge=false -F transient_environment=true -F production_environment=false \
+            -F 'required_contexts[]' --jq .id)
+          gh api "$deployments/$id/statuses" -f state=success -f environment_url="$URL" \
+            -f log_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent

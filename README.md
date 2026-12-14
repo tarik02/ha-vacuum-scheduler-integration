@@ -45,6 +45,21 @@ The card follows your Home Assistant language, with Ukrainian and English availa
 - A room is marked clean only after every step for that room is done. **Mark done**
   can explicitly complete the current step.
 
+## Pull request previews
+
+Open **View deployment** on a pull request to try Storybook with simulated vacuum data.
+Each push updates the same public Worker at
+`https://ha-vacuum-scheduler-pr-<number>.<subdomain>.workers.dev`.
+Closing or merging the PR deletes the Worker and marks the GitHub deployment inactive.
+Reopening the PR recreates it. Fork and Dependabot PRs only build the Storybook artifact.
+
+To configure previews in your own repository, enable a workers.dev subdomain and add
+these values under **Settings → Secrets and variables → Actions**.
+
+- Set the repository variable `CLOUDFLARE_ACCOUNT_ID` to the account ID.
+- Set the repository secret `CLOUDFLARE_API_TOKEN` to a token with **Workers Scripts → Edit**
+  scoped to that account. Only the publish and cleanup step receives this token.
+
 ## Development
 
 Python sources live in `custom_components/vacuum_scheduler/`. The Preact card and its
