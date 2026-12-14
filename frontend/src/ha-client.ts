@@ -61,8 +61,16 @@ export async function sendSchedulerCommand<T>(
   if (!connection?.sendMessagePromise) {
     throw new Error('Home Assistant websocket API is unavailable.');
   }
-  return await connection.sendMessagePromise<T>({
-    ...message,
-    ...(schedulerId === undefined ? {} : { scheduler_id: schedulerId }),
-  });
+  try {
+    return await connection.sendMessagePromise<T>({
+      ...message,
+      ...(schedulerId === undefined ? {} : { scheduler_id: schedulerId }),
+    });
+  } catch (error) {
+    // HA rejects failed commands with the WebSocket response's {code, message}.
+    if (error instanceof Object && 'code' in error && 'message' in error) {
+      throw new Error(String(error.message));
+    }
+    throw error;
+  }
 }

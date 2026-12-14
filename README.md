@@ -50,10 +50,11 @@ The card follows your Home Assistant language, with Ukrainian and English availa
 
 ## Pull request previews
 
-Open **View deployment** on a pull request to try Storybook with simulated vacuum data.
-Each push updates the same public Worker at
+The GitHub Actions comment on each PR links to Storybook and shows mobile screenshots
+of the room picker, favorite editor and charging state. Each successful deployment updates
+that comment and the same public Worker at
 `https://ha-vacuum-scheduler-pr-<number>.<subdomain>.workers.dev`.
-Closing or merging the PR deletes the Worker and marks the GitHub deployment inactive.
+Closing or merging removes the screenshots and link, deletes the Worker and marks the deployment inactive.
 Reopening the PR recreates it. Fork and Dependabot PRs only build the Storybook artifact.
 
 To configure previews in your own repository, enable a workers.dev subdomain and add
@@ -76,6 +77,10 @@ pnpm check
 cd ..
 (cd custom_components/vacuum_scheduler && zip -r ../../vacuum-scheduler.zip . -x '*/__pycache__/*' '*.pyc')
 ```
+
+To reproduce the PR screenshots locally, run `pnpm story:build` and
+`node scripts/preview-screenshots.ts` in `frontend/` with Playwright Chromium installed.
+The script uses mock data and writes PNGs to `dist-storybook/screenshots/`.
 
 The card checks rebuild `custom_components/vacuum_scheduler/www/vacuum-scheduler-card.js`.
 Commit the updated bundle with any frontend changes. For a manual install,

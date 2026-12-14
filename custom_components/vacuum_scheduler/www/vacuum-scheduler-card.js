@@ -1325,10 +1325,14 @@ async function gn(e) {
 async function _n(e, t, n) {
 	let r = e?.connection;
 	if (!r?.sendMessagePromise) throw Error("Home Assistant websocket API is unavailable.");
-	return await r.sendMessagePromise({
-		...t,
-		...n === void 0 ? {} : { scheduler_id: n }
-	});
+	try {
+		return await r.sendMessagePromise({
+			...t,
+			...n === void 0 ? {} : { scheduler_id: n }
+		});
+	} catch (e) {
+		throw e instanceof Object && "code" in e && "message" in e ? Error(String(e.message)) : e;
+	}
 }
 // src/state/backends/home-assistant-scheduler-backend.ts
 var vn = (e, t) => t ? e.find((e) => e.scheduler_id === t || e.entity_id === t)?.scheduler_id ?? e[0]?.scheduler_id : e[0]?.scheduler_id, yn = class {

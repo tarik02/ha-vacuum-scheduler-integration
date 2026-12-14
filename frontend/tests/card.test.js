@@ -257,3 +257,42 @@ it('renames a shared plan in place, keeping its settings and blocking conflictin
     card.remove();
   }
 });
+
+it('keeps unsaved changes visible if another phone updated the same favorite', async () => {
+  const previous = {
+    name: 'Ввечері',
+    steps: [{ room_id: 'room-kitchen', kind: 'vacuum', iterations: 2, suction_level: 1 }],
+  };
+  const state = { ...mockState, favorites: [previous] };
+  const sendMessagePromise = vi
+    .fn()
+    .mockRejectedValue({ code: 'invalid_config', message: 'Favorite changed. Reopen it to edit.' });
+  const card = document.createElement('vacuum-scheduler-card');
+  card.setConfig({ type: 'custom:vacuum-scheduler-card' });
+  card.hass = {
+    language: 'uk',
+    states: { 'sensor.vacuum_scheduler': { attributes: state } },
+    connection: { sendMessagePromise },
+  };
+  document.body.append(card);
+  try {
+    const button = (text) =>
+      [...card.querySelectorAll('button')].find((item) => item.textContent.trim() === text);
+    button('Редагувати').click();
+    await vi.waitFor(() =>
+      expect(button('Ввечері').getAttribute('aria-label')).toBe('Редагувати «Ввечері»'),
+    );
+    button('Ввечері').click();
+    await vi.waitFor(() => expect(card.querySelector('input')?.value).toBe('Ввечері'));
+    const field = card.querySelector('input');
+    field.value = 'Вранці';
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    button('Зберегти').click();
+    await vi.waitFor(() =>
+      expect(card.querySelector('[role=alert]')?.textContent).toContain('Сценарій змінився'),
+    );
+    expect(card.querySelector('input').value).toBe('Вранці');
+  } finally {
+    card.remove();
+  }
+});
