@@ -39,6 +39,10 @@ jobs:
       - run: pnpm story:build
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
+      - name: Capture mobile previews
+        run: |
+          pnpm exec playwright install --with-deps --only-shell chromium
+          node scripts/preview-screenshots.ts
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: storybook
@@ -60,7 +64,7 @@ jobs:
       run:
         shell: bash
     permissions:
-      pull-requests: read
+      pull-requests: write
       deployments: write
     steps:
       - name: Ignore stale runs after a push, close or reopen
@@ -146,3 +150,45 @@ jobs:
             -F 'required_contexts[]' --jq .id)
           gh api "$deployments/$id/statuses" -f state=success -f environment_url="$URL" \
             -f log_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
+      - name: Maintain the Storybook comment
+        if: steps.pr.outputs.operation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          URL: ${{ steps.worker.outputs.url }}
+        run: |
+          issues="repos/$GITHUB_REPOSITORY/issues"
+          marker='<!-- vacuum-scheduler-storybook -->'
+          comment=$(gh api --paginate "$issues/$PR/comments?per_page=100" |
+            jq -sr --arg marker "$marker" '
+              [ .[][] | select(.user.login == "github-actions[bot]" and (.body | startswith($marker))) ]
+              | first.id // empty')
+          if [[ -z "$URL" ]]; then
+            if [[ -n "$comment" ]]; then
+              gh api -X PATCH "$issues/comments/$comment" --silent \
+                -f body="$marker"$'\nStorybook preview removed after this PR closed.'
+            fi
+            exit 0
+          fi
+
+          images="$URL/screenshots"
+          for image in rooms favorite charging; do
+            curl --fail --silent --show-error --retry 3 --retry-all-errors --max-time 15 \
+              "$images/$image.png" -o /dev/null
+          done
+          cat > "$RUNNER_TEMP/comment.md" <<EOF
+          $marker
+          ### [Open Storybook]($URL/?path=/story/vacuum-scheduler-card--ukrainian) · \`${HEAD_SHA:0:7}\`
+
+          | Rooms | Edit favorite | Charging |
+          | :---: | :---: | :---: |
+          | ![Rooms]($images/rooms.png?v=$HEAD_SHA) | ![Edit favorite]($images/favorite.png?v=$HEAD_SHA) | ![Charging]($images/charging.png?v=$HEAD_SHA) |
+
+          Full size · [Rooms]($images/rooms.png?v=$HEAD_SHA) · [Editor]($images/favorite.png?v=$HEAD_SHA) · [Charging]($images/charging.png?v=$HEAD_SHA)
+          EOF
+          if [[ -n "$comment" ]]; then
+            gh api -X PATCH "$issues/comments/$comment" --silent -F "body=@$RUNNER_TEMP/comment.md"
+          else
+            gh api -X POST "$issues/$PR/comments" --silent -F "body=@$RUNNER_TEMP/comment.md"
+          fi
