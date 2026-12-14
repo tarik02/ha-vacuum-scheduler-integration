@@ -1441,6 +1441,12 @@ article.ha-vacuum-scheduler-due {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+@container (max-width: 310px) {
+  .ha-vacuum-scheduler-flow-actions .ha-vacuum-scheduler-action-button ha-icon {
+    display: none;
+  }
+}
+
 @container (max-width: 360px) {
   .ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button ha-icon {
     display: none;
