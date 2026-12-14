@@ -28,8 +28,11 @@ settings. **Dry**, **Wet** and **Both** override the mode for this run only. **A
 opens the step editor for reordering, suction, water and passes.
 
 **Save favorite** stores a named copy of the selected steps for everyone using this
-scheduler. Tap a favorite to start it immediately. Remove it in **Settings → Preferences**.
-If a room disappears from the map, the favorite stays disabled until that room returns.
+scheduler. Tap a favorite to start it immediately. To make changes, tap **Edit** beside
+**Favorites** and choose a scenario. The same editor opens from **Save favorite** or
+**Settings → Preferences**. Rename the scenario, edit its steps or add rooms, then tap
+**Save**. Use the trash button to delete it for everyone. Missing rooms block starting a
+favorite until you remove those rooms in the editor or they return to the map.
 Use **Settings → Rooms → Mark as cleaned manually** to record work done by hand.
 
 The card follows your Home Assistant language, with Ukrainian and English available.

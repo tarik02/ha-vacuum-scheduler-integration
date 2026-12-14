@@ -12,7 +12,11 @@ import {
   type NormalizedVacuumSchedulerCardConfig,
 } from '../card-config';
 import { orderVacuumSchedulerRooms } from '../cleaning-plan';
-import type { VacuumSchedulerPlanStep, VacuumSchedulerActiveRun } from '../domain';
+import type {
+  CleaningFavorite,
+  VacuumSchedulerPlanStep,
+  VacuumSchedulerActiveRun,
+} from '../domain';
 import {
   useVacuumSchedulerCardStore,
   useVacuumSchedulerCardStoreSelector,
@@ -27,17 +31,24 @@ import {
 import CleaningPlanSettingsView from './CleaningPlanSettingsView';
 import VacuumStatusSection from './VacuumStatusSection';
 
-type PlanKind = 'append' | 'custom';
+interface FavoriteDraft {
+  name: string;
+  previous?: CleaningFavorite;
+  fromSettings: boolean;
+}
+
+type PlanKind = 'append' | 'custom' | FavoriteDraft;
 type RoomPickerIntent = 'append' | 'plan-add';
 
 type CleaningPlanView =
   | { readonly kind: 'main' }
-  | { readonly kind: 'settings' }
+  | { readonly kind: 'settings'; readonly preferences?: boolean }
   | { readonly kind: 'status' }
   | { readonly intent: RoomPickerIntent; readonly kind: 'room-picker' }
   | { readonly kind: 'plan' }
   | {
       readonly draft: VacuumSchedulerPlanStep;
+      readonly otherMode?: VacuumSchedulerPlanStep;
       readonly draftId: string;
       readonly kind: 'task-settings';
     };
@@ -99,6 +110,7 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
   const [mode, setMode] = useState<QuickMode>('default');
   const [quickRooms, setQuickRooms] = useState<string[]>([]);
   const [selectedRoomIds, setSelectedRoomIds] = useState<string[]>([]);
+  const [deletingFavorite, setDeletingFavorite] = useState(false);
   const [cancelConfirmationOpen, setCancelConfirmationOpen] = useState(false);
   const [dismissedToday, setDismissedToday] = useState(false);
   const [dismissedError, setDismissedError] = useState<string | undefined>();
@@ -111,6 +123,7 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
   useLayoutEffect(() => {
     setView({ kind: 'main' });
     setPlanKind('custom');
+    setDeletingFavorite(false);
     setPlanEntries([]);
     setSelectedRoomIds([]);
     setCancelConfirmationOpen(false);
@@ -269,17 +282,55 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
     });
   };
 
+  const favorite = planKind === 'custom' || planKind === 'append' ? undefined : planKind;
+  const previous = favorite?.previous;
+  const favoriteError =
+    favorite &&
+    schedulerState?.favorites?.some(
+      (item) =>
+        item.name !== previous?.name &&
+        item.name.toLowerCase() === favorite.name.trim().toLowerCase(),
+    )
+      ? t('Favorite already exists')
+      : favorite &&
+          planEntries.some((entry) => !orderedRooms.some((room) => room.id === entry.step.room_id))
+        ? t('Remove unavailable rooms before saving.')
+        : undefined;
+
+  const openFavorite = (
+    steps: VacuumSchedulerPlanStep[],
+    original?: CleaningFavorite,
+    fromSettings = false,
+  ) => {
+    setPlanKind({ name: original?.name ?? '', previous: original, fromSettings });
+    setPlanEntries(createDraftEntries(steps));
+    setView({ kind: 'plan' });
+  };
+
+  const closePlan = () => {
+    setPlanEntries([]);
+    setSelectedRoomIds([]);
+    setPlanKind('custom');
+    setView(favorite?.fromSettings ? { kind: 'settings', preferences: true } : { kind: 'main' });
+  };
+
   const submitPlan = async () => {
     const steps = planEntries.map((entry) => entry.step);
-    const nextState =
+    if (loading || !steps.length) return;
+    if (favorite) {
+      const name = favorite.name.trim();
+      if (!name || favoriteError) return;
+      const result = await actions.updateGlobal({
+        save_favorite: { name, steps, ...(previous && { previous }) },
+      });
+      if (result) closePlan();
+      return;
+    }
+    const result =
       planKind === 'append'
         ? await actions.appendSteps(steps)
-        : await actions.startPlan(planKind, steps);
-    if (nextState) {
-      setPlanEntries([]);
-      setSelectedRoomIds([]);
-      setView({ kind: 'main' });
-    }
+        : await actions.startPlan('custom', steps);
+    if (result) closePlan();
   };
 
   const renderSecondaryView = () => {
@@ -295,7 +346,14 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
       );
     }
     if (view.kind === 'settings') {
-      return <CleaningPlanSettingsView notice={notice} onBack={() => setView({ kind: 'main' })} />;
+      return (
+        <CleaningPlanSettingsView
+          initialTab={view.preferences ? 'preferences' : 'rooms'}
+          onEditFavorite={(item) => openFavorite(item.steps, item, true)}
+          notice={notice}
+          onBack={() => setView({ kind: 'main' })}
+        />
+      );
     }
     if (view.kind === 'room-picker') {
       const currentPlanRoomIds = planEntries.reduce<string[]>(
@@ -331,10 +389,32 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
       );
     }
     if (view.kind === 'task-settings') {
-      const roomName =
-        orderedRooms.find((room) => room.id === view.draft.room_id)?.name ?? view.draft.room_id;
+      const room = orderedRooms.find((item) => item.id === view.draft.room_id);
+      const roomName = room?.name ?? t('Room unavailable');
+
+      const alternateKind = view.draft.kind === 'vacuum' ? 'mop' : 'vacuum';
+      const otherPasses = planEntries.filter(
+        (item) =>
+          item.draftId !== view.draftId &&
+          item.step.room_id === view.draft.room_id &&
+          item.step.kind === alternateKind,
+      );
+      let alternative: VacuumSchedulerPlanStep | undefined;
+      if (room && otherPasses.length < (alternateKind === 'mop' ? 2 : 1)) {
+        alternative =
+          view.otherMode ??
+          (alternateKind === 'mop'
+            ? { room_id: room.id, kind: 'mop', water_volume: room.water_volume }
+            : {
+                room_id: room.id,
+                kind: 'vacuum',
+                iterations: room.repeats,
+                suction_level: room.suction_level,
+              });
+      }
       return (
         <TaskSettingsView
+          alternative={alternative}
           draft={view.draft}
           notice={notice}
           roomName={roomName}
@@ -347,7 +427,13 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
             setView({ kind: 'plan' });
           }}
           onBack={() => setView({ kind: 'plan' })}
-          onChange={(draft) => setView({ ...view, draft })}
+          onChange={(draft) =>
+            setView({
+              ...view,
+              draft,
+              otherMode: draft.kind === view.draft.kind ? view.otherMode : view.draft,
+            })
+          }
         />
       );
     }
@@ -358,16 +444,34 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
           entries={planEntries}
           notice={notice}
           rooms={orderedRooms}
-          submitLabel={planKind === 'append' ? t('Add to queue') : t('Start cleaning')}
-          title={planKind === 'append' ? t('Add to queue') : t('Cleaning plan')}
+          favorite={
+            favorite && {
+              name: favorite.name,
+              error: favoriteError,
+              onChange: (name) => setPlanKind({ ...favorite, name }),
+              onDelete: previous ? () => setDeletingFavorite(true) : undefined,
+            }
+          }
+          submitLabel={
+            favorite ? t('Save') : planKind === 'append' ? t('Add to queue') : t('Start cleaning')
+          }
+          title={
+            favorite
+              ? previous
+                ? t('Edit favorite')
+                : t('New favorite')
+              : planKind === 'append'
+                ? t('Add to queue')
+                : t('Cleaning plan')
+          }
           onAddMopPass={addMopPass}
           onAddRooms={() => {
             setSelectedRoomIds([]);
             setView({ intent: 'plan-add', kind: 'room-picker' });
           }}
           onBack={() => {
-            if (planKind === 'custom') {
-              setView({ kind: 'main' });
+            if (planKind !== 'append') {
+              closePlan();
               return;
             }
             setSelectedRoomIds(
@@ -440,6 +544,7 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
                 busy={loading}
                 onSelect={setQuickRooms}
                 onMode={setMode}
+                onFavorite={openFavorite}
                 onEdit={(steps) => {
                   setPlanEntries(createDraftEntries(steps));
                   setPlanKind('custom');
@@ -489,8 +594,26 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
       ) : (
         renderSecondaryView()
       )}
+      {previous && (
+        <ConfirmationDialog
+          busy={loading}
+          cancelLabel={t('Keep')}
+          confirmLabel={t('Remove')}
+          title={t('Delete favorite?')}
+          description={t('“{name}” will be removed for everyone.', { name: previous.name })}
+          container={cardRef.current}
+          open={deletingFavorite}
+          onOpenChange={setDeletingFavorite}
+          onConfirm={async () => {
+            const result = await actions.updateGlobal({ delete_favorite: previous.name });
+            setDeletingFavorite(false);
+            if (result) closePlan();
+          }}
+        />
+      )}
       <ConfirmationDialog
         busy={loading}
+        cancelLabel={t('Keep cleaning')}
         confirmLabel={t('Cancel cleaning')}
         container={cardRef.current}
         description={t('The current run will stop and pending queue steps will not be cleaned.')}

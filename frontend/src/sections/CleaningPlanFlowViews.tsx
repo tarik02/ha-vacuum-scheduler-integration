@@ -346,6 +346,12 @@ const SortablePlanStepRow = ({
 };
 
 interface PlanReviewViewProps {
+  readonly favorite?: {
+    name: string;
+    onChange: (name: string) => void;
+    onDelete?: () => void;
+    error?: string;
+  };
   readonly busy: boolean;
   readonly entries: readonly CleaningPlanDraftEntry[];
   readonly notice?: ReactNode;
@@ -364,6 +370,7 @@ interface PlanReviewViewProps {
 export const PlanReviewView = ({
   busy,
   entries,
+  favorite,
   notice,
   onAddMopPass,
   onAddRooms,
@@ -382,11 +389,56 @@ export const PlanReviewView = ({
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
   const roomNames = new Map(rooms.map((room) => [room.id, room.name]));
+  const cannotSubmit =
+    busy ||
+    entries.length === 0 ||
+    (favorite && (!favorite.name.trim() || Boolean(favorite.error)));
   const steps = entries.map((entry) => entry.step);
 
   return (
     <div className="ha-vacuum-scheduler-view-frame">
-      <ViewHeader onBack={onBack} title={title} />
+      <ViewHeader
+        onBack={onBack}
+        title={title}
+        actions={
+          favorite?.onDelete && (
+            <button
+              type="button"
+              className="ha-vacuum-scheduler-icon-button ha-vacuum-scheduler-touch-button"
+              aria-label={t('Delete favorite')}
+              disabled={busy}
+              onClick={favorite.onDelete}
+            >
+              <ha-icon icon="mdi:trash-can-outline"></ha-icon>
+            </button>
+          )
+        }
+      />
+      {favorite && (
+        <div className="ha-vacuum-scheduler-favorite">
+          <label>
+            {t('Favorite name')}
+            <input
+              type="text"
+              maxLength={60}
+              value={favorite.name}
+              placeholder={t('After dinner')}
+              disabled={busy}
+              onInput={(event) => favorite.onChange(event.currentTarget.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && !event.nativeEvent.isComposing && !cannotSubmit) {
+                  onSubmit();
+                }
+              }}
+            />
+          </label>
+          {favorite.error ? (
+            <p role="alert">{favorite.error}</p>
+          ) : (
+            <p>{t('Shared with everyone using this scheduler.')}</p>
+          )}
+        </div>
+      )}
       <div className="ha-vacuum-scheduler-view-scroll">
         {notice}
         {entries.length === 0 ? (
@@ -436,7 +488,7 @@ export const PlanReviewView = ({
                           ? mopPassNumber(steps, index, entry.step.room_id)
                           : 0
                       }
-                      roomName={roomNames.get(entry.step.room_id) ?? entry.step.room_id}
+                      roomName={roomNames.get(entry.step.room_id) ?? t('Room unavailable')}
                       onAddMopPass={() => onAddMopPass(entry.draftId)}
                       onEdit={() => onEdit(entry)}
                       onRemove={() => onRemove(entry.draftId)}
@@ -455,10 +507,11 @@ export const PlanReviewView = ({
         </button>
         <button
           className="ha-vacuum-scheduler-action-button ha-vacuum-scheduler-primary-action"
-          disabled={busy || entries.length === 0}
+          disabled={cannotSubmit}
           type="button"
           onClick={onSubmit}
         >
+          {favorite && <ha-icon icon="mdi:star-outline"></ha-icon>}
           {submitLabel}
         </button>
       </div>
@@ -467,6 +520,7 @@ export const PlanReviewView = ({
 };
 
 interface TaskSettingsViewProps {
+  readonly alternative?: VacuumSchedulerPlanStep;
   readonly draft: VacuumSchedulerPlanStep;
   readonly notice?: ReactNode;
   readonly onApply: () => void;
@@ -476,6 +530,7 @@ interface TaskSettingsViewProps {
 }
 
 export const TaskSettingsView = ({
+  alternative,
   draft,
   notice,
   onApply,
@@ -493,6 +548,22 @@ export const TaskSettingsView = ({
       <div className="ha-vacuum-scheduler-view-scroll">
         {notice}
         <div className="ha-vacuum-scheduler-plan-editor">
+          {alternative && (
+            <div className="ha-vacuum-scheduler-compact-field">
+              <span className="ha-vacuum-scheduler-control-label">{t('Mode')}</span>
+              <SegmentedControl
+                ariaLabel={t('Cleaning mode')}
+                value={draft.kind}
+                options={[
+                  { content: t('Dry'), value: 'vacuum' },
+                  { content: t('Wet'), value: 'mop' },
+                ]}
+                onChange={(value) => {
+                  if (value === alternative.kind) onChange(alternative);
+                }}
+              />
+            </div>
+          )}
           {draft.kind === 'vacuum' ? (
             <>
               <div className="ha-vacuum-scheduler-compact-field">

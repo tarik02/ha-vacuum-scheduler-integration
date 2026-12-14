@@ -169,11 +169,11 @@ function E(e, t, n, r, i) {
 		__e: null,
 		__c: null,
 		constructor: Se,
-		__v: i || ++fe,
+		__v: i || ++pe,
 		__i: -1,
 		__u: 0
 	};
-	return !i && H.vnode && H.vnode(a), a;
+	return !i && V.vnode && V.vnode(a), a;
 }
 function D() {
 	return { current: null };
@@ -192,15 +192,15 @@ function A(e, t) {
 	return e.__ && A(e.__, e.__i + 1);
 }
 function j(e) {
-	(8 & e.__g || (e.__g |= 8, pe.push(e), he++)) && me == H.debounceRendering || ((me = H.debounceRendering) || queueMicrotask)(M);
+	(8 & e.__g || (e.__g |= 8, me.push(e), he++)) && H == V.debounceRendering || ((H = V.debounceRendering) || queueMicrotask)(M);
 }
 function M() {
 	try {
-		for (var e, t, n, r, i, a, o, s = 1; pe.length;) if (H.__k && H.__k(), pe.length > s && pe.sort(ge), e = pe.shift(), s = pe.length, e && 8 & e.__g && (i = e.__P) && (r = (t = e.__v).__e, a = [], o = [], (n = Oe({ constructor: Se }, t)).__v = t.__v + 1, H.vnode && H.vnode(n), ne(i, n, t, e.__n, i.namespaceURI, 32 & t.__u ? [r] : null, a, r || A(t), 32 & t.__u, o), n.__v = t.__v, n.__.__k[n.__i] = n, ie(a, n, o), t.__ = t.__e = null, n.__e != r)) for (; (n = n.__) && n.__c && !n.props.__P;) n.__e = null, n.__k.some(function(e) {
+		for (var e, t, n, r, i, a, o, s = 1; me.length;) if (V.__k && V.__k(), me.length > s && me.sort(ge), e = me.shift(), s = me.length, e && 8 & e.__g && (i = e.__P) && (r = (t = e.__v).__e, a = [], o = [], (n = Oe({ constructor: Se }, t)).__v = t.__v + 1, V.vnode && V.vnode(n), ne(i, n, t, e.__n, i.namespaceURI, 32 & t.__u ? [r] : null, a, r || A(t), 32 & t.__u, o), n.__v = t.__v, n.__.__k[n.__i] = n, ie(a, n, o), t.__ = t.__e = null, n.__e != r)) for (; (n = n.__) && n.__c && !n.props.__P;) n.__e = null, n.__k.some(function(e) {
 			return e && (n.__e = e.__e);
 		});
 	} finally {
-		(he = pe.length) && (me || queueMicrotask)(M);
+		(he = me.length) && (H || queueMicrotask)(M);
 	}
 }
 function N(e, t, n, r, i, a, o, s, c, l, u) {
@@ -274,14 +274,14 @@ function R(e) {
 		if (n) {
 			if (n = n[e], t[_e] == null) t[_e] = ye++;
 			else if (t[_e] < this.__a[e]) return;
-			return n(H.event ? H.event(t) : t);
+			return n(V.event ? V.event(t) : t);
 		}
 	};
 }
 function ne(e, t, n, r, i, a, o, s, c, l) {
 	var u, d, f, p, m, h, g, _, v, y, b, x, S, w, T, E, D, j, M = t.type;
 	if (t.constructor !== Se) return null;
-	128 & n.__u && (c = 32 & n.__u, u = n.__c.__z) && (t.__u |= c, d = a = [], u.nodeType == 8 ? s = z(u, a) : a.push(u), s = a[0] || s), (u = H.__b) && u(t);
+	128 & n.__u && (c = 32 & n.__u, u = n.__c.__z) && (t.__u |= c, d = a = [], u.nodeType == 8 ? s = z(u, a) : a.push(u), s = a[0] || s), (u = V.__b) && u(t);
 	e: if (typeof M == "function") {
 		f = o.length;
 		try {
@@ -296,7 +296,7 @@ function ne(e, t, n, r, i, a, o, s, c, l) {
 					p.componentDidUpdate(m, h, g);
 				});
 			} else v && !M.getDerivedStateFromProps && p.componentWillMount && p.componentWillMount(), v && p.componentDidMount && p.__h.push(p.componentDidMount);
-			p.context = b, p.props = _, p.__P = e, p.__g &= -5, x = H.__r, S = v ? 1 : 25;
+			p.context = b, p.props = _, p.__P = e, p.__g &= -5, x = V.__r, S = v ? 1 : 25;
 			do
 				p.__g &= -9, x && x(t), u = p.render(p.props, p.state = p.__s, p.context);
 			while (8 & p.__g && --S);
@@ -326,10 +326,10 @@ function ne(e, t, n, r, i, a, o, s, c, l) {
 			} else t.__e = n.__e;
 			t.__k ||= n.__k || [], t.__k.some(function(e) {
 				e && (e.__ = t);
-			}), e && e.then || re(t), (u = n.__c) && u.__v != t && ((t.__c = u).__v = t), H.__e(e, t, n);
+			}), e && e.then || re(t), (u = n.__c) && u.__v != t && ((t.__c = u).__v = t), V.__e(e, t, n);
 		}
 	} else s = t.__e = ae(n.__e, t, n, r, i, a, o, c, l, e);
-	return (u = H.diffed) && u(t), s;
+	return (u = V.diffed) && u(t), s;
 }
 function z(e, t) {
 	if (e && e.nodeType == 8 && e.data.startsWith("$s")) for (var n = 1; e = e.nextSibling;) {
@@ -345,13 +345,13 @@ function re(e) {
 }
 function ie(e, t, n) {
 	for (var r = 0; r < n.length;) B(n[r++], n[r++], n[r++]);
-	H.__c && H.__c(t, e), e.some(function(t) {
+	V.__c && V.__c(t, e), e.some(function(t) {
 		try {
 			e = t.__h, t.__h = [], e.some(function(e) {
 				e.call(t);
 			});
 		} catch (e) {
-			H.__e(e, t.__v);
+			V.__e(e, t.__v);
 		}
 	});
 }
@@ -365,7 +365,7 @@ function ae(e, t, n, r, i, a, o, s, c, l) {
 	}
 	if (!e) {
 		if (_ = l.ownerDocument || document, !b) return _.createTextNode(y);
-		e = _.createElementNS(i, b, y.is ? y : l), s &&= (H.__m && H.__m(t, a), !1), a = null;
+		e = _.createElementNS(i, b, y.is ? y : l), s &&= (V.__m && V.__m(t, a), !1), a = null;
 	}
 	if (b) {
 		if (l = b == "template" && e.content || e, a = b == "textarea" && y.defaultValue != null ? null : a && De.call(l.childNodes), !s && a) for (v = {}, u = 0; u < e.attributes.length; u++) v[(m = e.attributes[u]).name] = m.value;
@@ -379,16 +379,16 @@ function B(e, t, n, r) {
 	try {
 		typeof e == "function" ? t ? t.__x = e(t) || 1 : (r &&= r.__c || r.__e) && (t = r.__x) && (r.__x = null, typeof t == "function" ? t() : e(null)) : e.current = t;
 	} catch (e) {
-		H.__e(e, n);
+		V.__e(e, n);
 	}
 }
 function oe(e, t, n) {
 	var r, i, a, o;
-	if (H.unmount && H.unmount(e), !(r = e.ref) || r.current && r.current != e.__e || B(r, null, t, e), r = e.__c) {
+	if (V.unmount && V.unmount(e), !(r = e.ref) || r.current && r.current != e.__e || B(r, null, t, e), r = e.__c) {
 		if (r.componentWillUnmount) try {
 			r.componentWillUnmount();
 		} catch (e) {
-			H.__e(e, t);
+			V.__e(e, t);
 		}
 		r.__P = r.__n = null;
 	}
@@ -400,12 +400,12 @@ function se(e, t, n) {
 }
 function ce(e, t) {
 	var n, r, i, a;
-	H.__ && H.__(e, t), t.nodeType == 9 && (t = t.documentElement), r = (n = e && 32 & e.__u) ? null : t.__k, t.__k = E(O, { children: [e] }), i = [], a = [], ne(t, t.__k, r || Ce, Ce, t.namespaceURI, r ? null : t.firstChild ? De.call(t.childNodes) : null, i, r ? r.__e : t.firstChild, n, a), ie(i, t.__k, a), t.__k.props.children = null;
+	V.__ && V.__(e, t), t.nodeType == 9 && (t = t.documentElement), r = (n = e && 32 & e.__u) ? null : t.__k, t.__k = E(O, { children: [e] }), i = [], a = [], ne(t, t.__k, r || Ce, Ce, t.namespaceURI, r ? null : t.firstChild ? De.call(t.childNodes) : null, i, r ? r.__e : t.firstChild, n, a), ie(i, t.__k, a), t.__k.props.children = null;
 }
 function le(e, t) {
 	e && typeof e == "object" && (e.__u |= 32), ce(e, t);
 }
-function V(e) {
+function ue(e) {
 	function t(e) {
 		var n, r;
 		return this.getChildContext || (n = /* @__PURE__ */ new Set(), (r = {})[t.__c] = this, this.getChildContext = function() {
@@ -426,17 +426,17 @@ function V(e) {
 		return e.children(t);
 	}).contextType = t, t;
 }
-function ue(e) {
+function de(e) {
 	return e.children;
 }
-function de(e, t) {
-	return E(ue, {
+function fe(e, t) {
+	return E(de, {
 		__P: t,
 		children: e
 	});
 }
-var H, fe, pe, me, he, ge, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke = i((() => {
-	Se = Symbol.for("pv"), Ce = {}, we = [], Te = /^m(i|n|o|s|text|space)$/, Ee = Array.isArray, De = we.slice, Oe = Object.assign, H = { __e: function(e, t, n, r) {
+var V, pe, me, H, he, ge, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke = i((() => {
+	Se = Symbol.for("pv"), Ce = {}, we = [], Te = /^m(i|n|o|s|text|space)$/, Ee = Array.isArray, De = we.slice, Oe = Object.assign, V = { __e: function(e, t, n, r) {
 		for (var i, a, o; t = t.__;) if ((i = t.__c) && (t = i.__v) && !(1 & i.__g)) {
 			i.__g |= 4;
 			try {
@@ -446,12 +446,12 @@ var H, fe, pe, me, he, ge, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke = 
 			}
 		}
 		throw he = 0, e;
-	} }, fe = 0, k.prototype.setState = function(e, t) {
+	} }, pe = 0, k.prototype.setState = function(e, t) {
 		var n = this.__s;
 		n && n != this.state || (n = this.__s = Oe({}, this.state)), typeof e == "function" && (e = e(Oe({}, n), this.props)), e && (Oe(n, e), this.__v && (t && this.__k.push(t), j(this)));
 	}, k.prototype.forceUpdate = function(e) {
 		this.__v && (this.__g |= 4, e && this.__h.push(e), j(this));
-	}, k.prototype.render = O, pe = [], he = 0, ge = function(e, t) {
+	}, k.prototype.render = O, me = [], he = 0, ge = function(e, t) {
 		return e.__v.__b - t.__v.__b;
 	}, _e = Symbol(), ve = /(PointerCapture)$|Capture$/i, ye = 0, be = {}, xe = 0;
 }));
@@ -592,7 +592,7 @@ function Ge(e, t) {
 	return typeof t == "function" ? t(e) : t;
 }
 var Ke, qe, Je, Ye, Xe, Ze, Qe, $e, et, tt, nt, rt, it, at = i((() => {
-	ke(), Ye = Object.is, Xe = 0, Ze = [], Qe = [], $e = H, et = $e.__r, tt = $e.diffed, nt = $e.__c, rt = $e.unmount, $e.__k = Re, $e.__r = function(e) {
+	ke(), Ye = Object.is, Xe = 0, Ze = [], Qe = [], $e = V, et = $e.__r, tt = $e.diffed, nt = $e.__c, rt = $e.unmount, $e.__k = Re, $e.__r = function(e) {
 		et && et(e);
 		var t = e.__c, n = t.__H;
 		n && (qe == t ? t.__h = [] : (n.__h.some(He), n.__h.some(Ue)), n.__h = [], n.__.some(function(e) {
@@ -642,7 +642,7 @@ var Ke, qe, Je, Ye, Xe, Ze, Qe, $e, et, tt, nt, rt, it, at = i((() => {
 	Suspense: () => en,
 	__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED: () => Qt,
 	cloneElement: () => Ot,
-	createContext: () => V,
+	createContext: () => ue,
 	createElement: () => w,
 	createFactory: () => wt,
 	createPortal: () => ht,
@@ -728,7 +728,7 @@ function mt(e, t) {
 	return r.displayName = "Memo(" + (e.displayName || e.name) + ")", r.prototype.isReactComponent = !0, r.type = e, r;
 }
 function ht(e, t) {
-	var n = de(e, t);
+	var n = fe(e, t);
 	return n.containerInfo = t, n;
 }
 function gt(e) {
@@ -747,12 +747,12 @@ function vt(e, t, n) {
 function yt(e) {
 	if (!Vt) {
 		Vt = !0;
-		var t = H.__r;
-		H.__r = function(e) {
+		var t = V.__r;
+		V.__r = function(e) {
 			t && t(e), 32 & e.__u && (Bt = e), zt = e.__c;
 		};
-		var n = H.diffed;
-		H.diffed = function(e) {
+		var n = V.diffed;
+		V.diffed = function(e) {
 			n && n(e), zt = null, Bt == e && (Bt = null);
 		};
 	}
@@ -779,15 +779,15 @@ function St() {
 		this.__u = 0, this.i = null, this.__b = null;
 	}
 	return function() {
-		var e = H.__e;
-		H.__e = function(t, n, r, i) {
+		var e = V.__e;
+		V.__e = function(t, n, r, i) {
 			if (t && t.then) {
 				for (var a, o = n; o = o.__;) if ((a = o.__c) && a.__c) return r && !r.__c && (n.__c.__H = void 0), a.__c(t, n);
 			}
 			e(t, n, r, i);
 		};
-		var t = H.unmount;
-		H.unmount = function(e) {
+		var t = V.unmount;
+		V.unmount = function(e) {
 			var n = e.__c;
 			n && n.__R && n.__R(), t && t(e);
 		};
@@ -877,7 +877,7 @@ var Mt, Nt, Pt, Ft, It, Lt, Rt, zt, Bt, Vt, Ht, Ut, Wt, Gt, Kt, qt, Jt, Yt, Xt, 
 		},
 		toArray: I
 	}, Pt = Object.assign, Ft = /^(-|f[lo].*[^se]$|g.{5,}[^ps]$|z|o[pr]|(W.{5})?[lL]i.*(t|mp)$|an|(bo|s).{4}Im|sca|m.{6}[ds]|ta|c.*[st]$|wido|ini|asp|fill|st)/, It = /* @__PURE__ */ ct(), Lt = Symbol.for("react.forward_ref"), Rt = Me, Ht = Symbol.for("react.element"), Ut = /^(?:accent|alignment|arabic|baseline|cap|clip(?!PathU)|color|dominant|fill|flood|font|glyph(?!R)|horiz|image(?!S)|letter|lighting|marker(?!H|W|U)|overline|paint|pointer|shape|stop|strikethrough|stroke|text(?!L)|transform|underline|unicode|units|v|vector|vert|word|writing|x(?!C))[A-Z]/, Wt = /[A-Z0-9]/g, Gt = typeof document < "u", Kt = /* @__PURE__ */ yt(function(e, t, n) {
-		var r = H.__s || Bt ? (n || t)() : t(), i = U({ t: {
+		var r = V.__s || Bt ? (n || t)() : t(), i = U({ t: {
 			__: r,
 			u: t
 		} }), a = i[0].t, o = i[1];
@@ -912,7 +912,7 @@ var Mt, Nt, Pt, Ft, It, Lt, Rt, zt, Bt, Vt, Ht, Ut, Wt, Gt, Kt, qt, Jt, Yt, Xt, 
 				});
 			}
 		});
-	}), Jt = H.event, H.event = function(e) {
+	}), Jt = V.event, V.event = function(e) {
 		return Jt && (e = Jt(e)), e.persist = function() {}, e.isPropagationStopped = function() {
 			return this.cancelBubble;
 		}, e.isDefaultPrevented = function() {
@@ -923,7 +923,7 @@ var Mt, Nt, Pt, Ft, It, Lt, Rt, zt, Bt, Vt, Ht, Ut, Wt, Gt, Kt, qt, Jt, Yt, Xt, 
 		get: function() {
 			return this.class;
 		}
-	}, Xt = H.vnode, H.vnode = function(e) {
+	}, Xt = V.vnode, V.vnode = function(e) {
 		if (typeof e.type == "string") (function(e) {
 			var t = e.props, n = e.type, r = {}, i = n.indexOf("-") == -1;
 			for (var a in t) {
@@ -988,15 +988,15 @@ var Mt, Nt, Pt, Ft, It, Lt, Rt, zt, Bt, Vt, Ht, Ut, Wt, Gt, Kt, qt, Jt, Yt, Xt, 
 		useSyncExternalStore: Kt,
 		useTransition: ft
 	} } }, $t = Symbol.for("pv"), en = /* @__PURE__ */ St(), tn = "19.0.0", nn = function(e, t) {
-		var n, r = H.debounceRendering, i = H.__k;
-		H.debounceRendering = function(e) {
+		var n, r = V.debounceRendering, i = V.__k;
+		V.debounceRendering = function(e) {
 			n = e;
 		};
 		try {
 			var a = e(t);
-			return H.__k = void 0, n && n(), a;
+			return V.__k = void 0, n && n(), a;
 		} finally {
-			H.debounceRendering = r, H.__k = i;
+			V.debounceRendering = r, V.__k = i;
 		}
 	}, rn = {
 		useState: U,
@@ -1024,7 +1024,7 @@ var Mt, Nt, Pt, Ft, It, Lt, Rt, zt, Bt, Vt, Ht, Ut, Wt, Gt, Kt, qt, Jt, Yt, Xt, 
 		unmountComponentAtNode: kt,
 		createPortal: ht,
 		createElement: w,
-		createContext: V,
+		createContext: ue,
 		createFactory: wt,
 		cloneElement: Ot,
 		createRef: D,
@@ -1271,8 +1271,19 @@ var an = {
 	Default: "Звичне",
 	"No vacuum scheduler selected.": "Планувальник не вибрано.",
 	"Action failed": "Не вдалося виконати дію",
-	"No cleaning run is active.": "Прибирання зараз не виконується."
-}, on = V("en"), sn = (e) => e?.locale?.language ?? e?.language ?? "en", cn = new Map(Object.entries(an));
+	"No cleaning run is active.": "Прибирання зараз не виконується.",
+	"Edit {name}": "Редагувати «{name}»",
+	"New favorite": "Новий сценарій",
+	"Edit favorite": "Редагування сценарію",
+	"Delete favorite": "Видалити сценарій",
+	"Delete favorite?": "Видалити сценарій?",
+	"“{name}” will be removed for everyone.": "Сценарій «{name}» зникне в усіх користувачів.",
+	Keep: "Залишити",
+	"After dinner": "Наприклад, після вечері",
+	"Shared with everyone using this scheduler.": "Сценарій буде доступний усім удома.",
+	"Remove unavailable rooms before saving.": "Щоб зберегти зміни, вилучіть недоступні кімнати.",
+	"Favorite changed. Reopen it to edit.": "Сценарій змінився. Відкрийте його ще раз."
+}, on = ue("en"), sn = (e) => e?.locale?.language ?? e?.language ?? "en", cn = new Map(Object.entries(an));
 function ln(e) {
 	return (t, n) => {
 		let r = e ? cn.get(t) ?? t : t;
@@ -1296,7 +1307,7 @@ function pn(e) {
 	};
 }
 // src/styles.css?inline
-var mn = ".ha-vacuum-scheduler-card{flex-direction:column;gap:16px;min-width:0;padding:16px;display:flex;container-type:inline-size}section,header,.ha-vacuum-scheduler-rooms{min-width:0}header{justify-content:space-between;align-items:center;gap:12px;display:flex}h2,h3,p{margin:0}h2{font-size:20px;font-weight:600}h3{margin-bottom:10px;font-size:15px;font-weight:600}p{color:var(--secondary-text-color);font-size:13px}.ha-vacuum-scheduler-header-switch{flex:none;align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-header-switch span{color:var(--secondary-text-color);font-size:12px;font-weight:600}.ha-vacuum-scheduler-toggle-switch{appearance:none;cursor:pointer;background:#5b6f7957;border:0;border-radius:999px;width:42px;height:24px;margin:0;transition:background .15s;display:inline-block;position:relative}.ha-vacuum-scheduler-toggle-switch:after{content:\"\";background:#fff;border-radius:50%;width:18px;height:18px;transition:transform .15s;position:absolute;top:3px;left:3px;box-shadow:0 1px 2px #0f172a3d}.ha-vacuum-scheduler-toggle-switch:checked,.ha-vacuum-scheduler-toggle-switch[data-checked]{background:var(--primary-color,#0f766e)}.ha-vacuum-scheduler-toggle-switch:checked:after,.ha-vacuum-scheduler-toggle-switch[data-checked]:after{transform:translate(18px)}.ha-vacuum-scheduler-toggle-switch:disabled,.ha-vacuum-scheduler-toggle-switch[data-disabled]{cursor:default;opacity:.5}.ha-vacuum-scheduler-room-checkbox{accent-color:var(--primary-color,#0f766e);flex:none;width:18px;height:18px;margin:0;display:inline-block}.ha-vacuum-scheduler-room-checkbox:disabled{cursor:default;opacity:.5}.ha-vacuum-scheduler-scheduler-picker{align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-scheduler-picker span{color:var(--secondary-text-color);font-size:12px;font-weight:600}.ha-vacuum-scheduler-scheduler-picker select{background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);font:inherit;border-radius:6px;min-width:240px;padding:8px 10px}.ha-vacuum-scheduler-card-editor{gap:16px;min-width:0;padding:4px 0;display:grid}.ha-vacuum-scheduler-card-editor-field,.ha-vacuum-scheduler-card-editor-features{gap:8px;min-width:0;display:grid}.ha-vacuum-scheduler-card-editor-features h3{color:var(--secondary-text-color);margin:0;font-size:12px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-ui-text-input{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;border-radius:6px;width:100%;min-width:0;min-height:40px;padding:8px 10px}.ha-vacuum-scheduler-ui-text-input:focus{border-color:var(--primary-color);outline:0}.ha-vacuum-scheduler-ui-text-input:disabled{cursor:default;opacity:.6}.ha-vacuum-scheduler-card-editor-feature-list{gap:8px;min-width:0;margin:0;padding:0;list-style:none;display:grid}.ha-vacuum-scheduler-card-editor-feature{background:var(--secondary-background-color);border:1px solid var(--divider-color);border-radius:6px;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;min-height:44px;padding:7px 10px;display:grid}.ha-vacuum-scheduler-card-editor-feature-title{color:var(--primary-text-color);text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:13px;font-weight:600;overflow:hidden}.ha-vacuum-scheduler-card-editor-feature-handle{justify-self:start;align-items:center}.ha-vacuum-scheduler-card-editor-drag-bars{background:linear-gradient(currentColor,currentColor) 50% 3px/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 50% 8px/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 50% 13px/14px 2px no-repeat;width:18px;height:18px;display:block}.ha-vacuum-scheduler-card-editor-feature-switch{justify-self:end}.ha-vacuum-scheduler-notice{background:var(--secondary-background-color);border-radius:8px;gap:3px;padding:9px 10px;display:grid}.ha-vacuum-scheduler-notice.ha-vacuum-scheduler-issue{background:color-mix(in srgb, var(--error-color) 14%, var(--secondary-background-color))}.ha-vacuum-scheduler-rooms{gap:8px;display:grid}.ha-vacuum-scheduler-strategy-field{justify-content:space-between;align-items:center;gap:12px;display:flex}.ha-vacuum-scheduler-ui-text-label,.ha-vacuum-scheduler-ui-select-label{color:var(--secondary-text-color);font-size:12px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-ui-select{min-width:170px;position:relative}.ha-vacuum-scheduler-ui-select-trigger{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);cursor:pointer;font:inherit;border-radius:6px;justify-content:space-between;align-items:center;width:100%;min-height:38px;padding:8px 10px;display:flex}.ha-vacuum-scheduler-ui-select-trigger:disabled,.ha-vacuum-scheduler-ui-select-trigger[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-ui-select-icon{flex:none;align-items:center;display:flex}.ha-vacuum-scheduler-ui-select-chevron{border-bottom:2px solid var(--secondary-text-color);border-right:2px solid var(--secondary-text-color);width:7px;height:7px;display:block;transform:translateY(-2px)rotate(45deg)}.ha-vacuum-scheduler-ui-select-positioner{z-index:30}.ha-vacuum-scheduler-ui-select-menu{background:var(--card-background-color);border:1px solid var(--divider-color);min-width:max(170px, var(--anchor-width));border-radius:6px;overflow:hidden;box-shadow:0 8px 18px #00000029}.ha-vacuum-scheduler-ui-select-list{display:grid}.ha-vacuum-scheduler-ui-select-item{color:var(--primary-text-color);cursor:pointer;font:inherit;text-align:start;-webkit-user-select:none;user-select:none;outline:none;padding:9px 10px}.ha-vacuum-scheduler-ui-select-item[data-highlighted],.ha-vacuum-scheduler-ui-select-item[data-selected]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-ui-select-item[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-section-head{justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;display:flex}.ha-vacuum-scheduler-section-head h3{margin-bottom:0;font-size:15px;font-weight:600}.ha-vacuum-scheduler-section-head-actions{flex:none;justify-content:flex-end;align-items:center;gap:6px;margin-left:auto;display:flex}.ha-vacuum-scheduler-rooms{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.ha-vacuum-scheduler-action-button{appearance:none;background:var(--secondary-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);cursor:pointer;font:inherit;white-space:nowrap;border-radius:6px;min-width:0;height:30px;padding:0 10px;font-size:12px;font-weight:700;line-height:1}.ha-vacuum-scheduler-action-button:hover{border-color:var(--primary-color)}.ha-vacuum-scheduler-action-button:disabled{color:var(--disabled-text-color);cursor:default;opacity:.55}.ha-vacuum-scheduler-error{background:var(--error-color);color:var(--text-primary-color);border-radius:8px;padding:10px}.ha-vacuum-scheduler-empty{color:var(--secondary-text-color);padding:12px 0}.ha-vacuum-scheduler-vacuum-status-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.ha-vacuum-scheduler-status-chip{background:var(--secondary-background-color);border-radius:6px;justify-content:space-between;align-items:start;gap:4px;min-height:48px;padding:8px 10px 7px;display:grid}.ha-vacuum-scheduler-status-chip-label{align-items:center;gap:6px;min-width:0;display:flex}.ha-vacuum-scheduler-status-chip-label ha-icon{--mdc-icon-size:17px;color:var(--secondary-text-color);flex:none}.ha-vacuum-scheduler-status-chip strong{color:var(--secondary-text-color);text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500;line-height:1;overflow:hidden}.ha-vacuum-scheduler-status-chip span{color:var(--primary-text-color);text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:13px;font-weight:600;line-height:1;overflow:hidden}.ha-vacuum-scheduler-timeline-actions,.ha-vacuum-scheduler-timeline-main,.ha-vacuum-scheduler-timeline-side,.ha-vacuum-scheduler-run-meta{align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-timeline-actions{flex-wrap:wrap;justify-content:flex-end}.ha-vacuum-scheduler-run-meta{color:var(--secondary-text-color);justify-content:space-between;margin-bottom:10px;font-size:12px}.ha-vacuum-scheduler-timeline-list{gap:8px;display:grid}.ha-vacuum-scheduler-timeline-item{background:var(--secondary-background-color);border-radius:8px;justify-content:space-between;align-items:center;gap:10px;padding:10px;display:flex}.ha-vacuum-scheduler-timeline-main{min-width:0}.ha-vacuum-scheduler-timeline-copy{gap:2px;min-width:0;display:grid}.ha-vacuum-scheduler-timeline-copy strong{color:var(--secondary-text-color);font-size:12px;font-weight:500}.ha-vacuum-scheduler-timeline-copy span,.ha-vacuum-scheduler-timeline-badge{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-timeline-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-running{border:1px solid color-mix(in srgb, var(--primary-color) 40%, transparent)}.ha-vacuum-scheduler-timeline-badge{background:color-mix(in srgb, var(--primary-color) 14%, transparent);border-radius:999px;padding:3px 8px}.ha-vacuum-scheduler-timeline-detail{color:var(--secondary-text-color);white-space:nowrap;font-size:12px}.ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-queued{border:1px solid color-mix(in srgb, var(--primary-color) 24%, transparent)}.ha-vacuum-scheduler-clean-state,.ha-vacuum-scheduler-section-empty{background:var(--secondary-background-color);text-align:center;border-radius:8px;place-items:center;gap:4px;padding:12px;display:grid}.ha-vacuum-scheduler-clean-state{box-sizing:border-box;flex:auto;align-content:center}.ha-vacuum-scheduler-rooms-empty{grid-column:1/-1}.ha-vacuum-scheduler-clean-state ha-icon,.ha-vacuum-scheduler-section-empty ha-icon{--mdc-icon-size:28px;color:var(--primary-color)}.ha-vacuum-scheduler-clean-state strong,.ha-vacuum-scheduler-section-empty strong{color:var(--primary-text-color);font-size:13px}.ha-vacuum-scheduler-clean-state span,.ha-vacuum-scheduler-section-empty span{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-room-mini-action,.ha-vacuum-scheduler-action-button{appearance:none;cursor:pointer;font:inherit;white-space:nowrap;border-radius:6px;min-width:0;font-size:11px;font-weight:700;line-height:1}.ha-vacuum-scheduler-room-mini-action{background:var(--secondary-background-color);border:1px solid var(--divider-color);color:var(--secondary-text-color);height:26px;padding:0 7px}.ha-vacuum-scheduler-room-mini-action:hover{color:var(--primary-text-color)}.ha-vacuum-scheduler-room-mini-action:disabled{cursor:default;opacity:.45}article{border:1px solid var(--divider-color);border-radius:8px;min-width:0;padding:10px}article.ha-vacuum-scheduler-due{border-color:var(--primary-color)}.ha-vacuum-scheduler-checkbox-row{color:var(--secondary-text-color);align-items:center;gap:6px;font-size:12px;font-weight:500;display:flex}.ha-vacuum-scheduler-room-head{justify-content:space-between;align-items:center;gap:12px;display:flex}.ha-vacuum-scheduler-room-head-actions{flex:none;align-items:center;gap:4px;min-width:0;display:flex}.ha-vacuum-scheduler-room-enabled-switch{margin-inline-start:6px}.ha-vacuum-scheduler-room-mini-action.ha-vacuum-scheduler-selected{background:color-mix(in srgb, var(--primary-color) 16%, transparent);border-color:color-mix(in srgb, var(--primary-color) 42%, var(--divider-color));color:var(--primary-color)}.ha-vacuum-scheduler-room-expand{appearance:none;color:var(--secondary-text-color);cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;align-items:center;width:36px;min-width:0;height:36px;padding:0;display:flex}.ha-vacuum-scheduler-room-expand:hover{background:var(--secondary-background-color)}.ha-vacuum-scheduler-room-expand ha-icon{--mdc-icon-size:20px}.ha-vacuum-scheduler-room-title span{color:var(--primary-text-color);font-size:15px;font-weight:600}.ha-vacuum-scheduler-room-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0;display:grid}.ha-vacuum-scheduler-room-controls.ha-vacuum-scheduler-disabled{opacity:.48}.ha-vacuum-scheduler-room-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0;margin-top:8px;display:grid}.ha-vacuum-scheduler-room-summary.ha-vacuum-scheduler-disabled{opacity:.52}.ha-vacuum-scheduler-room-summary span{background:var(--secondary-background-color);color:var(--primary-text-color);text-overflow:ellipsis;white-space:nowrap;border-radius:6px;align-items:center;gap:4px;min-width:0;min-height:26px;padding:0 7px;font-size:12px;display:flex;overflow:hidden}.ha-vacuum-scheduler-room-summary ha-icon{--mdc-icon-size:15px;color:var(--secondary-text-color);flex:none}.ha-vacuum-scheduler-room-summary strong{color:var(--secondary-text-color);flex:none;font-size:10px;font-weight:700}.ha-vacuum-scheduler-compact-field{background:var(--secondary-background-color);border-radius:7px;grid-template-columns:52px minmax(0,1fr);align-items:center;column-gap:8px;min-width:0;min-height:32px;padding:3px 6px;display:grid}.ha-vacuum-scheduler-field-control{min-width:0}.ha-vacuum-scheduler-readonly-value{color:var(--primary-text-color);text-align:right;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:12px;overflow:hidden}.ha-vacuum-scheduler-frequency-field{min-width:0}.ha-vacuum-scheduler-frequency-control{justify-content:space-between;align-items:center;gap:6px;display:flex}.ha-vacuum-scheduler-frequency-stepper{grid-template-columns:24px 42px 24px;min-width:0;display:grid}.ha-vacuum-scheduler-number-stepper-root{display:contents}.ha-vacuum-scheduler-frequency-field button,.ha-vacuum-scheduler-room-schedule-field button{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;border-radius:0;justify-content:center;align-items:center;width:24px;min-width:0;height:24px;padding:0;display:flex}.ha-vacuum-scheduler-frequency-stepper button:first-child{border-radius:6px 0 0 6px}.ha-vacuum-scheduler-frequency-stepper button:last-child{border-inline-start:0;border-radius:0 6px 6px 0}.ha-vacuum-scheduler-frequency-field button:disabled,.ha-vacuum-scheduler-frequency-field button[data-disabled],.ha-vacuum-scheduler-room-schedule-field button:disabled,.ha-vacuum-scheduler-room-schedule-field button[data-disabled]{cursor:default;opacity:.45}.ha-vacuum-scheduler-frequency-field button ha-icon,.ha-vacuum-scheduler-room-schedule-field button ha-icon{--mdc-icon-size:16px}.ha-vacuum-scheduler-frequency-field input,.ha-vacuum-scheduler-room-schedule-field input{appearance:textfield;background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;text-align:center;border-inline-start:0;border-radius:0;width:42px;min-width:0;height:24px;padding:0 4px;font-size:13px}.ha-vacuum-scheduler-frequency-field input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-frequency-field input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-room-schedule-field input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-room-schedule-field input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-control-label{color:var(--secondary-text-color);white-space:nowrap;font-size:11px;font-weight:600;line-height:1}.ha-vacuum-scheduler-segment-group{background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:7px;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;min-width:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-segment-group button{appearance:none;border:0;border-inline-end:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;font:inherit;background:0 0;justify-content:center;align-items:center;gap:3px;min-width:0;min-height:24px;padding:0 5px;font-size:12px;font-weight:600;display:flex}.ha-vacuum-scheduler-segment-group button:last-child{border-inline-end:0}.ha-vacuum-scheduler-segment-group button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-segment-group button[data-pressed]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-segment-group button:disabled,.ha-vacuum-scheduler-segment-group button[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-segment-group ha-icon{--mdc-icon-size:16px;flex:none}.ha-vacuum-scheduler-mode-segments ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-add-btn{appearance:none;color:var(--secondary-text-color);cursor:pointer;background:0 0;border:0;border-radius:50%;flex:none;justify-content:center;align-items:center;width:32px;min-width:0;height:32px;padding:0;display:flex}.ha-vacuum-scheduler-add-btn:hover{background:var(--secondary-background-color)}.ha-vacuum-scheduler-add-btn:disabled{cursor:default;opacity:.45}.ha-vacuum-scheduler-add-btn ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-schedule-list{gap:8px;display:grid}.ha-vacuum-scheduler-schedule-rows{gap:8px;width:100%;min-height:48px;margin:0;padding:0;list-style:none;display:grid}.ha-vacuum-scheduler-schedule-item{border:1px solid var(--divider-color);border-radius:8px;grid-template-columns:20px 48px minmax(0,1fr) minmax(88px,108px) 32px;align-items:center;gap:6px;min-width:0;min-height:42px;padding:5px 7px;list-style:none;display:grid}.ha-vacuum-scheduler-schedule-days,.ha-vacuum-scheduler-schedule-time{background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;border-radius:6px;width:100%;min-width:0;min-height:30px;font-size:13px}.ha-vacuum-scheduler-schedule-days{grid-template-columns:repeat(7,minmax(0,1fr));padding:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-schedule-days button{appearance:none;border:0;border-right:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;font:inherit;background:0 0;justify-content:center;align-items:center;min-width:0;min-height:28px;padding:0;font-size:11px;font-weight:700;line-height:1;display:flex}.ha-vacuum-scheduler-schedule-days button:last-child{border-right:0}.ha-vacuum-scheduler-schedule-days button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-schedule-days button[data-pressed]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-schedule-days button:disabled,.ha-vacuum-scheduler-schedule-days button[data-disabled]{cursor:default}.ha-vacuum-scheduler-ui-tooltip-positioner{z-index:20}.ha-vacuum-scheduler-ui-tooltip{background:var(--primary-text-color,#1c1c1c);color:var(--card-background-color,#fff);font:inherit;pointer-events:none;border-radius:5px;max-width:220px;padding:5px 7px;font-size:11px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-schedule-time{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2px;height:30px;padding:0 5px;display:grid}.ha-vacuum-scheduler-schedule-time input{appearance:textfield;color:var(--primary-text-color);font:inherit;text-align:center;background:0 0;border:0;min-width:0;height:100%;padding:0;font-size:13px;font-weight:700}.ha-vacuum-scheduler-schedule-time input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-schedule-time input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-schedule-time input:focus{outline:0}.ha-vacuum-scheduler-schedule-time:focus-within{border-color:var(--primary-color)}.ha-vacuum-scheduler-schedule-time span{color:var(--secondary-text-color);font-size:13px;font-weight:700;line-height:1}.ha-vacuum-scheduler-drag-handle{color:var(--secondary-text-color);cursor:grab;background:0 0;border:0;justify-content:center;min-width:20px;padding:0;display:inline-flex}.ha-vacuum-scheduler-drag-handle ha-icon{--mdc-icon-size:18px;pointer-events:none}.ha-vacuum-scheduler-drag-handle:hover,.ha-vacuum-scheduler-drag-handle:focus-visible{color:var(--primary-text-color)}.ha-vacuum-scheduler-drag-handle:active{cursor:grabbing}.ha-vacuum-scheduler-schedule-enabled{justify-self:center;min-width:0;max-width:48px}.ha-vacuum-scheduler-delete-btn{appearance:none;color:var(--error-color);cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;justify-self:center;align-items:center;width:32px;min-width:0;height:32px;padding:0;display:flex}.ha-vacuum-scheduler-delete-btn:hover{background:color-mix(in srgb, var(--error-color) 10%, transparent)}.ha-vacuum-scheduler-delete-btn:disabled{cursor:default;opacity:.45}.ha-vacuum-scheduler-delete-btn ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-schedule-error{color:var(--error-color);margin:0;font-size:12px}@media (width<=760px){.ha-vacuum-scheduler-section-head{flex-direction:column;align-items:stretch}[data-layout-id=schedule-section]>.ha-vacuum-scheduler-section-head,[data-layout-id=current-run]>.ha-vacuum-scheduler-section-head,[data-layout-id=rooms-section]>.ha-vacuum-scheduler-section-head{flex-direction:row;align-items:center}[data-layout-id=schedule-section] .ha-vacuum-scheduler-add-btn{margin-left:auto}.ha-vacuum-scheduler-rooms{grid-template-columns:1fr}.ha-vacuum-scheduler-room-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ha-vacuum-scheduler-schedule-item{grid-template-columns:20px 48px minmax(0,1fr) 32px}.ha-vacuum-scheduler-schedule-days{grid-area:2/1/auto/-1}.ha-vacuum-scheduler-schedule-time{grid-area:1/3}.ha-vacuum-scheduler-delete-btn,.ha-vacuum-scheduler-drag-handle,.ha-vacuum-scheduler-schedule-enabled{grid-row:1}}@media (width<=420px){.ha-vacuum-scheduler-room-controls{grid-template-columns:1fr}.ha-vacuum-scheduler-compact-field{grid-template-columns:58px minmax(0,1fr)}.ha-vacuum-scheduler-frequency-stepper{grid-template-columns:28px 64px 28px}.ha-vacuum-scheduler-frequency-field button{width:28px}.ha-vacuum-scheduler-frequency-field input{width:64px}}.ha-vacuum-scheduler-cleaning-plan-card{color:var(--ha-color-text-primary,var(--primary-text-color));font-family:var(--ha-font-family-body,Roboto, \"Noto Sans\", sans-serif);gap:var(--ha-space-3,12px);padding:var(--ha-space-4,16px);position:relative}.ha-vacuum-scheduler-cleaning-plan-card,.ha-vacuum-scheduler-cleaning-plan-card *{box-sizing:border-box}.ha-vacuum-scheduler-cleaning-plan-card [data-layout-id=current-run],.ha-vacuum-scheduler-cleaning-plan-card>.ha-vacuum-scheduler-view-frame{flex-direction:column;flex:auto;min-height:0;display:flex}.ha-vacuum-scheduler-card-header{align-items:center;gap:var(--ha-space-2,8px);grid-template-columns:minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-card-header-copy{min-width:0}.ha-vacuum-scheduler-card-header-copy h2,.ha-vacuum-scheduler-card-header-copy p{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.ha-vacuum-scheduler-card-header-copy p,.ha-vacuum-scheduler-view-head-copy p{color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-card-header-actions,.ha-vacuum-scheduler-view-head-actions,.ha-vacuum-scheduler-timeline-main,.ha-vacuum-scheduler-timeline-side,.ha-vacuum-scheduler-footer-actions,.ha-vacuum-scheduler-inline-error-actions{align-items:center;gap:var(--ha-space-2,8px);display:flex}.ha-vacuum-scheduler-card-header-actions,.ha-vacuum-scheduler-view-head-actions{flex:none;justify-content:flex-end}.ha-vacuum-scheduler-icon-button{appearance:none;color:var(--ha-color-text-secondary,var(--secondary-text-color));cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;align-items:center;min-width:0;padding:0;display:inline-flex}.ha-vacuum-scheduler-icon-button:hover{background:var(--ha-color-fill-neutral-normal-hover,var(--secondary-background-color));color:var(--ha-color-text-primary,var(--primary-text-color))}.ha-vacuum-scheduler-touch-button{width:40px;height:40px}.ha-vacuum-scheduler-touch-button ha-icon{--mdc-icon-size:21px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);color:var(--ha-color-text-primary,var(--primary-text-color));height:40px;padding:0 var(--ha-space-3,12px);justify-content:center;align-items:center;gap:5px;font-size:12px;display:inline-flex}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button:hover{background:var(--ha-color-fill-neutral-normal-hover,var(--secondary-background-color));border-color:var(--ha-color-border-neutral-normal,var(--divider-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button:disabled{color:var(--ha-color-text-disabled,var(--disabled-text-color));opacity:.55}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-primary-action{background:var(--ha-color-fill-primary-loud-resting,var(--primary-color));border-color:var(--ha-color-border-primary-loud,var(--primary-color));color:var(--ha-color-on-primary-loud,var(--text-primary-color,#fff))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-primary-action:hover{background:var(--ha-color-fill-primary-loud-hover,var(--primary-color));border-color:var(--ha-color-border-primary-loud,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-danger-action{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));border-color:var(--ha-color-border-danger-normal,var(--error-color));color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-view-frame{align-self:stretch;gap:var(--ha-space-3,12px);flex-direction:column;min-width:0;min-height:100%;display:flex}.ha-vacuum-scheduler-view-head{align-items:center;gap:var(--ha-space-2,8px);grid-template-columns:40px minmax(0,1fr) auto;min-height:44px;display:grid}.ha-vacuum-scheduler-view-head-copy{min-width:0}.ha-vacuum-scheduler-view-head-copy h3,.ha-vacuum-scheduler-view-head-copy p{margin:0}.ha-vacuum-scheduler-view-head-copy h3{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px}.ha-vacuum-scheduler-view-head-copy p{font-size:12px}.ha-vacuum-scheduler-view-scroll{align-content:start;gap:var(--ha-space-3,12px);flex:auto;min-width:0;min-height:0;display:grid}.ha-vacuum-scheduler-footer-actions{padding-top:var(--ha-space-2,8px);flex-wrap:wrap;justify-content:flex-end;margin-top:auto}.ha-vacuum-scheduler-flow-actions{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));width:100%;display:grid}.ha-vacuum-scheduler-flow-actions .ha-vacuum-scheduler-action-button{width:100%;height:44px}.ha-vacuum-scheduler-run-actions{grid-template-columns:repeat(3,minmax(0,1fr))}@container (width<=360px){.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button ha-icon{display:none}.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button{font-size:11px}}.ha-vacuum-scheduler-quick{--accent:var(--ha-color-on-primary-normal,var(--primary-color));--line:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:minmax(0,1fr);gap:16px;display:grid}.ha-vacuum-scheduler-quick button:not(.ha-vacuum-scheduler-action-button){font:inherit;color:var(--accent);cursor:pointer;overflow-wrap:anywhere;background:0 0;border:0;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:40px;padding:4px;font-size:13px;font-weight:500;display:flex}.ha-vacuum-scheduler-quick button:disabled{opacity:.6;cursor:default}.ha-vacuum-scheduler-quick small{color:var(--secondary-text-color);margin-top:3px;font-size:12px;font-weight:400;display:block}.ha-vacuum-scheduler-quick ha-icon{--mdc-icon-size:20px;flex:none}.ha-vacuum-scheduler-quick :is(.quick-heading,.quick-tools,.quick-favorites,form){justify-content:space-between;align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-quick .quick-heading{min-height:40px;margin:-8px 0 2px}.ha-vacuum-scheduler-quick .quick-heading h3{margin:0}.ha-vacuum-scheduler-quick .quick-favorites{flex-wrap:wrap;justify-content:flex-start}.ha-vacuum-scheduler-quick .quick-favorites button{background:color-mix(in srgb, var(--accent) 10%, transparent);text-align:left;border-radius:22px;max-width:100%;padding:6px 12px}.ha-vacuum-scheduler-quick .quick-rooms,.ha-vacuum-scheduler-quick .quick-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;display:grid}.ha-vacuum-scheduler-quick .quick-modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.ha-vacuum-scheduler-quick .quick-rooms button,.ha-vacuum-scheduler-quick .quick-modes button{color:inherit;border:1px solid var(--line);border-radius:12px}.ha-vacuum-scheduler-quick .quick-rooms button{text-align:left;justify-content:space-between;min-height:64px;padding:10px;font-size:15px}.ha-vacuum-scheduler-quick .quick-rooms ha-icon{color:var(--secondary-text-color)}.ha-vacuum-scheduler-quick .quick-modes button{-webkit-hyphens:auto;hyphens:auto;flex-direction:column;padding:8px 2px;font-size:12px}.ha-vacuum-scheduler-quick button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)}.ha-vacuum-scheduler-quick button[aria-pressed=true] ha-icon{color:var(--accent)}.ha-vacuum-scheduler-quick .ha-vacuum-scheduler-primary-action{border-radius:12px;width:100%;height:48px;font-size:16px}.ha-vacuum-scheduler-quick .ha-vacuum-scheduler-primary-action:disabled{color:var(--secondary-text-color);background:var(--secondary-background-color);opacity:1;border-color:#0000}.ha-vacuum-scheduler-quick input{font:inherit;color:inherit;border:1px solid var(--line);background:0 0;border-radius:8px;flex:1;min-width:0;padding:10px}.ha-vacuum-scheduler-queue .ha-vacuum-scheduler-section-head-actions{margin-bottom:8px}.ha-vacuum-scheduler-queue summary{cursor:pointer;color:var(--primary-color);padding:14px 0;font-size:14px}.ha-vacuum-scheduler-progress{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border-radius:12px;gap:12px;padding:16px;display:grid}.ha-vacuum-scheduler-progress div{overflow-wrap:anywhere;gap:4px;display:grid}.ha-vacuum-scheduler-progress span{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-progress progress{accent-color:var(--primary-color);width:100%;height:8px}.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button{white-space:normal;overflow-wrap:anywhere;min-width:0;padding:0 4px}.ha-vacuum-scheduler-next-cleanup{border-top:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));align-items:center;gap:var(--ha-space-3,12px);min-height:44px;padding-top:var(--ha-space-2,8px);justify-content:space-between;display:flex}.ha-vacuum-scheduler-next-cleanup .ha-vacuum-scheduler-action-button{white-space:normal;flex-shrink:0;max-width:46%}.ha-vacuum-scheduler-next-cleanup>div{align-items:baseline;gap:var(--ha-space-1,4px) var(--ha-space-2,8px);flex-wrap:wrap;min-width:0;display:flex}.ha-vacuum-scheduler-next-cleanup span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-next-cleanup strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px;font-weight:500}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head{margin-bottom:var(--ha-space-2,8px);flex-direction:row;align-items:center}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head>div{min-width:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head-actions-only{justify-content:flex-end}.ha-vacuum-scheduler-active-queue-head p{font-size:12px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-list{gap:6px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border-radius:var(--ha-border-radius-md,8px);gap:var(--ha-space-2,8px);min-height:52px;padding:var(--ha-space-2,8px);border:1px solid #0000}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-running,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-queued{border-color:var(--ha-color-border-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-main{min-width:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-copy strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px;font-weight:600}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-copy span{color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-badge{background:var(--ha-color-fill-primary-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-status-failed{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-queue-step-editable{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr) 40px;display:grid}.ha-vacuum-scheduler-queue-step:not(.ha-vacuum-scheduler-queue-step-editable){grid-template-columns:minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-active-step-actions{gap:var(--ha-space-1,4px);display:flex}.ha-vacuum-scheduler-active-step-actions .ha-vacuum-scheduler-action-button{height:36px;padding-inline:var(--ha-space-2,8px)}.ha-vacuum-scheduler-queue-step[data-dragging=true],.ha-vacuum-scheduler-plan-step[data-dragging=true]{box-shadow:var(--ha-card-box-shadow,0 4px 12px #0000002e);opacity:.82;z-index:2}.ha-vacuum-scheduler-plan-step{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-icon{--mdc-icon-size:25px}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-side{flex-wrap:nowrap;gap:0}.ha-vacuum-scheduler-sort-handle{touch-action:none;border-radius:50%;justify-content:center;align-items:center;width:40px;height:40px}.ha-vacuum-scheduler-sort-handle ha-icon{--mdc-icon-size:22px}.ha-vacuum-scheduler-selected-room-row{border-color:var(--ha-color-border-primary-normal,var(--primary-color));grid-template-columns:40px minmax(0,1fr) 40px;display:grid}.ha-vacuum-scheduler-settings-order-row{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr);display:grid}.ha-vacuum-scheduler-available-room-row{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color))}.ha-vacuum-scheduler-picker-section{gap:6px;display:grid}.ha-vacuum-scheduler-picker-section .ha-vacuum-scheduler-section-head{margin-bottom:0}.ha-vacuum-scheduler-compact-empty{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px dashed var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);color:var(--ha-color-text-secondary,var(--secondary-text-color));min-height:44px;padding:var(--ha-space-2,8px) 10px;align-items:center;font-size:12px;display:flex}.ha-vacuum-scheduler-plan-editor{gap:var(--ha-space-2,8px);display:grid}.ha-vacuum-scheduler-plan-editor .ha-vacuum-scheduler-compact-field{grid-template-columns:74px minmax(0,1fr);min-height:52px}.ha-vacuum-scheduler-touch-segments button{min-height:40px}.ha-vacuum-scheduler-inline-error{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-danger-normal,var(--error-color));border-radius:var(--ha-border-radius-md,8px);gap:var(--ha-space-2,8px);padding:10px;display:grid}.ha-vacuum-scheduler-inline-error-copy{align-items:flex-start;gap:var(--ha-space-2,8px);display:flex}.ha-vacuum-scheduler-inline-error-copy>ha-icon{--mdc-icon-size:22px;color:var(--ha-color-on-danger-normal,var(--error-color));flex:none}.ha-vacuum-scheduler-inline-error-copy>div{gap:2px;display:grid}.ha-vacuum-scheduler-inline-error-copy strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px}.ha-vacuum-scheduler-inline-error-copy span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-inline-error-actions{flex-wrap:wrap;justify-content:flex-end}.ha-vacuum-scheduler-confirmation-backdrop,.ha-vacuum-scheduler-confirmation-viewport{position:absolute;inset:0}.ha-vacuum-scheduler-confirmation-backdrop{background:var(--ha-color-overlay-backdrop,#00000070);border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));z-index:30}.ha-vacuum-scheduler-confirmation-viewport{padding:var(--ha-space-4,16px);z-index:31;justify-content:center;align-items:center;display:flex}.ha-vacuum-scheduler-confirmation-dialog{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border:1px solid var(--ha-color-border-neutral-normal,var(--divider-color));border-radius:var(--ha-border-radius-lg,12px);box-shadow:var(--ha-card-box-shadow,0 8px 24px #0000003d);gap:var(--ha-space-3,12px);max-width:320px;padding:var(--ha-space-4,16px);width:100%;display:grid}.ha-vacuum-scheduler-confirmation-dialog>ha-icon{--mdc-icon-size:28px;color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-confirmation-copy{gap:var(--ha-space-1,4px);display:grid}.ha-vacuum-scheduler-confirmation-title,.ha-vacuum-scheduler-confirmation-description{margin:0}.ha-vacuum-scheduler-confirmation-title{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px;font-weight:600}.ha-vacuum-scheduler-confirmation-description{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:13px;line-height:1.4}.ha-vacuum-scheduler-confirmation-actions{gap:var(--ha-space-2,8px);grid-template-columns:repeat(2,minmax(0,1fr));display:grid}.ha-vacuum-scheduler-confirmation-actions .ha-vacuum-scheduler-action-button{white-space:normal;width:100%;height:auto;min-height:44px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-confirm-action{background:var(--ha-color-fill-danger-loud-resting,var(--error-color));border-color:var(--ha-color-border-danger-loud,var(--error-color));color:var(--ha-color-on-danger-loud,#fff)}.ha-vacuum-scheduler-settings-tabs{z-index:2;position:sticky;top:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group{background:var(--ha-color-form-background,var(--secondary-background-color));border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button[data-pressed]{background:var(--ha-color-fill-primary-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border:0;border-bottom:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:0;min-height:48px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs button{color:var(--ha-color-text-secondary,var(--secondary-text-color));min-height:48px;padding:0 var(--ha-space-3,12px);background:0 0;border:0;border-bottom:3px solid #0000;border-radius:0;font-size:14px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs button[data-pressed]{border-bottom-color:var(--ha-color-border-primary-normal,var(--primary-color));color:var(--ha-color-on-primary-normal,var(--primary-color));background:0 0}.ha-vacuum-scheduler-settings-rooms,.ha-vacuum-scheduler-settings-rooms .ha-vacuum-scheduler-rooms{gap:var(--ha-space-2,8px);display:grid}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border-color:var(--ha-card-border-color,var(--ha-color-border-neutral-quiet,var(--divider-color)));border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));gap:0;padding:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-head{min-height:52px;padding:0 var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-title span{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px}.ha-vacuum-scheduler-room-settings-meta{gap:var(--ha-space-2,8px);grid-template-columns:repeat(2,auto);display:grid}.ha-vacuum-scheduler-room-settings-meta>span{justify-items:end;line-height:1.2;display:grid}.ha-vacuum-scheduler-room-settings-meta small{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:10px}.ha-vacuum-scheduler-room-settings-meta strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:11px;font-weight:500}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-controls{padding-bottom:var(--ha-space-1,4px);grid-template-columns:minmax(0,1fr);gap:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-compact-field{min-height:52px;padding:6px var(--ha-space-3,12px);background:0 0;border-radius:0;grid-template-columns:82px minmax(0,1fr)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-segment-group button{min-height:40px;padding-inline:var(--ha-space-1,4px);font-size:13px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-stepper{grid-template-columns:40px 56px 40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-control{justify-content:flex-end}.ha-vacuum-scheduler-room-schedule-control{align-items:center;gap:var(--ha-space-1,4px);justify-content:flex-end;min-width:0;display:flex}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field{grid-template-columns:74px minmax(0,1fr)}.ha-vacuum-scheduler-room-schedule-control .ha-vacuum-scheduler-room-enabled-switch{margin-inline:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field .ha-vacuum-scheduler-frequency-stepper{grid-template-columns:30px 40px 30px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field button{width:30px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field input,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-field button{width:40px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-field input{width:56px;height:40px}.ha-vacuum-scheduler-settings-preferences{gap:var(--ha-space-3,12px);display:grid}.ha-vacuum-scheduler-preference-row{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);align-items:center;gap:var(--ha-space-3,12px);min-height:56px;padding:var(--ha-space-2,8px) var(--ha-space-3,12px);justify-content:space-between;display:flex}.ha-vacuum-scheduler-preference-row>div{gap:2px;display:grid}.ha-vacuum-scheduler-preference-row strong{font-size:13px}.ha-vacuum-scheduler-preference-row span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-strategy-field{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);min-height:56px;padding:var(--ha-space-2,8px) var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-rows{gap:var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-item{gap:var(--ha-space-2,8px);grid-template-columns:40px 48px minmax(0,1fr) 40px;padding:10px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-add-btn,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-delete-btn,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-item>.ha-vacuum-scheduler-drag-handle{align-items:center;width:40px;min-width:40px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-days button,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-time{min-height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-time{grid-area:1/3;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-days{grid-area:2/1/auto/-1}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch{background:var(--ha-color-fill-neutral-loud-resting,var(--switch-unchecked-track-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch:checked,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch[data-checked]{background:var(--ha-color-fill-primary-loud-resting,var(--switch-checked-track-color))}@media (width<=520px){.ha-vacuum-scheduler-cleaning-plan-card{gap:var(--ha-space-3,12px);padding:var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button{padding-inline:var(--ha-space-2,8px)}.ha-vacuum-scheduler-card-header-actions{gap:var(--ha-space-1,4px)}.ha-vacuum-scheduler-plan-step{grid-template-columns:40px minmax(0,1fr)}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-side{grid-column:2;justify-self:end}.ha-vacuum-scheduler-queue-step.ha-vacuum-scheduler-running{grid-template-columns:minmax(0,1fr)}.ha-vacuum-scheduler-queue-step.ha-vacuum-scheduler-running .ha-vacuum-scheduler-timeline-side{justify-self:stretch}.ha-vacuum-scheduler-active-step-actions,.ha-vacuum-scheduler-active-step-actions .ha-vacuum-scheduler-action-button{flex:1 1 0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-head{padding-block:var(--ha-space-2,8px);align-items:flex-start}.ha-vacuum-scheduler-room-settings-meta{gap:var(--ha-space-1,4px)}}";
+var mn = ".ha-vacuum-scheduler-card{flex-direction:column;gap:16px;min-width:0;padding:16px;display:flex;container-type:inline-size}section,header,.ha-vacuum-scheduler-rooms{min-width:0}header{justify-content:space-between;align-items:center;gap:12px;display:flex}h2,h3,p{margin:0}h2{font-size:20px;font-weight:600}h3{margin-bottom:10px;font-size:15px;font-weight:600}p{color:var(--secondary-text-color);font-size:13px}.ha-vacuum-scheduler-header-switch{flex:none;align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-header-switch span{color:var(--secondary-text-color);font-size:12px;font-weight:600}.ha-vacuum-scheduler-toggle-switch{appearance:none;cursor:pointer;background:#5b6f7957;border:0;border-radius:999px;width:42px;height:24px;margin:0;transition:background .15s;display:inline-block;position:relative}.ha-vacuum-scheduler-toggle-switch:after{content:\"\";background:#fff;border-radius:50%;width:18px;height:18px;transition:transform .15s;position:absolute;top:3px;left:3px;box-shadow:0 1px 2px #0f172a3d}.ha-vacuum-scheduler-toggle-switch:checked,.ha-vacuum-scheduler-toggle-switch[data-checked]{background:var(--primary-color,#0f766e)}.ha-vacuum-scheduler-toggle-switch:checked:after,.ha-vacuum-scheduler-toggle-switch[data-checked]:after{transform:translate(18px)}.ha-vacuum-scheduler-toggle-switch:disabled,.ha-vacuum-scheduler-toggle-switch[data-disabled]{cursor:default;opacity:.5}.ha-vacuum-scheduler-room-checkbox{accent-color:var(--primary-color,#0f766e);flex:none;width:18px;height:18px;margin:0;display:inline-block}.ha-vacuum-scheduler-room-checkbox:disabled{cursor:default;opacity:.5}.ha-vacuum-scheduler-scheduler-picker{align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-scheduler-picker span{color:var(--secondary-text-color);font-size:12px;font-weight:600}.ha-vacuum-scheduler-scheduler-picker select{background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);font:inherit;border-radius:6px;min-width:240px;padding:8px 10px}.ha-vacuum-scheduler-card-editor{gap:16px;min-width:0;padding:4px 0;display:grid}.ha-vacuum-scheduler-card-editor-field,.ha-vacuum-scheduler-card-editor-features{gap:8px;min-width:0;display:grid}.ha-vacuum-scheduler-card-editor-features h3{color:var(--secondary-text-color);margin:0;font-size:12px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-ui-text-input{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;border-radius:6px;width:100%;min-width:0;min-height:40px;padding:8px 10px}.ha-vacuum-scheduler-ui-text-input:focus{border-color:var(--primary-color);outline:0}.ha-vacuum-scheduler-ui-text-input:disabled{cursor:default;opacity:.6}.ha-vacuum-scheduler-card-editor-feature-list{gap:8px;min-width:0;margin:0;padding:0;list-style:none;display:grid}.ha-vacuum-scheduler-card-editor-feature{background:var(--secondary-background-color);border:1px solid var(--divider-color);border-radius:6px;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;min-height:44px;padding:7px 10px;display:grid}.ha-vacuum-scheduler-card-editor-feature-title{color:var(--primary-text-color);text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:13px;font-weight:600;overflow:hidden}.ha-vacuum-scheduler-card-editor-feature-handle{justify-self:start;align-items:center}.ha-vacuum-scheduler-card-editor-drag-bars{background:linear-gradient(currentColor,currentColor) 50% 3px/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 50% 8px/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 50% 13px/14px 2px no-repeat;width:18px;height:18px;display:block}.ha-vacuum-scheduler-card-editor-feature-switch{justify-self:end}.ha-vacuum-scheduler-notice{background:var(--secondary-background-color);border-radius:8px;gap:3px;padding:9px 10px;display:grid}.ha-vacuum-scheduler-notice.ha-vacuum-scheduler-issue{background:color-mix(in srgb, var(--error-color) 14%, var(--secondary-background-color))}.ha-vacuum-scheduler-rooms{gap:8px;display:grid}.ha-vacuum-scheduler-strategy-field{justify-content:space-between;align-items:center;gap:12px;display:flex}.ha-vacuum-scheduler-ui-text-label,.ha-vacuum-scheduler-ui-select-label{color:var(--secondary-text-color);font-size:12px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-ui-select{min-width:170px;position:relative}.ha-vacuum-scheduler-ui-select-trigger{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);cursor:pointer;font:inherit;border-radius:6px;justify-content:space-between;align-items:center;width:100%;min-height:38px;padding:8px 10px;display:flex}.ha-vacuum-scheduler-ui-select-trigger:disabled,.ha-vacuum-scheduler-ui-select-trigger[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-ui-select-icon{flex:none;align-items:center;display:flex}.ha-vacuum-scheduler-ui-select-chevron{border-bottom:2px solid var(--secondary-text-color);border-right:2px solid var(--secondary-text-color);width:7px;height:7px;display:block;transform:translateY(-2px)rotate(45deg)}.ha-vacuum-scheduler-ui-select-positioner{z-index:30}.ha-vacuum-scheduler-ui-select-menu{background:var(--card-background-color);border:1px solid var(--divider-color);min-width:max(170px, var(--anchor-width));border-radius:6px;overflow:hidden;box-shadow:0 8px 18px #00000029}.ha-vacuum-scheduler-ui-select-list{display:grid}.ha-vacuum-scheduler-ui-select-item{color:var(--primary-text-color);cursor:pointer;font:inherit;text-align:start;-webkit-user-select:none;user-select:none;outline:none;padding:9px 10px}.ha-vacuum-scheduler-ui-select-item[data-highlighted],.ha-vacuum-scheduler-ui-select-item[data-selected]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-ui-select-item[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-section-head{justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;display:flex}.ha-vacuum-scheduler-section-head h3{margin-bottom:0;font-size:15px;font-weight:600}.ha-vacuum-scheduler-section-head-actions{flex:none;justify-content:flex-end;align-items:center;gap:6px;margin-left:auto;display:flex}.ha-vacuum-scheduler-rooms{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.ha-vacuum-scheduler-action-button{appearance:none;background:var(--secondary-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);cursor:pointer;font:inherit;white-space:nowrap;border-radius:6px;min-width:0;height:30px;padding:0 10px;font-size:12px;font-weight:700;line-height:1}.ha-vacuum-scheduler-action-button:hover{border-color:var(--primary-color)}.ha-vacuum-scheduler-action-button:disabled{color:var(--disabled-text-color);cursor:default;opacity:.55}.ha-vacuum-scheduler-error{background:var(--error-color);color:var(--text-primary-color);border-radius:8px;padding:10px}.ha-vacuum-scheduler-empty{color:var(--secondary-text-color);padding:12px 0}.ha-vacuum-scheduler-vacuum-status-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.ha-vacuum-scheduler-status-chip{background:var(--secondary-background-color);border-radius:6px;justify-content:space-between;align-items:start;gap:4px;min-height:48px;padding:8px 10px 7px;display:grid}.ha-vacuum-scheduler-status-chip-label{align-items:center;gap:6px;min-width:0;display:flex}.ha-vacuum-scheduler-status-chip-label ha-icon{--mdc-icon-size:17px;color:var(--secondary-text-color);flex:none}.ha-vacuum-scheduler-status-chip strong{color:var(--secondary-text-color);text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500;line-height:1;overflow:hidden}.ha-vacuum-scheduler-status-chip span{color:var(--primary-text-color);text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:13px;font-weight:600;line-height:1;overflow:hidden}.ha-vacuum-scheduler-timeline-actions,.ha-vacuum-scheduler-timeline-main,.ha-vacuum-scheduler-timeline-side,.ha-vacuum-scheduler-run-meta{align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-timeline-actions{flex-wrap:wrap;justify-content:flex-end}.ha-vacuum-scheduler-run-meta{color:var(--secondary-text-color);justify-content:space-between;margin-bottom:10px;font-size:12px}.ha-vacuum-scheduler-timeline-list{gap:8px;display:grid}.ha-vacuum-scheduler-timeline-item{background:var(--secondary-background-color);border-radius:8px;justify-content:space-between;align-items:center;gap:10px;padding:10px;display:flex}.ha-vacuum-scheduler-timeline-main{min-width:0}.ha-vacuum-scheduler-timeline-copy{gap:2px;min-width:0;display:grid}.ha-vacuum-scheduler-timeline-copy strong{color:var(--secondary-text-color);font-size:12px;font-weight:500}.ha-vacuum-scheduler-timeline-copy span,.ha-vacuum-scheduler-timeline-badge{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-timeline-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-running{border:1px solid color-mix(in srgb, var(--primary-color) 40%, transparent)}.ha-vacuum-scheduler-timeline-badge{background:color-mix(in srgb, var(--primary-color) 14%, transparent);border-radius:999px;padding:3px 8px}.ha-vacuum-scheduler-timeline-detail{color:var(--secondary-text-color);white-space:nowrap;font-size:12px}.ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-queued{border:1px solid color-mix(in srgb, var(--primary-color) 24%, transparent)}.ha-vacuum-scheduler-clean-state,.ha-vacuum-scheduler-section-empty{background:var(--secondary-background-color);text-align:center;border-radius:8px;place-items:center;gap:4px;padding:12px;display:grid}.ha-vacuum-scheduler-clean-state{box-sizing:border-box;flex:auto;align-content:center}.ha-vacuum-scheduler-rooms-empty{grid-column:1/-1}.ha-vacuum-scheduler-clean-state ha-icon,.ha-vacuum-scheduler-section-empty ha-icon{--mdc-icon-size:28px;color:var(--primary-color)}.ha-vacuum-scheduler-clean-state strong,.ha-vacuum-scheduler-section-empty strong{color:var(--primary-text-color);font-size:13px}.ha-vacuum-scheduler-clean-state span,.ha-vacuum-scheduler-section-empty span{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-room-mini-action,.ha-vacuum-scheduler-action-button{appearance:none;cursor:pointer;font:inherit;white-space:nowrap;border-radius:6px;min-width:0;font-size:11px;font-weight:700;line-height:1}.ha-vacuum-scheduler-room-mini-action{background:var(--secondary-background-color);border:1px solid var(--divider-color);color:var(--secondary-text-color);height:26px;padding:0 7px}.ha-vacuum-scheduler-room-mini-action:hover{color:var(--primary-text-color)}.ha-vacuum-scheduler-room-mini-action:disabled{cursor:default;opacity:.45}article{border:1px solid var(--divider-color);border-radius:8px;min-width:0;padding:10px}article.ha-vacuum-scheduler-due{border-color:var(--primary-color)}.ha-vacuum-scheduler-checkbox-row{color:var(--secondary-text-color);align-items:center;gap:6px;font-size:12px;font-weight:500;display:flex}.ha-vacuum-scheduler-room-head{justify-content:space-between;align-items:center;gap:12px;display:flex}.ha-vacuum-scheduler-room-head-actions{flex:none;align-items:center;gap:4px;min-width:0;display:flex}.ha-vacuum-scheduler-room-enabled-switch{margin-inline-start:6px}.ha-vacuum-scheduler-room-mini-action.ha-vacuum-scheduler-selected{background:color-mix(in srgb, var(--primary-color) 16%, transparent);border-color:color-mix(in srgb, var(--primary-color) 42%, var(--divider-color));color:var(--primary-color)}.ha-vacuum-scheduler-room-expand{appearance:none;color:var(--secondary-text-color);cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;align-items:center;width:36px;min-width:0;height:36px;padding:0;display:flex}.ha-vacuum-scheduler-room-expand:hover{background:var(--secondary-background-color)}.ha-vacuum-scheduler-room-expand ha-icon{--mdc-icon-size:20px}.ha-vacuum-scheduler-room-title span{color:var(--primary-text-color);font-size:15px;font-weight:600}.ha-vacuum-scheduler-room-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0;display:grid}.ha-vacuum-scheduler-room-controls.ha-vacuum-scheduler-disabled{opacity:.48}.ha-vacuum-scheduler-room-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0;margin-top:8px;display:grid}.ha-vacuum-scheduler-room-summary.ha-vacuum-scheduler-disabled{opacity:.52}.ha-vacuum-scheduler-room-summary span{background:var(--secondary-background-color);color:var(--primary-text-color);text-overflow:ellipsis;white-space:nowrap;border-radius:6px;align-items:center;gap:4px;min-width:0;min-height:26px;padding:0 7px;font-size:12px;display:flex;overflow:hidden}.ha-vacuum-scheduler-room-summary ha-icon{--mdc-icon-size:15px;color:var(--secondary-text-color);flex:none}.ha-vacuum-scheduler-room-summary strong{color:var(--secondary-text-color);flex:none;font-size:10px;font-weight:700}.ha-vacuum-scheduler-compact-field{background:var(--secondary-background-color);border-radius:7px;grid-template-columns:52px minmax(0,1fr);align-items:center;column-gap:8px;min-width:0;min-height:32px;padding:3px 6px;display:grid}.ha-vacuum-scheduler-field-control{min-width:0}.ha-vacuum-scheduler-readonly-value{color:var(--primary-text-color);text-align:right;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:12px;overflow:hidden}.ha-vacuum-scheduler-frequency-field{min-width:0}.ha-vacuum-scheduler-frequency-control{justify-content:space-between;align-items:center;gap:6px;display:flex}.ha-vacuum-scheduler-frequency-stepper{grid-template-columns:24px 42px 24px;min-width:0;display:grid}.ha-vacuum-scheduler-number-stepper-root{display:contents}.ha-vacuum-scheduler-frequency-field button,.ha-vacuum-scheduler-room-schedule-field button{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;border-radius:0;justify-content:center;align-items:center;width:24px;min-width:0;height:24px;padding:0;display:flex}.ha-vacuum-scheduler-frequency-stepper button:first-child{border-radius:6px 0 0 6px}.ha-vacuum-scheduler-frequency-stepper button:last-child{border-inline-start:0;border-radius:0 6px 6px 0}.ha-vacuum-scheduler-frequency-field button:disabled,.ha-vacuum-scheduler-frequency-field button[data-disabled],.ha-vacuum-scheduler-room-schedule-field button:disabled,.ha-vacuum-scheduler-room-schedule-field button[data-disabled]{cursor:default;opacity:.45}.ha-vacuum-scheduler-frequency-field button ha-icon,.ha-vacuum-scheduler-room-schedule-field button ha-icon{--mdc-icon-size:16px}.ha-vacuum-scheduler-frequency-field input,.ha-vacuum-scheduler-room-schedule-field input{appearance:textfield;background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;text-align:center;border-inline-start:0;border-radius:0;width:42px;min-width:0;height:24px;padding:0 4px;font-size:13px}.ha-vacuum-scheduler-frequency-field input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-frequency-field input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-room-schedule-field input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-room-schedule-field input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-control-label{color:var(--secondary-text-color);white-space:nowrap;font-size:11px;font-weight:600;line-height:1}.ha-vacuum-scheduler-segment-group{background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:7px;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;min-width:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-segment-group button{appearance:none;border:0;border-inline-end:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;font:inherit;background:0 0;justify-content:center;align-items:center;gap:3px;min-width:0;min-height:24px;padding:0 5px;font-size:12px;font-weight:600;display:flex}.ha-vacuum-scheduler-segment-group button:last-child{border-inline-end:0}.ha-vacuum-scheduler-segment-group button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-segment-group button[data-pressed]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-segment-group button:disabled,.ha-vacuum-scheduler-segment-group button[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-segment-group ha-icon{--mdc-icon-size:16px;flex:none}.ha-vacuum-scheduler-mode-segments ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-add-btn{appearance:none;color:var(--secondary-text-color);cursor:pointer;background:0 0;border:0;border-radius:50%;flex:none;justify-content:center;align-items:center;width:32px;min-width:0;height:32px;padding:0;display:flex}.ha-vacuum-scheduler-add-btn:hover{background:var(--secondary-background-color)}.ha-vacuum-scheduler-add-btn:disabled{cursor:default;opacity:.45}.ha-vacuum-scheduler-add-btn ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-schedule-list{gap:8px;display:grid}.ha-vacuum-scheduler-schedule-rows{gap:8px;width:100%;min-height:48px;margin:0;padding:0;list-style:none;display:grid}.ha-vacuum-scheduler-schedule-item{border:1px solid var(--divider-color);border-radius:8px;grid-template-columns:20px 48px minmax(0,1fr) minmax(88px,108px) 32px;align-items:center;gap:6px;min-width:0;min-height:42px;padding:5px 7px;list-style:none;display:grid}.ha-vacuum-scheduler-schedule-days,.ha-vacuum-scheduler-schedule-time{background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;border-radius:6px;width:100%;min-width:0;min-height:30px;font-size:13px}.ha-vacuum-scheduler-schedule-days{grid-template-columns:repeat(7,minmax(0,1fr));padding:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-schedule-days button{appearance:none;border:0;border-right:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;font:inherit;background:0 0;justify-content:center;align-items:center;min-width:0;min-height:28px;padding:0;font-size:11px;font-weight:700;line-height:1;display:flex}.ha-vacuum-scheduler-schedule-days button:last-child{border-right:0}.ha-vacuum-scheduler-schedule-days button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-schedule-days button[data-pressed]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-schedule-days button:disabled,.ha-vacuum-scheduler-schedule-days button[data-disabled]{cursor:default}.ha-vacuum-scheduler-ui-tooltip-positioner{z-index:20}.ha-vacuum-scheduler-ui-tooltip{background:var(--primary-text-color,#1c1c1c);color:var(--card-background-color,#fff);font:inherit;pointer-events:none;border-radius:5px;max-width:220px;padding:5px 7px;font-size:11px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-schedule-time{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2px;height:30px;padding:0 5px;display:grid}.ha-vacuum-scheduler-schedule-time input{appearance:textfield;color:var(--primary-text-color);font:inherit;text-align:center;background:0 0;border:0;min-width:0;height:100%;padding:0;font-size:13px;font-weight:700}.ha-vacuum-scheduler-schedule-time input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-schedule-time input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-schedule-time input:focus{outline:0}.ha-vacuum-scheduler-schedule-time:focus-within{border-color:var(--primary-color)}.ha-vacuum-scheduler-schedule-time span{color:var(--secondary-text-color);font-size:13px;font-weight:700;line-height:1}.ha-vacuum-scheduler-drag-handle{color:var(--secondary-text-color);cursor:grab;background:0 0;border:0;justify-content:center;min-width:20px;padding:0;display:inline-flex}.ha-vacuum-scheduler-drag-handle ha-icon{--mdc-icon-size:18px;pointer-events:none}.ha-vacuum-scheduler-drag-handle:hover,.ha-vacuum-scheduler-drag-handle:focus-visible{color:var(--primary-text-color)}.ha-vacuum-scheduler-drag-handle:active{cursor:grabbing}.ha-vacuum-scheduler-schedule-enabled{justify-self:center;min-width:0;max-width:48px}.ha-vacuum-scheduler-delete-btn{appearance:none;color:var(--error-color);cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;justify-self:center;align-items:center;width:32px;min-width:0;height:32px;padding:0;display:flex}.ha-vacuum-scheduler-delete-btn:hover{background:color-mix(in srgb, var(--error-color) 10%, transparent)}.ha-vacuum-scheduler-delete-btn:disabled{cursor:default;opacity:.45}.ha-vacuum-scheduler-delete-btn ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-schedule-error{color:var(--error-color);margin:0;font-size:12px}@media (width<=760px){.ha-vacuum-scheduler-section-head{flex-direction:column;align-items:stretch}[data-layout-id=schedule-section]>.ha-vacuum-scheduler-section-head,[data-layout-id=current-run]>.ha-vacuum-scheduler-section-head,[data-layout-id=rooms-section]>.ha-vacuum-scheduler-section-head{flex-direction:row;align-items:center}[data-layout-id=schedule-section] .ha-vacuum-scheduler-add-btn{margin-left:auto}.ha-vacuum-scheduler-rooms{grid-template-columns:1fr}.ha-vacuum-scheduler-room-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ha-vacuum-scheduler-schedule-item{grid-template-columns:20px 48px minmax(0,1fr) 32px}.ha-vacuum-scheduler-schedule-days{grid-area:2/1/auto/-1}.ha-vacuum-scheduler-schedule-time{grid-area:1/3}.ha-vacuum-scheduler-delete-btn,.ha-vacuum-scheduler-drag-handle,.ha-vacuum-scheduler-schedule-enabled{grid-row:1}}@media (width<=420px){.ha-vacuum-scheduler-room-controls{grid-template-columns:1fr}.ha-vacuum-scheduler-compact-field{grid-template-columns:58px minmax(0,1fr)}.ha-vacuum-scheduler-frequency-stepper{grid-template-columns:28px 64px 28px}.ha-vacuum-scheduler-frequency-field button{width:28px}.ha-vacuum-scheduler-frequency-field input{width:64px}}.ha-vacuum-scheduler-cleaning-plan-card{color:var(--ha-color-text-primary,var(--primary-text-color));font-family:var(--ha-font-family-body,Roboto, \"Noto Sans\", sans-serif);gap:var(--ha-space-3,12px);padding:var(--ha-space-4,16px);position:relative}.ha-vacuum-scheduler-cleaning-plan-card,.ha-vacuum-scheduler-cleaning-plan-card *{box-sizing:border-box}.ha-vacuum-scheduler-cleaning-plan-card [data-layout-id=current-run],.ha-vacuum-scheduler-cleaning-plan-card>.ha-vacuum-scheduler-view-frame{flex-direction:column;flex:auto;min-height:0;display:flex}.ha-vacuum-scheduler-card-header{align-items:center;gap:var(--ha-space-2,8px);grid-template-columns:minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-card-header-copy{min-width:0}.ha-vacuum-scheduler-card-header-copy h2,.ha-vacuum-scheduler-card-header-copy p{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.ha-vacuum-scheduler-card-header-copy p,.ha-vacuum-scheduler-view-head-copy p{color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-card-header-actions,.ha-vacuum-scheduler-view-head-actions,.ha-vacuum-scheduler-timeline-main,.ha-vacuum-scheduler-timeline-side,.ha-vacuum-scheduler-footer-actions,.ha-vacuum-scheduler-inline-error-actions{align-items:center;gap:var(--ha-space-2,8px);display:flex}.ha-vacuum-scheduler-card-header-actions,.ha-vacuum-scheduler-view-head-actions{flex:none;justify-content:flex-end}.ha-vacuum-scheduler-icon-button{appearance:none;color:var(--ha-color-text-secondary,var(--secondary-text-color));cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;align-items:center;min-width:0;padding:0;display:inline-flex}.ha-vacuum-scheduler-icon-button:hover{background:var(--ha-color-fill-neutral-normal-hover,var(--secondary-background-color));color:var(--ha-color-text-primary,var(--primary-text-color))}.ha-vacuum-scheduler-touch-button{width:40px;height:40px}.ha-vacuum-scheduler-touch-button ha-icon{--mdc-icon-size:21px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);color:var(--ha-color-text-primary,var(--primary-text-color));height:40px;padding:0 var(--ha-space-3,12px);justify-content:center;align-items:center;gap:5px;font-size:12px;display:inline-flex}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button:hover{background:var(--ha-color-fill-neutral-normal-hover,var(--secondary-background-color));border-color:var(--ha-color-border-neutral-normal,var(--divider-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button:disabled{color:var(--ha-color-text-disabled,var(--disabled-text-color));opacity:.55}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-primary-action{background:var(--ha-color-fill-primary-loud-resting,var(--primary-color));border-color:var(--ha-color-border-primary-loud,var(--primary-color));color:var(--ha-color-on-primary-loud,var(--text-primary-color,#fff))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-primary-action:hover{background:var(--ha-color-fill-primary-loud-hover,var(--primary-color));border-color:var(--ha-color-border-primary-loud,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-danger-action{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));border-color:var(--ha-color-border-danger-normal,var(--error-color));color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-view-frame{align-self:stretch;gap:var(--ha-space-3,12px);flex-direction:column;min-width:0;min-height:100%;display:flex}.ha-vacuum-scheduler-view-head{align-items:center;gap:var(--ha-space-2,8px);grid-template-columns:40px minmax(0,1fr) auto;min-height:44px;display:grid}.ha-vacuum-scheduler-view-head-copy{min-width:0}.ha-vacuum-scheduler-view-head-copy h3,.ha-vacuum-scheduler-view-head-copy p{margin:0}.ha-vacuum-scheduler-view-head-copy h3{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px}.ha-vacuum-scheduler-view-head-copy p{font-size:12px}.ha-vacuum-scheduler-view-scroll{align-content:start;gap:var(--ha-space-3,12px);flex:auto;min-width:0;min-height:0;display:grid}.ha-vacuum-scheduler-footer-actions{padding-top:var(--ha-space-2,8px);flex-wrap:wrap;justify-content:flex-end;margin-top:auto}.ha-vacuum-scheduler-flow-actions{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));width:100%;display:grid}.ha-vacuum-scheduler-flow-actions .ha-vacuum-scheduler-action-button{width:100%;height:44px}.ha-vacuum-scheduler-run-actions{grid-template-columns:repeat(3,minmax(0,1fr))}@container (width<=360px){.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button ha-icon{display:none}.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button{font-size:11px}}.ha-vacuum-scheduler-quick{--accent:var(--ha-color-on-primary-normal,var(--primary-color));--line:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:minmax(0,1fr);gap:16px;display:grid}.ha-vacuum-scheduler-quick button:not(.ha-vacuum-scheduler-action-button){font:inherit;color:var(--accent);cursor:pointer;overflow-wrap:anywhere;background:0 0;border:0;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:40px;padding:4px;font-size:13px;font-weight:500;display:flex}.ha-vacuum-scheduler-quick button:disabled{opacity:.6;cursor:default}.ha-vacuum-scheduler-quick small{color:var(--secondary-text-color);margin-top:3px;font-size:12px;font-weight:400;display:block}.ha-vacuum-scheduler-quick ha-icon{--mdc-icon-size:20px;flex:none}.ha-vacuum-scheduler-quick :is(.quick-heading,.quick-tools,.quick-favorites){justify-content:space-between;align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-quick .quick-heading{min-height:40px;margin:-8px 0 2px}.ha-vacuum-scheduler-quick .quick-heading h3{margin:0}.ha-vacuum-scheduler-quick .quick-favorites{flex-wrap:wrap;justify-content:flex-start}.ha-vacuum-scheduler-quick .quick-favorites button{background:color-mix(in srgb, var(--accent) 10%, transparent);text-align:left;border-radius:22px;max-width:100%;padding:6px 12px}.ha-vacuum-scheduler-quick .quick-rooms,.ha-vacuum-scheduler-quick .quick-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;display:grid}.ha-vacuum-scheduler-quick .quick-modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.ha-vacuum-scheduler-quick .quick-rooms button,.ha-vacuum-scheduler-quick .quick-modes button{color:inherit;border:1px solid var(--line);border-radius:12px}.ha-vacuum-scheduler-quick .quick-rooms button{text-align:left;justify-content:space-between;min-height:64px;padding:10px;font-size:15px}.ha-vacuum-scheduler-quick .quick-rooms ha-icon{color:var(--secondary-text-color)}.ha-vacuum-scheduler-quick .quick-modes button{-webkit-hyphens:auto;hyphens:auto;flex-direction:column;padding:8px 2px;font-size:12px}.ha-vacuum-scheduler-quick button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)}.ha-vacuum-scheduler-quick button[aria-pressed=true] ha-icon{color:var(--accent)}.ha-vacuum-scheduler-quick .ha-vacuum-scheduler-primary-action{border-radius:12px;width:100%;height:48px;font-size:16px}.ha-vacuum-scheduler-quick .ha-vacuum-scheduler-primary-action:disabled{color:var(--secondary-text-color);background:var(--secondary-background-color);opacity:1;border-color:#0000}.ha-vacuum-scheduler-favorite label{gap:6px;font-size:13px;font-weight:500;display:grid}.ha-vacuum-scheduler-favorite p{margin-top:6px}.ha-vacuum-scheduler-favorite [role=alert]{color:var(--error-color)}.ha-vacuum-scheduler-favorite input{font:inherit;color:inherit;border:1px solid var(--ha-color-border-neutral-normal,var(--divider-color));background:0 0;border-radius:8px;flex:1;min-width:0;padding:10px;font-size:16px}.ha-vacuum-scheduler-queue .ha-vacuum-scheduler-section-head-actions{margin-bottom:8px}.ha-vacuum-scheduler-queue summary{cursor:pointer;color:var(--primary-color);padding:14px 0;font-size:14px}.ha-vacuum-scheduler-progress{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border-radius:12px;gap:12px;padding:16px;display:grid}.ha-vacuum-scheduler-progress div{overflow-wrap:anywhere;gap:4px;display:grid}.ha-vacuum-scheduler-progress span{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-progress progress{accent-color:var(--primary-color);width:100%;height:8px}.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button{white-space:normal;overflow-wrap:anywhere;min-width:0;padding:0 4px}.ha-vacuum-scheduler-next-cleanup{border-top:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));align-items:center;gap:var(--ha-space-3,12px);min-height:44px;padding-top:var(--ha-space-2,8px);justify-content:space-between;display:flex}.ha-vacuum-scheduler-next-cleanup .ha-vacuum-scheduler-action-button{white-space:normal;flex-shrink:0;max-width:46%}.ha-vacuum-scheduler-next-cleanup>div{align-items:baseline;gap:var(--ha-space-1,4px) var(--ha-space-2,8px);flex-wrap:wrap;min-width:0;display:flex}.ha-vacuum-scheduler-next-cleanup span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-next-cleanup strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px;font-weight:500}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head{margin-bottom:var(--ha-space-2,8px);flex-direction:row;align-items:center}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head>div{min-width:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head-actions-only{justify-content:flex-end}.ha-vacuum-scheduler-active-queue-head p{font-size:12px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-list{gap:6px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border-radius:var(--ha-border-radius-md,8px);gap:var(--ha-space-2,8px);min-height:52px;padding:var(--ha-space-2,8px);border:1px solid #0000}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-running,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-queued{border-color:var(--ha-color-border-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-main{min-width:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-copy strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px;font-weight:600}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-copy span{color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-badge{background:var(--ha-color-fill-primary-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-status-failed{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-queue-step-editable{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr) 40px;display:grid}.ha-vacuum-scheduler-queue-step:not(.ha-vacuum-scheduler-queue-step-editable){grid-template-columns:minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-active-step-actions{gap:var(--ha-space-1,4px);display:flex}.ha-vacuum-scheduler-active-step-actions .ha-vacuum-scheduler-action-button{height:36px;padding-inline:var(--ha-space-2,8px)}.ha-vacuum-scheduler-queue-step[data-dragging=true],.ha-vacuum-scheduler-plan-step[data-dragging=true]{box-shadow:var(--ha-card-box-shadow,0 4px 12px #0000002e);opacity:.82;z-index:2}.ha-vacuum-scheduler-plan-step{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-icon{--mdc-icon-size:25px}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-side{flex-wrap:nowrap;gap:0}.ha-vacuum-scheduler-sort-handle{touch-action:none;border-radius:50%;justify-content:center;align-items:center;width:40px;height:40px}.ha-vacuum-scheduler-sort-handle ha-icon{--mdc-icon-size:22px}.ha-vacuum-scheduler-selected-room-row{border-color:var(--ha-color-border-primary-normal,var(--primary-color));grid-template-columns:40px minmax(0,1fr) 40px;display:grid}.ha-vacuum-scheduler-settings-order-row{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr);display:grid}.ha-vacuum-scheduler-available-room-row{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color))}.ha-vacuum-scheduler-picker-section{gap:6px;display:grid}.ha-vacuum-scheduler-picker-section .ha-vacuum-scheduler-section-head{margin-bottom:0}.ha-vacuum-scheduler-compact-empty{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px dashed var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);color:var(--ha-color-text-secondary,var(--secondary-text-color));min-height:44px;padding:var(--ha-space-2,8px) 10px;align-items:center;font-size:12px;display:flex}.ha-vacuum-scheduler-plan-editor{gap:var(--ha-space-2,8px);display:grid}.ha-vacuum-scheduler-plan-editor .ha-vacuum-scheduler-compact-field{grid-template-columns:74px minmax(0,1fr);min-height:52px}.ha-vacuum-scheduler-touch-segments button{min-height:40px}.ha-vacuum-scheduler-inline-error{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-danger-normal,var(--error-color));border-radius:var(--ha-border-radius-md,8px);gap:var(--ha-space-2,8px);padding:10px;display:grid}.ha-vacuum-scheduler-inline-error-copy{align-items:flex-start;gap:var(--ha-space-2,8px);display:flex}.ha-vacuum-scheduler-inline-error-copy>ha-icon{--mdc-icon-size:22px;color:var(--ha-color-on-danger-normal,var(--error-color));flex:none}.ha-vacuum-scheduler-inline-error-copy>div{gap:2px;display:grid}.ha-vacuum-scheduler-inline-error-copy strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px}.ha-vacuum-scheduler-inline-error-copy span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-inline-error-actions{flex-wrap:wrap;justify-content:flex-end}.ha-vacuum-scheduler-confirmation-backdrop,.ha-vacuum-scheduler-confirmation-viewport{position:absolute;inset:0}.ha-vacuum-scheduler-confirmation-backdrop{background:var(--ha-color-overlay-backdrop,#00000070);border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));z-index:30}.ha-vacuum-scheduler-confirmation-viewport{padding:var(--ha-space-4,16px);z-index:31;justify-content:center;align-items:center;display:flex}.ha-vacuum-scheduler-confirmation-dialog{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border:1px solid var(--ha-color-border-neutral-normal,var(--divider-color));border-radius:var(--ha-border-radius-lg,12px);box-shadow:var(--ha-card-box-shadow,0 8px 24px #0000003d);gap:var(--ha-space-3,12px);max-width:320px;padding:var(--ha-space-4,16px);width:100%;display:grid}.ha-vacuum-scheduler-confirmation-dialog>ha-icon{--mdc-icon-size:28px;color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-confirmation-copy{gap:var(--ha-space-1,4px);display:grid}.ha-vacuum-scheduler-confirmation-title,.ha-vacuum-scheduler-confirmation-description{margin:0}.ha-vacuum-scheduler-confirmation-title{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px;font-weight:600}.ha-vacuum-scheduler-confirmation-description{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:13px;line-height:1.4}.ha-vacuum-scheduler-confirmation-actions{gap:var(--ha-space-2,8px);grid-template-columns:repeat(2,minmax(0,1fr));display:grid}.ha-vacuum-scheduler-confirmation-actions .ha-vacuum-scheduler-action-button{white-space:normal;width:100%;height:auto;min-height:44px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-confirm-action{background:var(--ha-color-fill-danger-loud-resting,var(--error-color));border-color:var(--ha-color-border-danger-loud,var(--error-color));color:var(--ha-color-on-danger-loud,#fff)}.ha-vacuum-scheduler-settings-tabs{z-index:2;position:sticky;top:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group{background:var(--ha-color-form-background,var(--secondary-background-color));border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button[data-pressed]{background:var(--ha-color-fill-primary-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border:0;border-bottom:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:0;min-height:48px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs button{color:var(--ha-color-text-secondary,var(--secondary-text-color));min-height:48px;padding:0 var(--ha-space-3,12px);background:0 0;border:0;border-bottom:3px solid #0000;border-radius:0;font-size:14px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs button[data-pressed]{border-bottom-color:var(--ha-color-border-primary-normal,var(--primary-color));color:var(--ha-color-on-primary-normal,var(--primary-color));background:0 0}.ha-vacuum-scheduler-settings-rooms,.ha-vacuum-scheduler-settings-rooms .ha-vacuum-scheduler-rooms{gap:var(--ha-space-2,8px);display:grid}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border-color:var(--ha-card-border-color,var(--ha-color-border-neutral-quiet,var(--divider-color)));border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));gap:0;padding:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-head{min-height:52px;padding:0 var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-title span{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px}.ha-vacuum-scheduler-room-settings-meta{gap:var(--ha-space-2,8px);grid-template-columns:repeat(2,auto);display:grid}.ha-vacuum-scheduler-room-settings-meta>span{justify-items:end;line-height:1.2;display:grid}.ha-vacuum-scheduler-room-settings-meta small{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:10px}.ha-vacuum-scheduler-room-settings-meta strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:11px;font-weight:500}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-controls{padding-bottom:var(--ha-space-1,4px);grid-template-columns:minmax(0,1fr);gap:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-compact-field{min-height:52px;padding:6px var(--ha-space-3,12px);background:0 0;border-radius:0;grid-template-columns:82px minmax(0,1fr)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-segment-group button{min-height:40px;padding-inline:var(--ha-space-1,4px);font-size:13px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-stepper{grid-template-columns:40px 56px 40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-control{justify-content:flex-end}.ha-vacuum-scheduler-room-schedule-control{align-items:center;gap:var(--ha-space-1,4px);justify-content:flex-end;min-width:0;display:flex}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field{grid-template-columns:74px minmax(0,1fr)}.ha-vacuum-scheduler-room-schedule-control .ha-vacuum-scheduler-room-enabled-switch{margin-inline:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field .ha-vacuum-scheduler-frequency-stepper{grid-template-columns:30px 40px 30px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field button{width:30px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field input,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-field button{width:40px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-field input{width:56px;height:40px}.ha-vacuum-scheduler-settings-preferences{gap:var(--ha-space-3,12px);display:grid}.ha-vacuum-scheduler-preference-row{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);align-items:center;gap:var(--ha-space-3,12px);min-height:56px;padding:var(--ha-space-2,8px) var(--ha-space-3,12px);justify-content:space-between;display:flex}.ha-vacuum-scheduler-preference-row>div{gap:2px;display:grid}.ha-vacuum-scheduler-preference-row strong{font-size:13px}.ha-vacuum-scheduler-preference-row span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-strategy-field{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);min-height:56px;padding:var(--ha-space-2,8px) var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-rows{gap:var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-item{gap:var(--ha-space-2,8px);grid-template-columns:40px 48px minmax(0,1fr) 40px;padding:10px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-add-btn,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-delete-btn,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-item>.ha-vacuum-scheduler-drag-handle{align-items:center;width:40px;min-width:40px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-days button,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-time{min-height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-time{grid-area:1/3;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-days{grid-area:2/1/auto/-1}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch{background:var(--ha-color-fill-neutral-loud-resting,var(--switch-unchecked-track-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch:checked,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch[data-checked]{background:var(--ha-color-fill-primary-loud-resting,var(--switch-checked-track-color))}@media (width<=520px){.ha-vacuum-scheduler-cleaning-plan-card{gap:var(--ha-space-3,12px);padding:var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button{padding-inline:var(--ha-space-2,8px)}.ha-vacuum-scheduler-card-header-actions{gap:var(--ha-space-1,4px)}.ha-vacuum-scheduler-plan-step{grid-template-columns:40px minmax(0,1fr)}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-side{grid-column:2;justify-self:end}.ha-vacuum-scheduler-queue-step.ha-vacuum-scheduler-running{grid-template-columns:minmax(0,1fr)}.ha-vacuum-scheduler-queue-step.ha-vacuum-scheduler-running .ha-vacuum-scheduler-timeline-side{justify-self:stretch}.ha-vacuum-scheduler-active-step-actions,.ha-vacuum-scheduler-active-step-actions .ha-vacuum-scheduler-action-button{flex:1 1 0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-head{padding-block:var(--ha-space-2,8px);align-items:flex-start}.ha-vacuum-scheduler-room-settings-meta{gap:var(--ha-space-1,4px)}}";
 // src/ha-client.ts
 async function hn(e, t) {
 	let n = e?.connection;
@@ -1738,7 +1749,7 @@ function Y(e, t, n, r, i, a) {
 		__i: -1,
 		__u: 0
 	};
-	return (i || a) && (l.__source = i, l.__self = a), H.vnode && H.vnode(l), l;
+	return (i || a) && (l.__source = i, l.__self = a), V.vnode && V.vnode(l), l;
 }
 // src/state/vacuum-scheduler-store.tsx
 J();
@@ -1746,7 +1757,7 @@ var Vn = "10:00", Hn = "monday";
 function Un() {
 	return `schedule-${crypto.randomUUID()}`;
 }
-var Wn = V(void 0);
+var Wn = ue(void 0);
 function Gn(e) {
 	return e.map((e) => ({
 		...e,
@@ -2171,7 +2182,7 @@ function Dr() {
 }
 // node_modules/.pnpm/@dnd-kit+core@6.3.1_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0_/node_modules/@dnd-kit/core/dist/core.esm.js
 J();
-var Or = /*#__PURE__*/ V(null);
+var Or = /*#__PURE__*/ ue(null);
 function kr(e) {
 	let t = Pe(Or);
 	W(() => {
@@ -3328,7 +3339,7 @@ var ba = [{
 	measureDroppableContainers: Fr,
 	windowRect: null,
 	measuringScheduled: !1
-}, Ta = /*#__PURE__*/ V({
+}, Ta = /*#__PURE__*/ ue({
 	activatorEvent: null,
 	activators: [],
 	active: null,
@@ -3338,7 +3349,7 @@ var ba = [{
 	draggableNodes: /*#__PURE__*/ new Map(),
 	over: null,
 	measureDroppableContainers: Fr
-}), Ea = /*#__PURE__*/ V(wa);
+}), Ea = /*#__PURE__*/ ue(wa);
 function Da() {
 	return {
 		draggable: {
@@ -3516,7 +3527,7 @@ function Ma(e) {
 		n
 	]);
 }
-var Na = /*#__PURE__*/ V({
+var Na = /*#__PURE__*/ ue({
 	...Rr,
 	scaleX: 1,
 	scaleY: 1
@@ -3557,7 +3568,7 @@ var Fa = /*#__PURE__*/ mt(function(e) {
 		over: null,
 		scrollableAncestors: [],
 		scrollAdjustedTranslate: null
-	}), re = b.getNodeFor(z.current.over?.id), ie = ya({ measure: M.dragOverlay.measure }), ae = ie.nodeRef.current ?? I, B = g ? ie.rect ?? R : null, oe = !!(ie.nodeRef.current && ie.rect), se = ca(oe ? null : R), ce = ha(ae ? er(ae) : null), le = ua(g ? re ?? I : null), V = _a(le), ue = Aa(c, {
+	}), re = b.getNodeFor(z.current.over?.id), ie = ya({ measure: M.dragOverlay.measure }), ae = ie.nodeRef.current ?? I, B = g ? ie.rect ?? R : null, oe = !!(ie.nodeRef.current && ie.rect), se = ca(oe ? null : R), ce = ha(ae ? er(ae) : null), le = ua(g ? re ?? I : null), ue = _a(le), de = Aa(c, {
 		transform: {
 			x: y.x - se.x,
 			y: y.y - se.y,
@@ -3572,15 +3583,15 @@ var Fa = /*#__PURE__*/ mt(function(e) {
 		over: z.current.over,
 		overlayNodeRect: ie.rect,
 		scrollableAncestors: le,
-		scrollableAncestorRects: V,
+		scrollableAncestorRects: ue,
 		windowRect: ce
-	}), de = ee ? hr(ee, y) : null, H = da(le), fe = fa(H), pe = fa(H, [R]), me = hr(ue, fe), he = B ? Qr(B, ue) : null, ge = C && he ? o({
+	}), fe = ee ? hr(ee, y) : null, V = da(le), pe = fa(V), me = fa(V, [R]), H = hr(de, pe), he = B ? Qr(B, de) : null, ge = C && he ? o({
 		active: C,
 		collisionRect: he,
 		droppableRects: N,
 		droppableContainers: j,
-		pointerCoordinates: de
-	}) : null, _e = Ur(ge, "id"), [ve, ye] = U(null), be = Yr(oe ? ue : hr(ue, pe), ve?.rect ?? null, R), xe = G(null), Se = q((e, t) => {
+		pointerCoordinates: fe
+	}) : null, _e = Ur(ge, "id"), [ve, ye] = U(null), be = Yr(oe ? de : hr(de, me), ve?.rect ?? null, R), xe = G(null), Se = q((e, t) => {
 		let { sensor: n, options: r } = t;
 		if (w.current == null) return;
 		let i = v.get(w.current);
@@ -3685,8 +3696,8 @@ var Fa = /*#__PURE__*/ mt(function(e) {
 			activatorEvent: n,
 			collisions: r,
 			delta: {
-				x: me.x,
-				y: me.y
+				x: H.x,
+				y: H.y
 			},
 			over: i
 		};
@@ -3696,7 +3707,7 @@ var Fa = /*#__PURE__*/ mt(function(e) {
 				event: a
 			});
 		});
-	}, [me.x, me.y]), W(() => {
+	}, [H.x, H.y]), W(() => {
 		let { active: e, activatorEvent: t, collisions: n, droppableContainers: r, scrollAdjustedTranslate: i } = z.current;
 		if (!e || w.current == null || !t || !i) return;
 		let { onDragOver: a } = k.current, o = r.get(_e), s = o && o.rect.current ? {
@@ -3734,7 +3745,7 @@ var Fa = /*#__PURE__*/ mt(function(e) {
 			droppableContainers: b,
 			over: ve,
 			scrollableAncestors: le,
-			scrollAdjustedTranslate: me
+			scrollAdjustedTranslate: H
 		}, S.current = {
 			initial: B,
 			translated: he
@@ -3751,14 +3762,14 @@ var Fa = /*#__PURE__*/ mt(function(e) {
 		b,
 		ve,
 		le,
-		me
+		H
 	]), qi({
 		...L,
 		delta: y,
 		draggingRect: he,
-		pointerCoordinates: de,
+		pointerCoordinates: fe,
 		scrollableAncestors: le,
-		scrollableAncestorRects: V
+		scrollableAncestorRects: ue
 	});
 	let we = K(() => ({
 		active: C,
@@ -3774,7 +3785,7 @@ var Fa = /*#__PURE__*/ mt(function(e) {
 		over: ve,
 		measureDroppableContainers: P,
 		scrollableAncestors: le,
-		scrollableAncestorRects: V,
+		scrollableAncestorRects: ue,
 		measuringConfiguration: M,
 		measuringScheduled: F,
 		windowRect: ce
@@ -3792,7 +3803,7 @@ var Fa = /*#__PURE__*/ mt(function(e) {
 		ve,
 		P,
 		le,
-		V,
+		ue,
 		M,
 		F,
 		ce
@@ -3828,7 +3839,7 @@ var Fa = /*#__PURE__*/ mt(function(e) {
 			enabled: n
 		} : { enabled: n };
 	}
-}), Ia = /*#__PURE__*/ V(null), La = "button", Ra = "Draggable";
+}), Ia = /*#__PURE__*/ ue(null), La = "button", Ra = "Draggable";
 function za(e) {
 	let { id: t, data: n, disabled: r = !1, attributes: i } = e, a = pr(Ra), { activators: o, activatorEvent: s, active: c, activeNodeRect: l, ariaDescribedById: u, draggableNodes: d, over: f } = Pe(Ta), { role: p = La, roleDescription: m = "draggable", tabIndex: h = 0 } = i ?? {}, g = c?.id === t, _ = Pe(g ? Na : Ia), [v, y] = ur(), [b, x] = ur(), S = ma(o, t), C = cr(n);
 	return ar(() => (d.set(t, {
@@ -5107,7 +5118,7 @@ function rl(e, t, n) {
 var il = "none", al = "trigger-press", ol = "trigger-hover", sl = "trigger-focus", cl = "outside-press", ll = "item-press", ul = "close-press", dl = "increment-press", fl = "decrement-press", pl = "input-change", ml = "input-clear", hl = "input-blur", gl = "input-paste", _l = "focus-out", vl = "escape-key", yl = "list-navigation", bl = "keyboard", xl = "wheel", Sl = "cancel-open", Cl = "disabled", wl = "imperative-action", Tl = "window-resize";
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
 J();
-var El = /*#__PURE__*/ V({
+var El = /*#__PURE__*/ ue({
 	hasProvider: !1,
 	timeoutMs: 0,
 	delayRef: { current: 0 },
@@ -5741,7 +5752,7 @@ var Td = { style: { transition: "none" } }, Ed = { fallbackAxisSide: "none" }, D
 };
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
 J();
-var kd = /*#__PURE__*/ V(null), Ad = () => Pe(kd), jd = Fu("portal");
+var kd = /*#__PURE__*/ ue(null), Ad = () => Pe(kd), jd = Fu("portal");
 function Md(e = {}) {
 	let { ref: t, container: n, componentProps: r = us, elementProps: i } = e, a = Qu(), o = Ad()?.portalNode, [s, c] = U(null), [l, u] = U(null), d = Z((e) => {
 		e !== null && u(e);
@@ -5834,7 +5845,7 @@ function Pd() {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
 J();
-var Fd = /*#__PURE__*/ V(null), Id = /*#__PURE__*/ V(null), Ld = () => Pe(Fd)?.id || null, Rd = (e) => {
+var Fd = /*#__PURE__*/ ue(null), Id = /*#__PURE__*/ ue(null), Ld = () => Pe(Fd)?.id || null, Rd = (e) => {
 	let t = Pe(Id);
 	return e ?? t;
 };
@@ -7446,7 +7457,7 @@ function $f(e, t) {
 		let t = n.current[F.current], r = z.current;
 		t && e(t), (ne.current ? (e) => e() : (e) => se.request(e))(() => {
 			let i = n.current[F.current] || t;
-			i && (t || e(i), pe && (r || !ee.current) && i.scrollIntoView?.({
+			i && (t || e(i), me && (r || !ee.current) && i.scrollIntoView?.({
 				block: "nearest",
 				inline: "nearest"
 			}));
@@ -7506,14 +7517,14 @@ function $f(e, t) {
 	]), X(() => {
 		R.current = T, te.current = !!E;
 	});
-	let V = r != null, ue = Z((e) => {
+	let ue = r != null, de = Z((e) => {
 		if (!ae.current) return;
 		let t = n.current.indexOf(e.currentTarget);
 		t !== -1 && (F.current !== t || r !== t) && (F.current = t, L(e));
-	}), de = Z(() => v ?? N?.nodesRef.current.find((e) => e.id === M)?.context?.dataRef?.current.orientation), H = Z(() => iu(n, ie.current)), fe = Z((t) => {
+	}), fe = Z(() => v ?? N?.nodesRef.current.find((e) => e.id === M)?.context?.dataRef?.current.orientation), V = Z(() => iu(n, ie.current)), pe = Z((t) => {
 		if (ee.current = !1, ne.current = !0, t.which === 229 || !ae.current && t.currentTarget === j.current) return;
 		if (l && Qf(t.key, g, u, w)) {
-			Yf(t.key, de()) || lc(t), e.setOpen(!1, $(yl, t.nativeEvent));
+			Yf(t.key, fe()) || lc(t), e.setOpen(!1, $(yl, t.nativeEvent));
 			let n = S?.current ?? D;
 			vs(n) && n.focus();
 			return;
@@ -7541,15 +7552,15 @@ function $f(e, t) {
 			});
 			f && (ne.current = !1), F.current = l, L(t);
 		}
-	}), pe = K(() => ({
+	}), me = K(() => ({
 		onFocus(e) {
-			ne.current = !0, ue(e);
+			ne.current = !0, de(e);
 		},
 		onClick({ currentTarget: e }) {
 			d || e.focus({ preventScroll: !0 });
 		},
 		onMouseMove(e) {
-			qf(e) || (ne.current = !0, z.current = !1, p && ue(e));
+			qf(e) || (ne.current = !0, z.current = !1, p && de(e));
 		},
 		onPointerLeave(e) {
 			if (!ae.current || !ee.current || e.pointerType === "touch") return;
@@ -7561,7 +7572,7 @@ function $f(e, t) {
 			}
 		}
 	}), [
-		ue,
+		de,
 		ae,
 		j,
 		p,
@@ -7569,14 +7580,14 @@ function $f(e, t) {
 		L,
 		oe,
 		d
-	]), me = K(() => d && T && V && { "aria-activedescendant": `${y}-${r}` }, [
+	]), H = K(() => d && T && ue && { "aria-activedescendant": `${y}-${r}` }, [
 		d,
 		T,
-		V,
+		ue,
 		y,
 		r
 	]), he = K(() => ({
-		...A ? {} : me,
+		...A ? {} : H,
 		onKeyDown(t) {
 			if (t.key === "Tab" && t.shiftKey && T && !d) {
 				let n = _c(t.nativeEvent);
@@ -7586,14 +7597,14 @@ function $f(e, t) {
 				e.setOpen(!1, r);
 				let i = S?.current ?? D;
 				!r.isCanceled && vs(i) && i.focus();
-			} else fe(t);
+			} else pe(t);
 		},
 		onPointerMove(e) {
 			qf(e) || (ee.current = !0);
 		}
 	}), [
-		me,
-		fe,
+		H,
+		pe,
 		j,
 		A,
 		e,
@@ -7615,14 +7626,14 @@ function $f(e, t) {
 			onKeyDown(n) {
 				let r = e.select("open");
 				ee.current = !1;
-				let i = n.key.startsWith("Arrow"), a = Zf(n.key, de(), u), o = Yf(n.key, r ? g : _), s = (l ? a : o) || n.key === "Enter" || n.key.trim() === "";
-				if (d && r && (!l || qc(n.currentTarget))) return fe(n);
+				let i = n.key.startsWith("Arrow"), a = Zf(n.key, fe(), u), o = Yf(n.key, r ? g : _), s = (l ? a : o) || n.key === "Enter" || n.key.trim() === "";
+				if (d && r && (!l || qc(n.currentTarget))) return pe(n);
 				if (r || m || !i) {
 					if (s) {
-						let e = Yf(n.key, de());
+						let e = Yf(n.key, fe());
 						I.current = l && e ? null : n.key;
 					}
-					l ? a && (lc(n), r ? (F.current = H(), L(n), d && j.current?.focus()) : t(n)) : o && (B.current != null && (F.current = B.current), lc(n), !r && m ? t(n) : fe(n), r && L(n));
+					l ? a && (lc(n), r ? (F.current = V(), L(n), d && j.current?.focus()) : t(n)) : o && (B.current != null && (F.current = B.current), lc(n), !r && m ? t(n) : pe(n), r && L(n));
 				}
 			},
 			onFocus(t) {
@@ -7634,35 +7645,35 @@ function $f(e, t) {
 			onClick: n
 		};
 	}, [
-		fe,
+		pe,
 		f,
-		H,
+		V,
 		l,
 		L,
 		e,
 		m,
 		g,
 		_,
-		de,
+		fe,
 		u,
 		B,
 		d,
 		j
 	]), _e = K(() => ({
-		...me,
+		...H,
 		...ge
-	}), [me, ge]);
+	}), [H, ge]);
 	return K(() => a ? {
 		reference: _e,
 		floating: he,
-		item: pe,
+		item: me,
 		trigger: ge
 	} : {}, [
 		a,
 		_e,
 		he,
 		ge,
-		pe
+		me
 	]);
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useTypeahead.mjs
@@ -8576,7 +8587,7 @@ var sm = (e, t) => {
 };
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/root/SelectRootContext.mjs
 J();
-var fm = /*#__PURE__*/ V(void 0), pm = /*#__PURE__*/ V(void 0);
+var fm = /*#__PURE__*/ ue(void 0), pm = /*#__PURE__*/ ue(void 0);
 function mm() {
 	let e = Pe(fm);
 	if (e === void 0) throw Error(Bo(60));
@@ -8612,7 +8623,7 @@ var gm = "data-valid", _m = "data-invalid", vm = {
 } };
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/field-root-context/FieldRootContext.mjs
 J();
-var xm = /*#__PURE__*/ V({
+var xm = /*#__PURE__*/ ue({
 	invalid: void 0,
 	name: void 0,
 	validityData: {
@@ -8682,7 +8693,7 @@ function wm(e) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/labelable-provider/LabelableContext.mjs
 J();
-var Tm = /*#__PURE__*/ V({
+var Tm = /*#__PURE__*/ ue({
 	controlId: void 0,
 	registerControlId: cs,
 	resetControlId: cs,
@@ -8870,7 +8881,7 @@ var qm = {
 };
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/form-context/FormContext.mjs
 J();
-var Jm = /*#__PURE__*/ V({
+var Jm = /*#__PURE__*/ ue({
 	elementRef: { current: null },
 	formRef: { current: { fields: /* @__PURE__ */ new Map() } },
 	errors: {},
@@ -8947,11 +8958,11 @@ function rh(e) {
 		default: o,
 		name: "Select",
 		state: "open"
-	}), z = G([]), re = G([]), ie = G(null), ae = G(null), B = G(0), oe = G(null), se = G([]), ce = G(!1), le = G(null), V = G(null), ue = G({
+	}), z = G([]), re = G([]), ie = G(null), ae = G(null), B = G(0), oe = G(null), se = G([]), ce = G(!1), le = G(null), ue = G(null), de = G({
 		allowSelectedMouseUp: !1,
 		allowUnselectedMouseUp: !1,
 		dragY: 0
-	}), de = G(!1), H = G(L), { openMethod: fe, triggerProps: pe } = $m(R), me = xo(() => new ds({
+	}), fe = G(!1), V = G(L), { openMethod: pe, triggerProps: me } = $m(R), H = xo(() => new ds({
 		id: F,
 		labelId: void 0,
 		modal: m,
@@ -9001,25 +9012,25 @@ function rh(e) {
 		valuesRef: se,
 		labelsRef: re,
 		typingRef: ce,
-		selectionRef: ue,
+		selectionRef: de,
 		firstItemTextRef: le,
-		selectedItemTextRef: V,
-		alignItemWithTriggerActiveRef: de,
-		initialValueRef: H
+		selectedItemTextRef: ue,
+		alignItemWithTriggerActiveRef: fe,
+		initialValueRef: V
 	}, qm)).current, [he, ge] = U(!1), { mounted: _e, transitionStatus: ve, forceUnmount: ye } = uf({
 		open: R,
 		ref: ie,
 		preventUnmountOnClose: he,
 		setPreventUnmountOnClose: ge,
 		onUnmount() {
-			me.update({
+			H.update({
 				activeIndex: null,
 				openMethod: null,
 				scrollUpArrowVisible: !1,
 				scrollDownArrowVisible: !1
 			}), _?.(!1);
 		}
-	}), be = me.useState("activeIndex"), xe = me.useState("selectedIndex"), Se = me.useState("triggerElement"), Ce = me.useState("positionerElement"), we = ko(fe), Te = fe ?? we, Ee = K(() => y ? "" : Wm(L, x), [
+	}), be = H.useState("activeIndex"), xe = H.useState("selectedIndex"), Se = H.useState("triggerElement"), Ce = H.useState("positionerElement"), we = ko(pe), Te = pe ?? we, Ee = K(() => y ? "" : Wm(L, x), [
 		y,
 		L,
 		x
@@ -9034,13 +9045,13 @@ function rh(e) {
 		A(Oe);
 	}, [Oe, A]), X(function() {
 		let e = Fm(se.current, L, S, y);
-		e === null && (V.current = null), R || me.set("selectedIndex", e);
+		e === null && (ue.current = null), R || H.set("selectedIndex", e);
 	}, [
 		y,
 		R,
 		L,
 		S,
-		me
+		H
 	]), Xm(L, () => {
 		T(ee), E(jm(L, k.initialValue, S)), N.change(L);
 	});
@@ -9051,18 +9062,18 @@ function rh(e) {
 	Ne(h, () => ({
 		unmount: ye,
 		close: () => {
-			me.state.open && ke(!1, $(wl));
+			H.state.open && ke(!1, $(wl));
 		}
 	}), [
 		ye,
 		ke,
-		me
+		H
 	]);
 	let Ae = Z((e, t) => {
 		i?.(e, t), t.isCanceled || te(e);
 	}), je = Z((e) => {
 		let t = th(e.scrollHeight, e.clientHeight), n = nh(e.scrollTop, t), r = n > 0, i = n < t;
-		me.set("scrollUpArrowVisible", r), me.set("scrollDownArrowVisible", i);
+		H.set("scrollUpArrowVisible", r), H.set("scrollDownArrowVisible", i);
 	}), W = If({
 		open: R,
 		onOpenChange: ke,
@@ -9080,7 +9091,7 @@ function rh(e) {
 		selectedIndex: xe,
 		disabledIndices: ls,
 		onNavigate(e) {
-			(e !== null || R) && me.set("activeIndex", e);
+			(e !== null || R) && H.set("activeIndex", e);
 		},
 		focusItemOnHover: C
 	}), Fe = ep(W, {
@@ -9090,17 +9101,17 @@ function rh(e) {
 		selectedIndex: xe,
 		disabledIndices: (e) => Ao(z.current[e]),
 		onMatch(e) {
-			R ? me.set("activeIndex", e) : Ae(se.current[e], $(il));
+			R ? H.set("activeIndex", e) : Ae(se.current[e], $(il));
 		},
 		onTyping(e) {
 			ce.current = e;
 		}
-	}), Ie = K(() => ad(Fe.reference, Pe.reference, q.reference, Me.reference, pe), [
+	}), Ie = K(() => ad(Fe.reference, Pe.reference, q.reference, Me.reference, me), [
 		Me.reference,
 		Fe.reference,
 		Pe.reference,
 		q.reference,
-		pe
+		me
 	]), Le = K(() => ad(df, Fe.floating, Pe.floating, q.floating), [
 		Fe.floating,
 		Pe.floating,
@@ -9118,13 +9129,13 @@ function rh(e) {
 		f,
 		S
 	]);
-	me.useContextCallback("setValue", Ae), me.useContextCallback("setOpen", ke), me.useContextCallback("handleScrollArrowVisibility", je), me.useContextCallback("onOpenChangeComplete", _), Oo(() => {
-		me.update({
+	H.useContextCallback("setValue", Ae), H.useContextCallback("setOpen", ke), H.useContextCallback("handleScrollArrowVisibility", je), H.useContextCallback("onOpenChangeComplete", _), Oo(() => {
+		H.update({
 			popupProps: Le,
 			triggerProps: Ie,
 			itemRoot: ze
 		});
-	}), me.useSyncedValues({
+	}), H.useSyncedValues({
 		id: F,
 		modal: m,
 		multiple: y,
@@ -9163,7 +9174,7 @@ function rh(e) {
 		I
 	]);
 	return /*#__PURE__*/ Y(fm.Provider, {
-		value: me,
+		value: H,
 		children: [
 			/*#__PURE__*/ Y(pm.Provider, {
 				value: W,
@@ -9172,7 +9183,7 @@ function rh(e) {
 			/*#__PURE__*/ Y("input", {
 				...N.getValidationProps(I, {
 					onFocus() {
-						me.state.triggerElement?.focus({ focusVisible: !0 });
+						H.state.triggerElement?.focus({ focusVisible: !0 });
 					},
 					onChange(e) {
 						if (e.nativeEvent.defaultPrevented || I || f) return;
@@ -9187,7 +9198,7 @@ function rh(e) {
 							let i = se.current[r];
 							i != null && Ae(i, n);
 						}
-						me.set("forceMount", !0), queueMicrotask(r);
+						H.set("forceMount", !0), queueMicrotask(r);
 					}
 				}),
 				id: F && Ve == null ? `${F}-hidden-input` : void 0,
@@ -9318,7 +9329,7 @@ function mh(e) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs
 J();
-var hh = /*#__PURE__*/ V(void 0);
+var hh = /*#__PURE__*/ ue(void 0);
 function gh(e = !1) {
 	let t = Pe(hh);
 	if (t === void 0 && !e) throw Error(Bo(16));
@@ -9535,7 +9546,7 @@ function kh(e) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs
 J();
-var Ah = /*#__PURE__*/ V({
+var Ah = /*#__PURE__*/ ue({
 	register: () => {},
 	unregister: () => {},
 	subscribeMapChange: () => () => {},
@@ -9727,7 +9738,7 @@ function zh(e) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs
 J();
-var Bh = /*#__PURE__*/ V(void 0);
+var Bh = /*#__PURE__*/ ue(void 0);
 function Vh() {
 	return Pe(Bh)?.direction ?? "ltr";
 }
@@ -9824,8 +9835,8 @@ function ng(e, t) {
 	let re = +(i === "bottom"), ie = +(i === "top"), ae = +(i === "right"), B = +(i === "left"), oe = {
 		boundary: c === "clipping-ancestors" ? "clippingAncestors" : c,
 		padding: z
-	}, se = G(null), ce = Lo(a), le = Lo(s), V = typeof a == "function" ? 0 : a, ue = typeof s == "function" ? 0 : s, de = [];
-	p && de.push(p), de.push(sm((e) => {
+	}, se = G(null), ce = Lo(a), le = Lo(s), ue = typeof a == "function" ? 0 : a, de = typeof s == "function" ? 0 : s, fe = [];
+	p && fe.push(p), fe.push(sm((e) => {
 		let t = eg(e, i, N), n = typeof ce.current == "function" ? ce.current(t) : ce.current, r = typeof le.current == "function" ? le.current(t) : le.current;
 		return {
 			mainAxis: n,
@@ -9833,12 +9844,12 @@ function ng(e, t) {
 			alignmentAxis: r
 		};
 	}, [
-		V,
 		ue,
+		de,
 		N,
 		i
 	]));
-	let H = w === "none" && C !== "shift", fe = !H && (u || E || C === "shift"), pe = C === "none" ? null : um({
+	let V = w === "none" && C !== "shift", pe = !V && (u || E || C === "shift"), me = C === "none" ? null : um({
 		...oe,
 		padding: {
 			top: z.top + 1 + re,
@@ -9849,11 +9860,11 @@ function ng(e, t) {
 		mainAxis: !E && C === "flip",
 		crossAxis: w === "flip" && "alignment",
 		fallbackAxisSideDirection: T
-	}), me = H ? null : cm({
+	}), H = V ? null : cm({
 		...oe,
 		rootBoundary: D,
 		mainAxis: w !== "none",
-		crossAxis: fe,
+		crossAxis: pe,
 		limiter: u || E ? void 0 : lm((e) => {
 			if (!se.current) return {};
 			let { width: t, height: n } = se.current.getBoundingClientRect(), r = Hl(Rl(e.placement)), i = r === "y" ? t : n, a = r === "y" ? z.left + z.right : z.top + z.bottom;
@@ -9867,7 +9878,7 @@ function ng(e, t) {
 		z,
 		w
 	]);
-	C === "shift" || w === "shift" || R === "center" ? de.push(me, pe) : de.push(pe, me), de.push(dm({
+	C === "shift" || w === "shift" || R === "center" ? fe.push(H, me) : fe.push(me, H), fe.push(dm({
 		...oe,
 		apply({ elements: { floating: e }, availableWidth: t, availableHeight: n, rects: r }) {
 			if (!M.current) return;
@@ -9885,7 +9896,7 @@ function ng(e, t) {
 			let { elements: { floating: t }, middlewareData: n, placement: r, platform: o, rects: s, y: c } = e, l = Rl(r), u = zl(r), d = Hl(l) === "y", f = se.current, p = typeof a == "function" ? a(eg(e, i, N)) : a, m;
 			m = !f && u && Math.abs(d ? n.shift?.x || 0 : n.shift?.y || 0) <= 1 ? u === "start" === (d && o.isRTL?.(t) === !0) ? "100%" : "0%" : `${(d ? n.arrow?.x || 0 : n.arrow?.y || 0) + (d ? f?.clientWidth || 0 : f?.clientHeight || 0) / 2}px`;
 			let h = l === "top" || l === "left" ? `calc(100% + ${p}px)` : `${-p}px`;
-			return fe && d && Math.abs(n.shift?.y || 0) > p && (h = `${s.reference.y + s.reference.height / 2 - c}px`), t.style.setProperty(Xh, d ? `${m} ${h}` : `${h} ${m}`), {};
+			return pe && d && Math.abs(n.shift?.y || 0) > p && (h = `${s.reference.y + s.reference.height / 2 - c}px`), t.style.setProperty(Xh, d ? `${m} ${h}` : `${h} ${m}`), {};
 		}
 	}, Wh, b), X(() => {
 		!g && h && h.update({
@@ -9903,7 +9914,7 @@ function ng(e, t) {
 		rootContext: h,
 		open: m ? g : void 0,
 		placement: ne,
-		middleware: de,
+		middleware: fe,
 		strategy: r,
 		whileElementsMounted: m ? void 0 : (...e) => Jp(...e, he),
 		nodeId: y,
@@ -10011,7 +10022,7 @@ function rg(e) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/positioner/SelectPositionerContext.mjs
 J();
-var ig = /*#__PURE__*/ V(void 0);
+var ig = /*#__PURE__*/ ue(void 0);
 function ag() {
 	let e = Pe(ig);
 	if (!e) throw Error(Bo(59));
@@ -10297,7 +10308,7 @@ var wg = { position: "fixed" }, Tg = /*#__PURE__*/ lt(function(e, t) {
 };
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/toolbar/root/ToolbarRootContext.mjs
 J();
-var Og = /*#__PURE__*/ V(void 0);
+var Og = /*#__PURE__*/ ue(void 0);
 function kg(e) {
 	let t = Pe(Og);
 	if (t === void 0 && !e) throw Error(Bo(69));
@@ -10360,7 +10371,7 @@ function Bg(e) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs
 J();
-var Vg = /*#__PURE__*/ V(void 0), Hg = { disableStyleElements: !1 };
+var Vg = /*#__PURE__*/ ue(void 0), Hg = { disableStyleElements: !1 };
 function Ug() {
 	return Pe(Vg) ?? Hg;
 }
@@ -10619,7 +10630,7 @@ function t_(e = {}) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/item/SelectItemContext.mjs
 J();
-var n_ = /*#__PURE__*/ V(void 0);
+var n_ = /*#__PURE__*/ ue(void 0);
 function r_() {
 	let e = Pe(n_);
 	if (!e) throw Error(Bo(57));
@@ -10803,7 +10814,7 @@ var o_ = (e) => {
 };
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/switch/root/SwitchRootContext.mjs
 J();
-var c_ = /*#__PURE__*/ V(void 0), l_ = "data-checked", u_ = "data-unchecked", d_ = {
+var c_ = /*#__PURE__*/ ue(void 0), l_ = "data-checked", u_ = "data-unchecked", d_ = {
 	...bm,
 	checked(e) {
 		return e ? { [l_]: "" } : { [u_]: "" };
@@ -11306,52 +11317,57 @@ var O_ = [
 		"Both",
 		"mdi:robot-vacuum-variant"
 	]
-], k_ = ({ state: e, rooms: t, dueRooms: n, selected: r, mode: i, busy: a, onSelect: o, onMode: s, onEdit: c }) => {
-	let l = fn(), { actions: u } = Jn(), [d, f] = U(!1), [p, m] = U(""), h = e.favorites ?? [], g = h.some((e) => e.name.toLowerCase() === p.trim().toLowerCase()), _ = t.filter((e) => r.includes(e.id)).map((e) => e.id), v = D_(i === "default" ? e : {
+], k_ = ({ state: e, rooms: t, dueRooms: n, selected: r, mode: i, busy: a, onSelect: o, onMode: s, onFavorite: c, onEdit: l }) => {
+	let u = fn(), { actions: d } = Jn(), [f, p] = U(!1), m = e.favorites ?? [], h = t.filter((e) => r.includes(e.id)).map((e) => e.id), g = D_(i === "default" ? e : {
 		...e,
 		rooms: t.map((e) => ({
 			...e,
 			cleaning_mode: i
 		}))
-	}, _), y = _.length !== r.length, b = a || v.length === 0 || y, x = async () => {
-		b || g || !p.trim() || await u.updateGlobal({ save_favorite: {
-			name: p.trim(),
-			steps: v
-		} }) && (m(""), f(!1));
-	};
+	}, h), _ = h.length !== r.length, v = a || g.length === 0 || _;
 	return /* @__PURE__ */ Y("section", {
 		className: "ha-vacuum-scheduler-quick",
 		children: [
-			h.length > 0 && /* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("h3", { children: l("Favorites") }), /* @__PURE__ */ Y("div", {
+			m.length > 0 && /* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("div", {
+				className: "quick-heading",
+				children: [/* @__PURE__ */ Y("h3", { children: u("Favorites") }), /* @__PURE__ */ Y("button", {
+					type: "button",
+					"aria-pressed": f,
+					onClick: () => p(!f),
+					children: u(f ? "Done" : "Edit")
+				})]
+			}), /* @__PURE__ */ Y("div", {
 				className: "quick-favorites",
-				children: h.map((e) => {
+				children: m.map((e) => {
 					let n = e.steps.some((e) => !t.some((t) => t.id === e.room_id));
 					return /* @__PURE__ */ Y("button", {
 						type: "button",
-						disabled: a || n,
-						"aria-label": n ? void 0 : l("Start {name}", { name: e.name }),
-						onClick: () => void u.startPlan("custom", e.steps),
-						children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:play-circle" }), /* @__PURE__ */ Y("span", { children: [e.name, n && /* @__PURE__ */ Y("small", { children: l("Room unavailable") })] })]
+						disabled: a || !f && n,
+						"aria-label": f ? u("Edit {name}", { name: e.name }) : n ? void 0 : u("Start {name}", { name: e.name }),
+						onClick: () => {
+							f ? c(e.steps, e) : d.startPlan("custom", e.steps);
+						},
+						children: [/* @__PURE__ */ Y("ha-icon", { icon: f ? "mdi:pencil-outline" : "mdi:play-circle" }), /* @__PURE__ */ Y("span", { children: [e.name, n && /* @__PURE__ */ Y("small", { children: u("Room unavailable") })] })]
 					}, e.name);
 				})
 			})] }),
 			/* @__PURE__ */ Y("div", { children: [
 				/* @__PURE__ */ Y("div", {
 					className: "quick-heading",
-					children: [/* @__PURE__ */ Y("h3", { children: l("Where to clean?") }), r.length > 0 ? /* @__PURE__ */ Y("button", {
+					children: [/* @__PURE__ */ Y("h3", { children: u("Where to clean?") }), r.length > 0 ? /* @__PURE__ */ Y("button", {
 						type: "button",
 						onClick: () => o([]),
-						children: l("Clear")
+						children: u("Clear")
 					}) : n.length > 0 && /* @__PURE__ */ Y("button", {
 						type: "button",
 						onClick: () => o(n.map((e) => e.id)),
-						children: l("Select due")
+						children: u("Select due")
 					})]
 				}),
-				t.length === 0 && /* @__PURE__ */ Y("p", { children: l("No rooms configured") }),
-				y && /* @__PURE__ */ Y("p", {
+				t.length === 0 && /* @__PURE__ */ Y("p", { children: u("No rooms configured") }),
+				_ && /* @__PURE__ */ Y("p", {
 					role: "alert",
-					children: l("Room unavailable")
+					children: u("Room unavailable")
 				}),
 				/* @__PURE__ */ Y("div", {
 					className: "quick-rooms",
@@ -11362,18 +11378,18 @@ var O_ = [
 							"aria-pressed": t,
 							onClick: () => o(t ? r.filter((t) => t !== e.id) : [...r, e.id]),
 							children: [/* @__PURE__ */ Y("span", { children: [e.name, /* @__PURE__ */ Y("small", { children: [
-								l(s === "vacuum" ? "Dry" : s === "mop" ? "Wet" : "Dry + wet"),
+								u(s === "vacuum" ? "Dry" : s === "mop" ? "Wet" : "Dry + wet"),
 								a && " · ",
-								a && l("Due")
+								a && u("Due")
 							] })] }), /* @__PURE__ */ Y("ha-icon", { icon: t ? "mdi:check-circle" : "mdi:circle-outline" })]
 						}, e.id);
 					})
 				})
 			] }),
-			/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("h3", { children: l("How to clean?") }), /* @__PURE__ */ Y("div", {
+			/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("h3", { children: u("How to clean?") }), /* @__PURE__ */ Y("div", {
 				className: "quick-modes",
 				role: "group",
-				"aria-label": l("Cleaning mode"),
+				"aria-label": u("Cleaning mode"),
 				children: O_.map(([e, t, n]) => /* @__PURE__ */ Y("button", {
 					type: "button",
 					"aria-pressed": i === e,
@@ -11381,52 +11397,29 @@ var O_ = [
 					children: [/* @__PURE__ */ Y("ha-icon", {
 						"aria-hidden": "true",
 						icon: n
-					}), l(t)]
+					}), u(t)]
 				}, e))
 			})] }),
-			/* @__PURE__ */ Y("div", { children: [
-				/* @__PURE__ */ Y("button", {
+			/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("button", {
+				type: "button",
+				className: "ha-vacuum-scheduler-action-button ha-vacuum-scheduler-primary-action",
+				disabled: v,
+				onClick: () => void d.startPlan("custom", g),
+				children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:play" }), h.length ? u("Start cleaning ({count})", { count: h.length }) : u("Select rooms")]
+			}), h.length > 0 && /* @__PURE__ */ Y("div", {
+				className: "quick-tools",
+				children: [/* @__PURE__ */ Y("button", {
 					type: "button",
-					className: "ha-vacuum-scheduler-action-button ha-vacuum-scheduler-primary-action",
-					disabled: b,
-					onClick: () => void u.startPlan("custom", v),
-					children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:play" }), _.length ? l("Start cleaning ({count})", { count: _.length }) : l("Select rooms")]
-				}),
-				_.length > 0 && /* @__PURE__ */ Y("div", {
-					className: "quick-tools",
-					children: [/* @__PURE__ */ Y("button", {
-						type: "button",
-						disabled: b,
-						onClick: () => c(v),
-						children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:tune" }), l("Advanced")]
-					}), /* @__PURE__ */ Y("button", {
-						type: "button",
-						disabled: b,
-						"aria-expanded": d,
-						onClick: () => f(!d),
-						children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:star-outline" }), l("Save favorite")]
-					})]
-				}),
-				d && _.length > 0 && /* @__PURE__ */ Y(O, { children: [/* @__PURE__ */ Y("form", {
-					onSubmit: (e) => {
-						e.preventDefault(), x();
-					},
-					children: [/* @__PURE__ */ Y("input", {
-						"aria-label": l("Favorite name"),
-						placeholder: l("Favorite name"),
-						maxLength: 60,
-						value: p,
-						onInput: (e) => m(e.currentTarget.value)
-					}), /* @__PURE__ */ Y("button", {
-						type: "submit",
-						disabled: b || g || !p.trim(),
-						children: l("Save")
-					})]
-				}), g && /* @__PURE__ */ Y("p", {
-					role: "alert",
-					children: l("Favorite already exists")
-				})] })
-			] })
+					disabled: v,
+					onClick: () => l(g),
+					children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:tune" }), u("Advanced")]
+				}), /* @__PURE__ */ Y("button", {
+					type: "button",
+					disabled: v,
+					onClick: () => c(g),
+					children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:star-outline" }), u("Save favorite")]
+				})]
+			})] })
 		]
 	});
 }, A_ = ({ onOpenSettings: e, onOpenStatus: t, subtitle: n, title: r }) => {
@@ -11506,7 +11499,7 @@ function j_({ store: e, parentContext: t, isDrawer: n }) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/root/DialogRootContext.mjs
 J();
-var M_ = /*#__PURE__*/ V(void 0);
+var M_ = /*#__PURE__*/ ue(void 0);
 function N_(e) {
 	let t = Pe(M_);
 	if (!e && t === void 0) throw Error(Bo(27));
@@ -11661,7 +11654,7 @@ var H_ = /*#__PURE__*/ lt(function(e, t) {
 });
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/portal/DialogPortalContext.mjs
 J();
-var U_ = /*#__PURE__*/ V(void 0);
+var U_ = /*#__PURE__*/ ue(void 0);
 function W_() {
 	let e = Pe(U_);
 	if (e === void 0) throw Error(Bo(26));
@@ -11774,52 +11767,49 @@ var Z_ = /*#__PURE__*/ lt(function(e, t) {
 			children: a
 		}, o]
 	});
-}), Q_ = ({ busy: e = !1, confirmLabel: t, container: n, description: r, onConfirm: i, onOpenChange: a, open: o, title: s }) => {
-	let c = fn();
-	return /* @__PURE__ */ Y(z_, {
-		open: o,
-		onOpenChange: (t) => {
-			e || a(t);
-		},
-		children: /* @__PURE__ */ Y(Y_, {
-			container: n,
-			children: [/* @__PURE__ */ Y(B_, { className: "ha-vacuum-scheduler-confirmation-backdrop" }), /* @__PURE__ */ Y(Z_, {
-				className: "ha-vacuum-scheduler-confirmation-viewport",
-				children: /* @__PURE__ */ Y(J_, {
-					className: "ha-vacuum-scheduler-confirmation-dialog",
-					children: [
-						/* @__PURE__ */ Y("ha-icon", { icon: "mdi:alert-outline" }),
-						/* @__PURE__ */ Y("div", {
-							className: "ha-vacuum-scheduler-confirmation-copy",
-							children: [/* @__PURE__ */ Y(X_, {
-								className: "ha-vacuum-scheduler-confirmation-title",
-								children: s
-							}), /* @__PURE__ */ Y(H_, {
-								className: "ha-vacuum-scheduler-confirmation-description",
-								children: r
-							})]
-						}),
-						/* @__PURE__ */ Y("div", {
-							className: "ha-vacuum-scheduler-confirmation-actions",
-							children: [/* @__PURE__ */ Y(V_, {
-								autoFocus: !0,
-								className: "ha-vacuum-scheduler-action-button",
-								disabled: e,
-								children: c("Keep cleaning")
-							}), /* @__PURE__ */ Y("button", {
-								className: "ha-vacuum-scheduler-action-button ha-vacuum-scheduler-confirm-action",
-								disabled: e,
-								type: "button",
-								onClick: () => void i(),
-								children: t
-							})]
-						})
-					]
-				})
-			})]
-		})
-	});
-}, $_ = ({ active: e, message: t, onDismiss: n, onResume: r, onSendHome: i, title: a }) => {
+}), Q_ = ({ busy: e = !1, cancelLabel: t, confirmLabel: n, container: r, description: i, onConfirm: a, onOpenChange: o, open: s, title: c }) => /* @__PURE__ */ Y(z_, {
+	open: s,
+	onOpenChange: (t) => {
+		e || o(t);
+	},
+	children: /* @__PURE__ */ Y(Y_, {
+		container: r,
+		children: [/* @__PURE__ */ Y(B_, { className: "ha-vacuum-scheduler-confirmation-backdrop" }), /* @__PURE__ */ Y(Z_, {
+			className: "ha-vacuum-scheduler-confirmation-viewport",
+			children: /* @__PURE__ */ Y(J_, {
+				className: "ha-vacuum-scheduler-confirmation-dialog",
+				children: [
+					/* @__PURE__ */ Y("ha-icon", { icon: "mdi:alert-outline" }),
+					/* @__PURE__ */ Y("div", {
+						className: "ha-vacuum-scheduler-confirmation-copy",
+						children: [/* @__PURE__ */ Y(X_, {
+							className: "ha-vacuum-scheduler-confirmation-title",
+							children: c
+						}), /* @__PURE__ */ Y(H_, {
+							className: "ha-vacuum-scheduler-confirmation-description",
+							children: i
+						})]
+					}),
+					/* @__PURE__ */ Y("div", {
+						className: "ha-vacuum-scheduler-confirmation-actions",
+						children: [/* @__PURE__ */ Y(V_, {
+							autoFocus: !0,
+							className: "ha-vacuum-scheduler-action-button",
+							disabled: e,
+							children: t
+						}), /* @__PURE__ */ Y("button", {
+							className: "ha-vacuum-scheduler-action-button ha-vacuum-scheduler-confirm-action",
+							disabled: e,
+							type: "button",
+							onClick: () => void a(),
+							children: n
+						})]
+					})
+				]
+			})
+		})]
+	})
+}), $_ = ({ active: e, message: t, onDismiss: n, onResume: r, onSendHome: i, title: a }) => {
 	let o = fn();
 	return /* @__PURE__ */ Y("div", {
 		className: "ha-vacuum-scheduler-inline-error",
@@ -12037,7 +12027,7 @@ var Z_ = /*#__PURE__*/ lt(function(e, t) {
 };
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/toggle-group/ToggleGroupContext.mjs
 J();
-var r1 = /*#__PURE__*/ V(void 0);
+var r1 = /*#__PURE__*/ ue(void 0);
 function i1() {
 	return Pe(r1);
 }
@@ -12271,7 +12261,7 @@ function d1(e) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/toolbar/group/ToolbarGroupContext.mjs
 J();
-var f1 = /*#__PURE__*/ V(void 0);
+var f1 = /*#__PURE__*/ ue(void 0);
 function p1() {
 	return Pe(f1);
 }
@@ -12537,45 +12527,70 @@ var h1 = (e) => {
 			})
 		]
 	});
-}, y1 = ({ busy: e, entries: t, notice: n, onAddMopPass: r, onAddRooms: i, onBack: a, onEdit: o, onRemove: s, onReorder: c, onSubmit: l, rooms: u, submitLabel: d, title: f }) => {
-	let p = fn(), m = Lr(Ir(zi, { activationConstraint: { distance: 6 } }), Ir(Pi, { coordinateGetter: mo })), h = new Map(u.map((e) => [e.id, e.name])), g = t.map((e) => e.step);
+}, y1 = ({ busy: e, entries: t, favorite: n, notice: r, onAddMopPass: i, onAddRooms: a, onBack: o, onEdit: s, onRemove: c, onReorder: l, onSubmit: u, rooms: d, submitLabel: f, title: p }) => {
+	let m = fn(), h = Lr(Ir(zi, { activationConstraint: { distance: 6 } }), Ir(Pi, { coordinateGetter: mo })), g = new Map(d.map((e) => [e.id, e.name])), _ = e || t.length === 0 || n && (!n.name.trim() || !!n.error), v = t.map((e) => e.step);
 	return /* @__PURE__ */ Y("div", {
 		className: "ha-vacuum-scheduler-view-frame",
 		children: [
 			/* @__PURE__ */ Y(e1, {
-				onBack: a,
-				title: f
+				onBack: o,
+				title: p,
+				actions: n?.onDelete && /* @__PURE__ */ Y("button", {
+					type: "button",
+					className: "ha-vacuum-scheduler-icon-button ha-vacuum-scheduler-touch-button",
+					"aria-label": m("Delete favorite"),
+					disabled: e,
+					onClick: n.onDelete,
+					children: /* @__PURE__ */ Y("ha-icon", { icon: "mdi:trash-can-outline" })
+				})
+			}),
+			n && /* @__PURE__ */ Y("div", {
+				className: "ha-vacuum-scheduler-favorite",
+				children: [/* @__PURE__ */ Y("label", { children: [m("Favorite name"), /* @__PURE__ */ Y("input", {
+					type: "text",
+					maxLength: 60,
+					value: n.name,
+					placeholder: m("After dinner"),
+					disabled: e,
+					onInput: (e) => n.onChange(e.currentTarget.value),
+					onKeyDown: (e) => {
+						e.key === "Enter" && !e.nativeEvent.isComposing && !_ && u();
+					}
+				})] }), n.error ? /* @__PURE__ */ Y("p", {
+					role: "alert",
+					children: n.error
+				}) : /* @__PURE__ */ Y("p", { children: m("Shared with everyone using this scheduler.") })]
 			}),
 			/* @__PURE__ */ Y("div", {
 				className: "ha-vacuum-scheduler-view-scroll",
-				children: [n, t.length === 0 ? /* @__PURE__ */ Y("div", {
+				children: [r, t.length === 0 ? /* @__PURE__ */ Y("div", {
 					className: "ha-vacuum-scheduler-compact-empty",
-					children: p("Plan is empty. Add a room to continue.")
+					children: m("Plan is empty. Add a room to continue.")
 				}) : /* @__PURE__ */ Y(Fa, {
 					collisionDetection: Gr,
-					sensors: m,
+					sensors: h,
 					onDragEnd: (e) => {
 						if (!e.over || e.active.id === e.over.id) return;
 						let n = t.map((e) => e.draftId), r = n.findIndex((t) => t === e.active.id), i = n.findIndex((t) => t === e.over?.id);
-						r !== -1 && i !== -1 && c(Wa(n, r, i));
+						r !== -1 && i !== -1 && l(Wa(n, r, i));
 					},
 					children: /* @__PURE__ */ Y(to, {
 						items: t.map((e) => e.draftId),
 						strategy: Za,
 						children: /* @__PURE__ */ Y("div", {
-							"aria-label": p("Cleaning steps"),
+							"aria-label": m("Cleaning steps"),
 							className: "ha-vacuum-scheduler-timeline-list",
 							role: "list",
 							children: t.map((e, n) => {
-								let i = t.filter((t) => t.step.kind === "mop" && t.step.room_id === e.step.room_id).length;
+								let r = t.filter((t) => t.step.kind === "mop" && t.step.room_id === e.step.room_id).length;
 								return /* @__PURE__ */ Y(v1, {
-									canAddMopPass: i < 2 && (e.step.kind === "mop" || i === 0),
+									canAddMopPass: r < 2 && (e.step.kind === "mop" || r === 0),
 									entry: e,
-									passNumber: e.step.kind === "mop" ? Pn(g, n, e.step.room_id) : 0,
-									roomName: h.get(e.step.room_id) ?? e.step.room_id,
-									onAddMopPass: () => r(e.draftId),
-									onEdit: () => o(e),
-									onRemove: () => s(e.draftId)
+									passNumber: e.step.kind === "mop" ? Pn(v, n, e.step.room_id) : 0,
+									roomName: g.get(e.step.room_id) ?? m("Room unavailable"),
+									onAddMopPass: () => i(e.draftId),
+									onEdit: () => s(e),
+									onRemove: () => c(e.draftId)
 								}, e.draftId);
 							})
 						})
@@ -12587,48 +12602,67 @@ var h1 = (e) => {
 				children: [/* @__PURE__ */ Y("button", {
 					className: "ha-vacuum-scheduler-action-button",
 					type: "button",
-					onClick: i,
-					children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:plus" }), p("Add rooms")]
+					onClick: a,
+					children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:plus" }), m("Add rooms")]
 				}), /* @__PURE__ */ Y("button", {
 					className: "ha-vacuum-scheduler-action-button ha-vacuum-scheduler-primary-action",
-					disabled: e || t.length === 0,
+					disabled: _,
 					type: "button",
-					onClick: l,
-					children: d
+					onClick: u,
+					children: [n && /* @__PURE__ */ Y("ha-icon", { icon: "mdi:star-outline" }), f]
 				})]
 			})
 		]
 	});
-}, b1 = ({ draft: e, notice: t, onApply: n, onBack: r, onChange: i, roomName: a }) => {
-	let o = fn();
+}, b1 = ({ alternative: e, draft: t, notice: n, onApply: r, onBack: i, onChange: a, roomName: o }) => {
+	let s = fn();
 	return /* @__PURE__ */ Y("div", {
 		className: "ha-vacuum-scheduler-view-frame",
 		children: [
 			/* @__PURE__ */ Y(e1, {
-				onBack: r,
-				title: `${a} · ${e.kind === "vacuum" ? o("Vacuum") : o("Mop pass")}`
+				onBack: i,
+				title: `${o} · ${t.kind === "vacuum" ? s("Vacuum") : s("Mop pass")}`
 			}),
 			/* @__PURE__ */ Y("div", {
 				className: "ha-vacuum-scheduler-view-scroll",
-				children: [t, /* @__PURE__ */ Y("div", {
+				children: [n, /* @__PURE__ */ Y("div", {
 					className: "ha-vacuum-scheduler-plan-editor",
-					children: e.kind === "vacuum" ? /* @__PURE__ */ Y(O, { children: [/* @__PURE__ */ Y("div", {
+					children: [e && /* @__PURE__ */ Y("div", {
 						className: "ha-vacuum-scheduler-compact-field",
 						children: [/* @__PURE__ */ Y("span", {
 							className: "ha-vacuum-scheduler-control-label",
-							children: o("Repeat")
+							children: s("Mode")
 						}), /* @__PURE__ */ Y(h1, {
-							ariaLabel: o("Vacuum repeat count"),
+							ariaLabel: s("Cleaning mode"),
+							value: t.kind,
+							options: [{
+								content: s("Dry"),
+								value: "vacuum"
+							}, {
+								content: s("Wet"),
+								value: "mop"
+							}],
+							onChange: (t) => {
+								t === e.kind && a(e);
+							}
+						})]
+					}), t.kind === "vacuum" ? /* @__PURE__ */ Y(O, { children: [/* @__PURE__ */ Y("div", {
+						className: "ha-vacuum-scheduler-compact-field",
+						children: [/* @__PURE__ */ Y("span", {
+							className: "ha-vacuum-scheduler-control-label",
+							children: s("Repeat")
+						}), /* @__PURE__ */ Y(h1, {
+							ariaLabel: s("Vacuum repeat count"),
 							className: "ha-vacuum-scheduler-touch-segments",
 							options: wn.map((e) => ({
 								content: e,
 								value: String(e)
 							})),
-							value: String(e.iterations),
-							onChange: (t) => {
-								Array.isArray(t) || i({
-									...e,
-									iterations: Number(t)
+							value: String(t.iterations),
+							onChange: (e) => {
+								Array.isArray(e) || a({
+									...t,
+									iterations: Number(e)
 								});
 							}
 						})]
@@ -12636,20 +12670,20 @@ var h1 = (e) => {
 						className: "ha-vacuum-scheduler-compact-field",
 						children: [/* @__PURE__ */ Y("span", {
 							className: "ha-vacuum-scheduler-control-label",
-							children: o("Suction")
+							children: s("Suction")
 						}), /* @__PURE__ */ Y(h1, {
-							ariaLabel: o("Vacuum suction"),
+							ariaLabel: s("Vacuum suction"),
 							className: "ha-vacuum-scheduler-touch-segments",
 							options: Tn.map((e) => ({
 								content: e.value,
-								title: o(e.label),
+								title: s(e.label),
 								value: String(e.value)
 							})),
-							value: String(e.suction_level),
-							onChange: (t) => {
-								Array.isArray(t) || i({
-									...e,
-									suction_level: Number(t)
+							value: String(t.suction_level),
+							onChange: (e) => {
+								Array.isArray(e) || a({
+									...t,
+									suction_level: Number(e)
 								});
 							}
 						})]
@@ -12657,24 +12691,24 @@ var h1 = (e) => {
 						className: "ha-vacuum-scheduler-compact-field",
 						children: [/* @__PURE__ */ Y("span", {
 							className: "ha-vacuum-scheduler-control-label",
-							children: o("Water")
+							children: s("Water")
 						}), /* @__PURE__ */ Y(h1, {
-							ariaLabel: o("Mop water"),
+							ariaLabel: s("Mop water"),
 							className: "ha-vacuum-scheduler-touch-segments",
 							options: En.map((e) => ({
 								content: e.value,
-								title: o(e.label),
+								title: s(e.label),
 								value: String(e.value)
 							})),
-							value: String(e.water_volume),
-							onChange: (t) => {
-								Array.isArray(t) || i({
-									...e,
-									water_volume: Number(t)
+							value: String(t.water_volume),
+							onChange: (e) => {
+								Array.isArray(e) || a({
+									...t,
+									water_volume: Number(e)
 								});
 							}
 						})]
-					})
+					})]
 				})]
 			}),
 			/* @__PURE__ */ Y("div", {
@@ -12682,8 +12716,8 @@ var h1 = (e) => {
 				children: /* @__PURE__ */ Y("button", {
 					className: "ha-vacuum-scheduler-action-button ha-vacuum-scheduler-primary-action",
 					type: "button",
-					onClick: n,
-					children: o("Apply")
+					onClick: r,
+					children: s("Apply")
 				})
 			})
 		]
@@ -12691,7 +12725,7 @@ var h1 = (e) => {
 };
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/root/TooltipRootContext.mjs
 J();
-var x1 = /*#__PURE__*/ V(void 0);
+var x1 = /*#__PURE__*/ ue(void 0);
 function S1(e) {
 	let t = Pe(x1);
 	if (t === void 0 && !e) throw Error(Bo(72));
@@ -12820,7 +12854,7 @@ function O1({ store: e, disabled: t, trackCursorAxis: n }) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/provider/TooltipProviderContext.mjs
 J();
-var k1 = /*#__PURE__*/ V(void 0);
+var k1 = /*#__PURE__*/ ue(void 0);
 function A1() {
 	return Pe(k1);
 }
@@ -12920,7 +12954,7 @@ var N1 = Qo(function(e, t) {
 });
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/portal/TooltipPortalContext.mjs
 J();
-var P1 = /*#__PURE__*/ V(void 0);
+var P1 = /*#__PURE__*/ ue(void 0);
 function F1() {
 	let e = Pe(P1);
 	if (e === void 0) throw Error(Bo(70));
@@ -12951,7 +12985,7 @@ var L1 = /*#__PURE__*/ lt(function(e, t) {
 });
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/positioner/TooltipPositionerContext.mjs
 J();
-var R1 = /*#__PURE__*/ V(void 0);
+var R1 = /*#__PURE__*/ ue(void 0);
 function z1() {
 	let e = Pe(R1);
 	if (e === void 0) throw Error(Bo(71));
@@ -13118,7 +13152,7 @@ function K1(e) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/collapsible/root/CollapsibleRootContext.mjs
 J();
-var q1 = /*#__PURE__*/ V(void 0);
+var q1 = /*#__PURE__*/ ue(void 0);
 function J1() {
 	let e = Pe(q1);
 	if (e === void 0) throw Error(Bo(15));
@@ -13452,7 +13486,7 @@ function b0(e, t, n) {
 }
 // node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/number-field/root/NumberFieldRootContext.mjs
 J();
-var x0 = /*#__PURE__*/ V(void 0);
+var x0 = /*#__PURE__*/ ue(void 0);
 function S0() {
 	let e = Pe(x0);
 	if (e === void 0) throw Error(Bo(43));
@@ -13582,9 +13616,9 @@ var av = /*#__PURE__*/ lt(function(e, t) {
 	X(() => {
 		A(oe !== null);
 	}, [A, oe]);
-	let le = Bs(), V = Lo(b), ue = G(!1), de = Z((e, t) => {
-		ue.current = !1, g?.(e, t);
-	}), H = G(!0), fe = G(null), [pe, me] = U(() => b0(oe, x, b)), [he, ge] = U("numeric"), _e = Z(() => {
+	let le = Bs(), ue = Lo(b), de = G(!1), fe = Z((e, t) => {
+		de.current = !1, g?.(e, t);
+	}), V = G(!0), pe = G(null), [me, H] = U(() => b0(oe, x, b)), [he, ge] = U("numeric"), _e = Z(() => {
 		let e = X0(x, b), t = new Set(L0), n = (e) => e.forEach((e) => t.add(e)), r = e.find((e) => e.type === "decimal")?.value ?? Z0(x, b).decimal;
 		t.add(r), e.forEach((e) => {
 			e.type !== "integer" && e.type !== "fraction" && e.type !== "exponentInteger" && e.type !== "compact" && (n(Array.from(e.value)), R0.test(e.value) && t.add(" "));
@@ -13592,20 +13626,20 @@ var av = /*#__PURE__*/ lt(function(e, t) {
 		let i = re === "percent" || re === "unit" && b?.unit === "percent", a = re === "percent" || re === "unit" && b?.unit === "permille";
 		return i && n(D0), a && n(O0), n(V0), (R < 0 || y) && n(H0), t;
 	}), ve = Z((e) => e?.altKey ? a : e?.shiftKey ? s : ee), ye = Z((e, t) => {
-		let n = t.event, r = t.direction, i = t.reason.startsWith("input-") || t.reason === "none", a = !y || !i, o = iv(e, r ? ve(n) * r : void 0, R, ne, z, V.current, v, n?.altKey ?? !1, a), s = o !== oe || i && (e !== oe || H.current === !1);
+		let n = t.event, r = t.direction, i = t.reason.startsWith("input-") || t.reason === "none", a = !y || !i, o = iv(e, r ? ve(n) * r : void 0, R, ne, z, ue.current, v, n?.altKey ?? !1, a), s = o !== oe || i && (e !== oe || V.current === !1);
 		if (s) {
 			if (h?.(o, t), t.isCanceled) return !1;
-			se(o), D(o !== O.initialValue), ue.current = !0;
+			se(o), D(o !== O.initialValue), de.current = !0;
 		}
-		return fe.current = o, H.current && me(b0(o, x, b)), le(), s;
+		return pe.current = o, V.current && H(b0(o, x, b)), le(), s;
 	}), be = Z((e, { direction: t, currentValue: n, event: r, reason: i }) => {
 		let a = n ?? ce.current, o = r;
 		return typeof a == "number" ? ye(a + e * t, $(i, o, void 0, { direction: t })) : ye(0, $(i, o));
 	});
 	X(function() {
-		if (!H.current) return;
+		if (!V.current) return;
 		let e = b0(oe, x, b);
-		e !== pe && me(e);
+		e !== me && H(e);
 	}), X(function() {
 		if (!tc) return;
 		let e = "text";
@@ -13624,13 +13658,13 @@ var av = /*#__PURE__*/ lt(function(e, t) {
 			if (e.ctrlKey || hc(Rs(ie.current)) !== ie.current) return;
 			let t = Math.abs(e.deltaX) > Math.abs(e.deltaY), n = e.shiftKey && t ? e.deltaX : e.deltaY;
 			if (n === 0 || !e.shiftKey && t) return;
-			e.preventDefault(), H.current = !0;
+			e.preventDefault(), V.current = !0;
 			let r = ve(e);
 			be(r, {
 				direction: n > 0 ? -1 : 1,
 				event: e,
 				reason: "wheel"
-			}) && de(fe.current, rl(xl, e));
+			}) && fe(pe.current, rl(xl, e));
 		}
 		return zs(e, "wheel", t);
 	}, [
@@ -13639,8 +13673,8 @@ var av = /*#__PURE__*/ lt(function(e, t) {
 		F,
 		u,
 		ve,
-		de,
 		fe,
+		pe,
 		ce
 	]);
 	let Se = K(() => ({
@@ -13649,7 +13683,7 @@ var av = /*#__PURE__*/ lt(function(e, t) {
 		readOnly: u,
 		required: c,
 		value: oe,
-		inputValue: pe,
+		inputValue: me,
 		scrubbing: L
 	}), [
 		M,
@@ -13657,7 +13691,7 @@ var av = /*#__PURE__*/ lt(function(e, t) {
 		u,
 		c,
 		oe,
-		pe,
+		me,
 		L
 	]), Ce = K(() => ({
 		inputRef: ie,
@@ -13668,22 +13702,22 @@ var av = /*#__PURE__*/ lt(function(e, t) {
 		setValue: ye,
 		incrementValue: be,
 		getStepAmount: ve,
-		allowInputSyncRef: H,
-		formatOptionsRef: V,
+		allowInputSyncRef: V,
+		formatOptionsRef: ue,
 		valueRef: ce,
-		lastChangedValueRef: fe,
-		hasPendingCommitRef: ue,
+		lastChangedValueRef: pe,
+		hasPendingCommitRef: de,
 		name: I,
 		nameProp: f,
 		inputMode: he,
 		getAllowedNonNumericKeys: _e,
 		min: r,
 		max: i,
-		setInputValue: me,
+		setInputValue: H,
 		locale: x,
 		setIsScrubbing: te,
 		state: Se,
-		onValueCommitted: de
+		onValueCommitted: fe
 	}), [
 		ie,
 		xe,
@@ -13693,7 +13727,7 @@ var av = /*#__PURE__*/ lt(function(e, t) {
 		ye,
 		be,
 		ve,
-		V,
+		ue,
 		ce,
 		I,
 		f,
@@ -13701,10 +13735,10 @@ var av = /*#__PURE__*/ lt(function(e, t) {
 		_e,
 		r,
 		i,
-		me,
+		H,
 		x,
 		Se,
-		de
+		fe
 	]), we = vd("div", e, {
 		ref: t,
 		state: Se,
@@ -13721,7 +13755,7 @@ var av = /*#__PURE__*/ lt(function(e, t) {
 				onChange(e) {
 					if (e.nativeEvent.defaultPrevented || F || u) return;
 					let t = e.currentTarget.valueAsNumber, n = Number.isNaN(t) ? null : t, r = $(il, e.nativeEvent);
-					ye(n, r), P(I), N.change(fe.current ?? n);
+					ye(n, r), P(I), N.change(pe.current ?? n);
 				}
 			}),
 			ref: ae,
@@ -14612,37 +14646,37 @@ var Av = ({ busy: e, position: t, room: n }) => {
 			children: /* @__PURE__ */ Y("strong", { children: n.name })
 		})]
 	});
-}, jv = ({ notice: e, onBack: t }) => {
-	let n = fn(), { actions: r } = Jn(), i = Yn((e) => e.schedulerState), a = Yn((e) => e.loading), [o, s] = U("rooms"), [c, l] = U(!1), u = Lr(Ir(zi, { activationConstraint: { distance: 6 } }), Ir(Pi, { coordinateGetter: mo })), d = i?.rooms ?? [], f = i?.room_order ?? [], p = K(() => E_(d, f), [f, d]), m = p.map((e) => e.id);
-	return c ? /* @__PURE__ */ Y("div", {
+}, jv = ({ initialTab: e = "rooms", notice: t, onBack: n, onEditFavorite: r }) => {
+	let i = fn(), { actions: a } = Jn(), o = Yn((e) => e.schedulerState), s = Yn((e) => e.loading), [c, l] = U(e), [u, d] = U(!1), f = Lr(Ir(zi, { activationConstraint: { distance: 6 } }), Ir(Pi, { coordinateGetter: mo })), p = o?.rooms ?? [], m = o?.room_order ?? [], h = K(() => E_(p, m), [m, p]), g = h.map((e) => e.id);
+	return u ? /* @__PURE__ */ Y("div", {
 		className: "ha-vacuum-scheduler-view-frame",
 		children: [
 			/* @__PURE__ */ Y(e1, {
-				onBack: () => l(!1),
-				title: n("Reorder rooms")
+				onBack: () => d(!1),
+				title: i("Reorder rooms")
 			}),
 			/* @__PURE__ */ Y("div", {
 				className: "ha-vacuum-scheduler-view-scroll",
-				children: [e, p.length === 0 ? /* @__PURE__ */ Y("div", {
+				children: [t, h.length === 0 ? /* @__PURE__ */ Y("div", {
 					className: "ha-vacuum-scheduler-empty ha-vacuum-scheduler-section-empty",
-					children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:home-search" }), /* @__PURE__ */ Y("strong", { children: n("No rooms configured") })]
+					children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:home-search" }), /* @__PURE__ */ Y("strong", { children: i("No rooms configured") })]
 				}) : /* @__PURE__ */ Y(Fa, {
 					collisionDetection: Gr,
-					sensors: u,
+					sensors: f,
 					onDragEnd: (e) => {
-						if (a || !e.over || e.active.id === e.over.id) return;
-						let t = m.findIndex((t) => t === e.active.id), n = m.findIndex((t) => t === e.over?.id);
-						t !== -1 && n !== -1 && r.updateRoomOrder(Wa(m, t, n));
+						if (s || !e.over || e.active.id === e.over.id) return;
+						let t = g.findIndex((t) => t === e.active.id), n = g.findIndex((t) => t === e.over?.id);
+						t !== -1 && n !== -1 && a.updateRoomOrder(Wa(g, t, n));
 					},
 					children: /* @__PURE__ */ Y(to, {
-						items: m,
+						items: g,
 						strategy: Za,
 						children: /* @__PURE__ */ Y("div", {
-							"aria-label": n("Room display order"),
+							"aria-label": i("Room display order"),
 							className: "ha-vacuum-scheduler-timeline-list",
 							role: "list",
-							children: p.map((e, t) => /* @__PURE__ */ Y(Av, {
-								busy: a,
+							children: h.map((e, t) => /* @__PURE__ */ Y(Av, {
+								busy: s,
 								position: t + 1,
 								room: e
 							}, e.id))
@@ -14655,96 +14689,97 @@ var Av = ({ busy: e, position: t, room: n }) => {
 				children: /* @__PURE__ */ Y("button", {
 					className: "ha-vacuum-scheduler-action-button ha-vacuum-scheduler-primary-action",
 					type: "button",
-					onClick: () => l(!1),
-					children: n("Done")
+					onClick: () => d(!1),
+					children: i("Done")
 				})
 			})
 		]
 	}) : /* @__PURE__ */ Y("div", {
 		className: "ha-vacuum-scheduler-view-frame",
 		children: [/* @__PURE__ */ Y(e1, {
-			actions: o === "rooms" && p.length > 1 ? /* @__PURE__ */ Y("button", {
+			actions: c === "rooms" && h.length > 1 ? /* @__PURE__ */ Y("button", {
 				className: "ha-vacuum-scheduler-action-button",
 				type: "button",
-				onClick: () => l(!0),
-				children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:sort" }), n("Reorder")]
-			}) : o === "schedule" ? /* @__PURE__ */ Y(H1, {
-				content: n("Add schedule"),
+				onClick: () => d(!0),
+				children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:sort" }), i("Reorder")]
+			}) : c === "schedule" ? /* @__PURE__ */ Y(H1, {
+				content: i("Add schedule"),
 				children: /* @__PURE__ */ Y("button", {
-					"aria-label": n("Add schedule"),
+					"aria-label": i("Add schedule"),
 					className: "ha-vacuum-scheduler-add-btn",
-					disabled: a,
+					disabled: s,
 					type: "button",
-					onClick: () => void r.schedule.addSchedule(),
+					onClick: () => void a.schedule.addSchedule(),
 					children: /* @__PURE__ */ Y("ha-icon", { icon: "mdi:plus" })
 				})
 			}) : void 0,
-			onBack: t,
-			title: n("Settings")
+			onBack: n,
+			title: i("Settings")
 		}), /* @__PURE__ */ Y("div", {
 			className: "ha-vacuum-scheduler-view-scroll",
 			children: [
-				e,
+				t,
 				/* @__PURE__ */ Y(h1, {
-					ariaLabel: n("Scheduler settings"),
+					ariaLabel: i("Scheduler settings"),
 					className: "ha-vacuum-scheduler-settings-tabs",
 					options: [
 						{
-							content: n("Rooms"),
+							content: i("Rooms"),
 							value: "rooms"
 						},
 						{
-							content: n("Schedule"),
+							content: i("Schedule"),
 							value: "schedule"
 						},
 						{
-							content: n("Preferences"),
+							content: i("Preferences"),
 							value: "preferences"
 						}
 					],
-					value: o,
+					value: c,
 					onChange: (e) => {
-						Array.isArray(e) || s(e);
+						Array.isArray(e) || l(e);
 					}
 				}),
-				o === "rooms" ? /* @__PURE__ */ Y("section", {
+				c === "rooms" ? /* @__PURE__ */ Y("section", {
 					className: "ha-vacuum-scheduler-settings-rooms",
 					"data-layout-id": "rooms-section",
 					children: /* @__PURE__ */ Y("div", {
 						className: "ha-vacuum-scheduler-rooms",
-						children: p.length === 0 ? /* @__PURE__ */ Y("div", {
+						children: h.length === 0 ? /* @__PURE__ */ Y("div", {
 							className: "ha-vacuum-scheduler-empty ha-vacuum-scheduler-section-empty",
-							children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:home-search" }), /* @__PURE__ */ Y("strong", { children: n("No rooms configured") })]
-						}) : p.map((e) => /* @__PURE__ */ Y(Dv, {
+							children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:home-search" }), /* @__PURE__ */ Y("strong", { children: i("No rooms configured") })]
+						}) : h.map((e) => /* @__PURE__ */ Y(Dv, {
 							kind: "settings",
-							onMarkRoomClean: () => void r.markRoomClean(e),
-							loading: a,
+							onMarkRoomClean: () => void a.markRoomClean(e),
+							loading: s,
 							room: e,
-							onUpdateRoom: (e, t) => void r.updateRoom(e, t),
-							onUpdateRoomValue: (e, t, n) => void r.updateRoomValue(e, t, n)
+							onUpdateRoom: (e, t) => void a.updateRoom(e, t),
+							onUpdateRoomValue: (e, t, n) => void a.updateRoomValue(e, t, n)
 						}, e.id))
 					})
-				}) : o === "schedule" ? /* @__PURE__ */ Y(kv, { showHeading: !1 }) : /* @__PURE__ */ Y("div", {
+				}) : c === "schedule" ? /* @__PURE__ */ Y(kv, { showHeading: !1 }) : /* @__PURE__ */ Y("div", {
 					className: "ha-vacuum-scheduler-settings-preferences",
 					children: [
 						/* @__PURE__ */ Y("div", {
 							className: "ha-vacuum-scheduler-preference-row",
-							children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("strong", { children: n("Automation") }), /* @__PURE__ */ Y("span", { children: n("Run enabled schedules automatically") })] }), /* @__PURE__ */ Y(g_, {
-								ariaLabel: n("Automatic cleaning"),
-								checked: i?.enabled ?? !1,
-								disabled: a,
-								onChange: (e) => void r.updateGlobal({ enabled: e })
+							children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("strong", { children: i("Automation") }), /* @__PURE__ */ Y("span", { children: i("Run enabled schedules automatically") })] }), /* @__PURE__ */ Y(g_, {
+								ariaLabel: i("Automatic cleaning"),
+								checked: o?.enabled ?? !1,
+								disabled: s,
+								onChange: (e) => void a.updateGlobal({ enabled: e })
 							})]
 						}),
 						/* @__PURE__ */ Y(G1, { showHeading: !1 }),
-						i?.favorites?.map((e) => /* @__PURE__ */ Y("div", {
+						o?.favorites?.map((e) => /* @__PURE__ */ Y("div", {
 							className: "ha-vacuum-scheduler-preference-row",
-							children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("strong", { children: e.name }), /* @__PURE__ */ Y("span", { children: n("Shared favorite") })] }), /* @__PURE__ */ Y("button", {
+							children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("strong", { children: e.name }), /* @__PURE__ */ Y("span", { children: i("Shared favorite") })] }), /* @__PURE__ */ Y("button", {
 								className: "ha-vacuum-scheduler-action-button",
 								type: "button",
-								disabled: a,
-								onClick: () => void r.updateGlobal({ delete_favorite: e.name }),
-								children: n("Remove")
+								disabled: s,
+								"aria-label": i("Edit {name}", { name: e.name }),
+								onClick: () => r(e),
+								children: i("Edit")
 							})]
 						}, e.name))
 					]
@@ -14800,47 +14835,47 @@ function Fv(e) {
 	}
 }
 var Iv = ({ config: e }) => {
-	let t = fn(), { actions: n } = Jn(), r = Yn((e) => e.config), i = Yn((e) => e.selectedSchedulerId), a = Yn((e) => e.schedulerState), o = Yn((e) => e.loading), s = Yn((e) => e.errorMessage), c = K(() => e === void 0 ? r : x(e), [e, r]), l = G(null), u = G(0), [d, f] = U({ kind: "main" }), [p, m] = U("custom"), [h, g] = U([]), _ = Pe(on), [v, y] = U("default"), [b, S] = U([]), [C, w] = U([]), [T, E] = U(!1), [D, k] = U(!1), [A, j] = U(), M = a?.scheduler_id ?? i ?? c.selected_scheduler_id ?? "default";
+	let t = fn(), { actions: n } = Jn(), r = Yn((e) => e.config), i = Yn((e) => e.selectedSchedulerId), a = Yn((e) => e.schedulerState), o = Yn((e) => e.loading), s = Yn((e) => e.errorMessage), c = K(() => e === void 0 ? r : x(e), [e, r]), l = G(null), u = G(0), [d, f] = U({ kind: "main" }), [p, m] = U("custom"), [h, g] = U([]), _ = Pe(on), [v, y] = U("default"), [b, S] = U([]), [C, w] = U([]), [T, E] = U(!1), [D, k] = U(!1), [A, j] = U(!1), [M, N] = U(), P = a?.scheduler_id ?? i ?? c.selected_scheduler_id ?? "default";
 	Me(() => {
-		f({ kind: "main" }), m("custom"), g([]), w([]), E(!1), k(!1), j(void 0);
-	}, [M]);
-	let N = E_(a?.rooms ?? [], a?.room_order ?? []), P = new Set(a?.due_room_ids ?? []), F = N.filter((e) => e.due || P.has(e.id)), I = a?.active_run ?? null, ee = I?.status === "waiting_for_charge", L = a?.vacuum_status?.battery_level ? `${a.vacuum_status.battery_level}%` : t("battery unknown"), te = Pv(a?.vacuum_status?.error), R = (ee && te?.toLowerCase() === "low battery" ? void 0 : te) ?? Pv(a?.last_error), ne = Pv(s) ?? R, z = ne !== void 0 && A !== ne;
+		f({ kind: "main" }), m("custom"), E(!1), g([]), w([]), k(!1), j(!1), N(void 0);
+	}, [P]);
+	let F = E_(a?.rooms ?? [], a?.room_order ?? []), I = new Set(a?.due_room_ids ?? []), ee = F.filter((e) => e.due || I.has(e.id)), L = a?.active_run ?? null, te = L?.status === "waiting_for_charge", R = a?.vacuum_status?.battery_level ? `${a.vacuum_status.battery_level}%` : t("battery unknown"), ne = Pv(a?.vacuum_status?.error), z = (te && ne?.toLowerCase() === "low battery" ? void 0 : ne) ?? Pv(a?.last_error), re = Pv(s) ?? z, ie = re !== void 0 && M !== re;
 	W(() => {
-		ne || j(void 0);
-	}, [ne]);
-	let re = I?.status === "paused" || I?.status === "paused_at_home", ie = a?.vacuum_status?.state, ae = I?.status === "home_requested" && (ie === "paused" || ie === "error" || ie === "errored"), B = I?.status === "pause_requested" || I?.status === "resume_requested" || I?.status === "home_requested" && !ae || I?.status === "cancel_requested", oe = ae || re || ie === "paused" || ie === "error" || ie === "errored", se = [t(z ? "Needs attention" : I ? Fv(I) : ie ?? "Ready"), L].join(" · "), ce = a?.enabled ? a.next_scheduled ? new Intl.DateTimeFormat(_, {
+		re || N(void 0);
+	}, [re]);
+	let ae = L?.status === "paused" || L?.status === "paused_at_home", B = a?.vacuum_status?.state, oe = L?.status === "home_requested" && (B === "paused" || B === "error" || B === "errored"), se = L?.status === "pause_requested" || L?.status === "resume_requested" || L?.status === "home_requested" && !oe || L?.status === "cancel_requested", ce = oe || ae || B === "paused" || B === "error" || B === "errored", le = [t(ie ? "Needs attention" : L ? Fv(L) : B ?? "Ready"), R].join(" · "), ue = a?.enabled ? a.next_scheduled ? new Intl.DateTimeFormat(_, {
 		day: "numeric",
 		hour: "2-digit",
 		minute: "2-digit",
 		month: "short"
-	}).format(new Date(a.next_scheduled)) : t("Not scheduled") : t("Automation off"), le = a?.dismissed_today || D;
+	}).format(new Date(a.next_scheduled)) : t("Not scheduled") : t("Automation off"), de = a?.dismissed_today || A;
 	Me(() => {
-		E(!1), S([]), y("default");
-	}, [I?.run_id, M]);
-	let V = z ? /* @__PURE__ */ Y($_, {
-		active: I !== null,
-		message: I && R === ne ? `${t(ne)}. ${t("The queue remains unchanged.")}` : t(ne),
-		title: t(R === ne ? "Vacuum needs attention" : a ? "Action failed" : "Scheduler unavailable"),
+		k(!1), S([]), y("default");
+	}, [L?.run_id, P]);
+	let fe = ie ? /* @__PURE__ */ Y($_, {
+		active: L !== null,
+		message: L && z === re ? `${t(re)}. ${t("The queue remains unchanged.")}` : t(re),
+		title: t(z === re ? "Vacuum needs attention" : a ? "Action failed" : "Scheduler unavailable"),
 		onDismiss: () => {
-			s && n.dismissError(), j(ne);
+			s && n.dismissError(), N(re);
 		},
-		onResume: I && R === ne && !B && !ee && oe ? () => void n.resumeActiveRun() : void 0,
-		onSendHome: I && !B && I.status !== "paused_at_home" ? () => void n.sendVacuumHome() : void 0
-	}) : null, ue = (e) => e.map((e) => (u.current += 1, {
+		onResume: L && z === re && !se && !te && ce ? () => void n.resumeActiveRun() : void 0,
+		onSendHome: L && !se && L.status !== "paused_at_home" ? () => void n.sendVacuumHome() : void 0
+	}) : null, V = (e) => e.map((e) => (u.current += 1, {
 		draftId: `plan-step-${u.current}`,
 		step: e
-	})), de = async (e) => {
+	})), pe = async (e) => {
 		let t = await n.previewPlan([...C]);
 		if (t.length === 0) return;
-		let r = ue(t);
+		let r = V(t);
 		e === "plan-add" ? g((e) => [...e, ...r]) : (m(e), g(r)), w([]), f({ kind: "plan" });
-	}, H = (e) => {
+	}, me = (e) => {
 		g((t) => {
 			let n = t.findIndex((t) => t.draftId === e);
 			if (n === -1) return t;
 			let r = t[n];
 			if (t.filter((e) => e.step.kind === "mop" && e.step.room_id === r.step.room_id).length >= 2) return t;
-			let i = N.find((e) => e.id === r.step.room_id);
+			let i = F.find((e) => e.id === r.step.room_id);
 			if (!i) return t;
 			u.current += 1;
 			let a = [...t];
@@ -14853,9 +14888,30 @@ var Iv = ({ config: e }) => {
 				}
 			}), a;
 		});
-	}, fe = async () => {
+	}, H = p === "custom" || p === "append" ? void 0 : p, he = H?.previous, ge = H && a?.favorites?.some((e) => e.name !== he?.name && e.name.toLowerCase() === H.name.trim().toLowerCase()) ? t("Favorite already exists") : H && h.some((e) => !F.some((t) => t.id === e.step.room_id)) ? t("Remove unavailable rooms before saving.") : void 0, _e = (e, t, n = !1) => {
+		m({
+			name: t?.name ?? "",
+			previous: t,
+			fromSettings: n
+		}), g(V(e)), f({ kind: "plan" });
+	}, ve = () => {
+		g([]), w([]), m("custom"), f(H?.fromSettings ? {
+			kind: "settings",
+			preferences: !0
+		} : { kind: "main" });
+	}, ye = async () => {
 		let e = h.map((e) => e.step);
-		(p === "append" ? await n.appendSteps(e) : await n.startPlan(p, e)) && (g([]), w([]), f({ kind: "main" }));
+		if (!o && e.length) {
+			if (H) {
+				let t = H.name.trim();
+				if (!t || ge) return;
+				await n.updateGlobal({ save_favorite: {
+					name: t,
+					steps: e,
+					...he && { previous: he }
+				} }) && ve();
+			} else (p === "append" ? await n.appendSteps(e) : await n.startPlan("custom", e)) && ve();
+		}
 	};
 	return /* @__PURE__ */ Y("div", {
 		ref: l,
@@ -14863,158 +14919,199 @@ var Iv = ({ config: e }) => {
 		lang: _,
 		"data-layout-id": "card-root",
 		"data-secondary-view": d.kind === "main" ? void 0 : "true",
-		children: [d.kind === "main" ? a ? /* @__PURE__ */ Y(O, { children: [
-			/* @__PURE__ */ Y(A_, {
-				onOpenSettings: () => f({ kind: "settings" }),
-				onOpenStatus: () => f({ kind: "status" }),
-				subtitle: se,
-				title: c.title ?? t("Vacuum Scheduler")
-			}),
-			V,
-			I ? /* @__PURE__ */ Y(n1, {
-				onAddRooms: () => {
-					m("append"), g([]), w([]), f({
-						intent: "append",
-						kind: "room-picker"
-					});
-				},
-				onCancel: () => E(!0)
-			}) : /* @__PURE__ */ Y(k_, {
-				state: a,
-				rooms: N,
-				dueRooms: F,
-				selected: b,
-				mode: v,
-				busy: o,
-				onSelect: S,
-				onMode: y,
-				onEdit: (e) => {
-					g(ue(e)), m("custom"), f({ kind: "plan" });
-				}
-			}, M),
-			I === null ? /* @__PURE__ */ Y("div", {
-				className: "ha-vacuum-scheduler-next-cleanup",
-				children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("span", { children: t("Next cleanup") }), /* @__PURE__ */ Y("strong", { children: ce })] }), a.enabled && a.next_scheduled && F.length > 0 ? /* @__PURE__ */ Y("button", {
-					className: "ha-vacuum-scheduler-action-button",
-					disabled: o || le,
-					type: "button",
-					onClick: () => {
-						n.dismissToday().then((e) => {
-							e && k(!0);
+		children: [
+			d.kind === "main" ? a ? /* @__PURE__ */ Y(O, { children: [
+				/* @__PURE__ */ Y(A_, {
+					onOpenSettings: () => f({ kind: "settings" }),
+					onOpenStatus: () => f({ kind: "status" }),
+					subtitle: le,
+					title: c.title ?? t("Vacuum Scheduler")
+				}),
+				fe,
+				L ? /* @__PURE__ */ Y(n1, {
+					onAddRooms: () => {
+						m("append"), g([]), w([]), f({
+							intent: "append",
+							kind: "room-picker"
 						});
 					},
-					children: t(le ? "Skipped today" : "Skip today")
-				}) : null]
-			}) : null
-		] }) : /* @__PURE__ */ Y(O, { children: [
-			/* @__PURE__ */ Y(A_, {
-				onOpenSettings: () => f({ kind: "settings" }),
-				onOpenStatus: () => f({ kind: "status" }),
-				subtitle: t("Scheduler unavailable"),
-				title: c.title ?? t("Vacuum Scheduler")
-			}),
-			V,
-			/* @__PURE__ */ Y("div", {
-				className: "ha-vacuum-scheduler-empty",
-				children: t(o ? "Loading" : "Vacuum Scheduler is not configured.")
-			})
-		] }) : (() => {
-			if (d.kind === "status") return /* @__PURE__ */ Y("div", {
-				className: "ha-vacuum-scheduler-view-frame",
-				children: [/* @__PURE__ */ Y(e1, {
-					onBack: () => f({ kind: "main" }),
-					title: t("Vacuum status")
-				}), /* @__PURE__ */ Y("div", {
-					className: "ha-vacuum-scheduler-view-scroll",
-					children: [V, /* @__PURE__ */ Y(Nv, { showHeading: !1 })]
-				})]
-			});
-			if (d.kind === "settings") return /* @__PURE__ */ Y(jv, {
-				notice: V,
-				onBack: () => f({ kind: "main" })
-			});
-			if (d.kind === "room-picker") {
-				let e = h.reduce((e, t) => e.includes(t.step.room_id) ? e : [...e, t.step.room_id], []), n = I?.steps.reduce((e, t) => e.includes(t.room_id) ? e : [...e, t.room_id], []) ?? [], r = d.intent === "plan-add" ? [.../* @__PURE__ */ new Set([...e, ...p === "append" ? n : []])] : n;
-				return /* @__PURE__ */ Y(_1, {
+					onCancel: () => k(!0)
+				}) : /* @__PURE__ */ Y(k_, {
+					state: a,
+					rooms: F,
+					dueRooms: ee,
+					selected: b,
+					mode: v,
 					busy: o,
-					excludedRoomIds: r,
-					notice: V,
-					rooms: N,
-					selectedRoomIds: C,
-					title: d.intent === "append" ? t("Add rooms to queue") : t("Add rooms to plan"),
-					onBack: () => {
-						w([]), f(d.intent === "plan-add" ? { kind: "plan" } : { kind: "main" });
-					},
-					onReview: () => void de(d.intent),
-					onSelectedRoomIdsChange: w
-				});
-			}
-			if (d.kind === "task-settings") {
-				let e = N.find((e) => e.id === d.draft.room_id)?.name ?? d.draft.room_id;
-				return /* @__PURE__ */ Y(b1, {
-					draft: d.draft,
-					notice: V,
-					roomName: e,
-					onApply: () => {
-						g((e) => e.map((e) => e.draftId === d.draftId ? {
-							...e,
-							step: d.draft
-						} : e)), f({ kind: "plan" });
-					},
-					onBack: () => f({ kind: "plan" }),
-					onChange: (e) => f({
-						...d,
-						draft: e
-					})
-				});
-			}
-			return d.kind === "plan" ? /* @__PURE__ */ Y(y1, {
-				busy: o,
-				entries: h,
-				notice: V,
-				rooms: N,
-				submitLabel: t(p === "append" ? "Add to queue" : "Start cleaning"),
-				title: t(p === "append" ? "Add to queue" : "Cleaning plan"),
-				onAddMopPass: H,
-				onAddRooms: () => {
-					w([]), f({
-						intent: "plan-add",
-						kind: "room-picker"
-					});
-				},
-				onBack: () => {
-					p === "custom" ? f({ kind: "main" }) : (w(h.reduce((e, t) => e.includes(t.step.room_id) ? e : [...e, t.step.room_id], [])), f({
-						intent: p,
-						kind: "room-picker"
-					}));
-				},
-				onEdit: (e) => f({
-					draft: e.step,
-					draftId: e.draftId,
-					kind: "task-settings"
+					onSelect: S,
+					onMode: y,
+					onFavorite: _e,
+					onEdit: (e) => {
+						g(V(e)), m("custom"), f({ kind: "plan" });
+					}
+				}, P),
+				L === null ? /* @__PURE__ */ Y("div", {
+					className: "ha-vacuum-scheduler-next-cleanup",
+					children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("span", { children: t("Next cleanup") }), /* @__PURE__ */ Y("strong", { children: ue })] }), a.enabled && a.next_scheduled && ee.length > 0 ? /* @__PURE__ */ Y("button", {
+						className: "ha-vacuum-scheduler-action-button",
+						disabled: o || de,
+						type: "button",
+						onClick: () => {
+							n.dismissToday().then((e) => {
+								e && j(!0);
+							});
+						},
+						children: t(de ? "Skipped today" : "Skip today")
+					}) : null]
+				}) : null
+			] }) : /* @__PURE__ */ Y(O, { children: [
+				/* @__PURE__ */ Y(A_, {
+					onOpenSettings: () => f({ kind: "settings" }),
+					onOpenStatus: () => f({ kind: "status" }),
+					subtitle: t("Scheduler unavailable"),
+					title: c.title ?? t("Vacuum Scheduler")
 				}),
-				onRemove: (e) => g((t) => t.filter((t) => t.draftId !== e)),
-				onReorder: (e) => {
-					let t = new Map(h.map((e) => [e.draftId, e]));
-					g(e.flatMap((e) => {
-						let n = t.get(e);
-						return n ? [n] : [];
-					}));
+				fe,
+				/* @__PURE__ */ Y("div", {
+					className: "ha-vacuum-scheduler-empty",
+					children: t(o ? "Loading" : "Vacuum Scheduler is not configured.")
+				})
+			] }) : (() => {
+				if (d.kind === "status") return /* @__PURE__ */ Y("div", {
+					className: "ha-vacuum-scheduler-view-frame",
+					children: [/* @__PURE__ */ Y(e1, {
+						onBack: () => f({ kind: "main" }),
+						title: t("Vacuum status")
+					}), /* @__PURE__ */ Y("div", {
+						className: "ha-vacuum-scheduler-view-scroll",
+						children: [fe, /* @__PURE__ */ Y(Nv, { showHeading: !1 })]
+					})]
+				});
+				if (d.kind === "settings") return /* @__PURE__ */ Y(jv, {
+					initialTab: d.preferences ? "preferences" : "rooms",
+					onEditFavorite: (e) => _e(e.steps, e, !0),
+					notice: fe,
+					onBack: () => f({ kind: "main" })
+				});
+				if (d.kind === "room-picker") {
+					let e = h.reduce((e, t) => e.includes(t.step.room_id) ? e : [...e, t.step.room_id], []), n = L?.steps.reduce((e, t) => e.includes(t.room_id) ? e : [...e, t.room_id], []) ?? [], r = d.intent === "plan-add" ? [.../* @__PURE__ */ new Set([...e, ...p === "append" ? n : []])] : n;
+					return /* @__PURE__ */ Y(_1, {
+						busy: o,
+						excludedRoomIds: r,
+						notice: fe,
+						rooms: F,
+						selectedRoomIds: C,
+						title: d.intent === "append" ? t("Add rooms to queue") : t("Add rooms to plan"),
+						onBack: () => {
+							w([]), f(d.intent === "plan-add" ? { kind: "plan" } : { kind: "main" });
+						},
+						onReview: () => void pe(d.intent),
+						onSelectedRoomIdsChange: w
+					});
+				}
+				if (d.kind === "task-settings") {
+					let e = F.find((e) => e.id === d.draft.room_id), n = e?.name ?? t("Room unavailable"), r = d.draft.kind === "vacuum" ? "mop" : "vacuum", i = h.filter((e) => e.draftId !== d.draftId && e.step.room_id === d.draft.room_id && e.step.kind === r), a;
+					return e && i.length < (r === "mop" ? 2 : 1) && (a = d.otherMode ?? (r === "mop" ? {
+						room_id: e.id,
+						kind: "mop",
+						water_volume: e.water_volume
+					} : {
+						room_id: e.id,
+						kind: "vacuum",
+						iterations: e.repeats,
+						suction_level: e.suction_level
+					})), /* @__PURE__ */ Y(b1, {
+						alternative: a,
+						draft: d.draft,
+						notice: fe,
+						roomName: n,
+						onApply: () => {
+							g((e) => e.map((e) => e.draftId === d.draftId ? {
+								...e,
+								step: d.draft
+							} : e)), f({ kind: "plan" });
+						},
+						onBack: () => f({ kind: "plan" }),
+						onChange: (e) => f({
+							...d,
+							draft: e,
+							otherMode: e.kind === d.draft.kind ? d.otherMode : d.draft
+						})
+					});
+				}
+				return d.kind === "plan" ? /* @__PURE__ */ Y(y1, {
+					busy: o,
+					entries: h,
+					notice: fe,
+					rooms: F,
+					favorite: H && {
+						name: H.name,
+						error: ge,
+						onChange: (e) => m({
+							...H,
+							name: e
+						}),
+						onDelete: he ? () => E(!0) : void 0
+					},
+					submitLabel: t(H ? "Save" : p === "append" ? "Add to queue" : "Start cleaning"),
+					title: t(H ? he ? "Edit favorite" : "New favorite" : p === "append" ? "Add to queue" : "Cleaning plan"),
+					onAddMopPass: me,
+					onAddRooms: () => {
+						w([]), f({
+							intent: "plan-add",
+							kind: "room-picker"
+						});
+					},
+					onBack: () => {
+						p === "append" ? (w(h.reduce((e, t) => e.includes(t.step.room_id) ? e : [...e, t.step.room_id], [])), f({
+							intent: p,
+							kind: "room-picker"
+						})) : ve();
+					},
+					onEdit: (e) => f({
+						draft: e.step,
+						draftId: e.draftId,
+						kind: "task-settings"
+					}),
+					onRemove: (e) => g((t) => t.filter((t) => t.draftId !== e)),
+					onReorder: (e) => {
+						let t = new Map(h.map((e) => [e.draftId, e]));
+						g(e.flatMap((e) => {
+							let n = t.get(e);
+							return n ? [n] : [];
+						}));
+					},
+					onSubmit: () => void ye()
+				}) : null;
+			})(),
+			he && /* @__PURE__ */ Y(Q_, {
+				busy: o,
+				cancelLabel: t("Keep"),
+				confirmLabel: t("Remove"),
+				title: t("Delete favorite?"),
+				description: t("“{name}” will be removed for everyone.", { name: he.name }),
+				container: l.current,
+				open: T,
+				onOpenChange: E,
+				onConfirm: async () => {
+					let e = await n.updateGlobal({ delete_favorite: he.name });
+					E(!1), e && ve();
+				}
+			}),
+			/* @__PURE__ */ Y(Q_, {
+				busy: o,
+				cancelLabel: t("Keep cleaning"),
+				confirmLabel: t("Cancel cleaning"),
+				container: l.current,
+				description: t("The current run will stop and pending queue steps will not be cleaned."),
+				open: D,
+				title: t("Cancel cleaning?"),
+				onConfirm: async () => {
+					await n.cancelActiveRun() && k(!1);
 				},
-				onSubmit: () => void fe()
-			}) : null;
-		})(), /* @__PURE__ */ Y(Q_, {
-			busy: o,
-			confirmLabel: t("Cancel cleaning"),
-			container: l.current,
-			description: t("The current run will stop and pending queue steps will not be cleaned."),
-			open: T,
-			title: t("Cancel cleaning?"),
-			onConfirm: async () => {
-				await n.cancelActiveRun() && E(!1);
-			},
-			onOpenChange: E
-		})]
+				onOpenChange: k
+			})
+		]
 	});
 }, Lv = m({
 	assertConfig: S,

@@ -1,8 +1,8 @@
-import { useTranslate } from '../i18n';
 import { AlertDialog } from '@base-ui/react/alert-dialog';
 
 interface ConfirmationDialogProps {
   readonly busy?: boolean;
+  readonly cancelLabel: string;
   readonly confirmLabel: string;
   readonly container: HTMLElement | null;
   readonly description: string;
@@ -14,6 +14,7 @@ interface ConfirmationDialogProps {
 
 const ConfirmationDialog = ({
   busy = false,
+  cancelLabel,
   confirmLabel,
   container,
   description,
@@ -22,7 +23,6 @@ const ConfirmationDialog = ({
   open,
   title,
 }: ConfirmationDialogProps) => {
-  const t = useTranslate();
   return (
     <AlertDialog.Root
       open={open}
@@ -51,7 +51,7 @@ const ConfirmationDialog = ({
                 className="ha-vacuum-scheduler-action-button"
                 disabled={busy}
               >
-                {t('Keep cleaning')}
+                {cancelLabel}
               </AlertDialog.Close>
               <button
                 className="ha-vacuum-scheduler-action-button ha-vacuum-scheduler-confirm-action"

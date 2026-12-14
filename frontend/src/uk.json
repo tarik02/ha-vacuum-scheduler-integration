@@ -221,5 +221,16 @@
   "Default": "Звичне",
   "No vacuum scheduler selected.": "Планувальник не вибрано.",
   "Action failed": "Не вдалося виконати дію",
-  "No cleaning run is active.": "Прибирання зараз не виконується."
+  "No cleaning run is active.": "Прибирання зараз не виконується.",
+  "Edit {name}": "Редагувати «{name}»",
+  "New favorite": "Новий сценарій",
+  "Edit favorite": "Редагування сценарію",
+  "Delete favorite": "Видалити сценарій",
+  "Delete favorite?": "Видалити сценарій?",
+  "“{name}” will be removed for everyone.": "Сценарій «{name}» зникне в усіх користувачів.",
+  "Keep": "Залишити",
+  "After dinner": "Наприклад, після вечері",
+  "Shared with everyone using this scheduler.": "Сценарій буде доступний усім удома.",
+  "Remove unavailable rooms before saving.": "Щоб зберегти зміни, вилучіть недоступні кімнати.",
+  "Favorite changed. Reopen it to edit.": "Сценарій змінився. Відкрийте його ще раз."
 }

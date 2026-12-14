@@ -1,6 +1,11 @@
 import { useState } from 'preact/hooks';
 import { createVacuumSchedulerPlan } from '../cleaning-plan';
-import type { VacuumSchedulerPlanStep, VacuumSchedulerRoom, VacuumSchedulerState } from '../domain';
+import type {
+  CleaningFavorite,
+  VacuumSchedulerPlanStep,
+  VacuumSchedulerRoom,
+  VacuumSchedulerState,
+} from '../domain';
 import { useTranslate } from '../i18n';
 import { useVacuumSchedulerCardStore } from '../state/vacuum-scheduler-store';
 
@@ -21,6 +26,7 @@ interface QuickCleanProps {
   busy: boolean;
   onSelect: (ids: string[]) => void;
   onMode: (mode: QuickMode) => void;
+  onFavorite: (steps: VacuumSchedulerPlanStep[], previous?: CleaningFavorite) => void;
   onEdit: (steps: VacuumSchedulerPlanStep[]) => void;
 }
 
@@ -33,14 +39,13 @@ const QuickClean = ({
   busy,
   onSelect,
   onMode,
+  onFavorite,
   onEdit,
 }: QuickCleanProps) => {
   const t = useTranslate();
   const { actions } = useVacuumSchedulerCardStore();
-  const [naming, setNaming] = useState(false);
-  const [name, setName] = useState('');
+  const [editing, setEditing] = useState(false);
   const favorites = state.favorites ?? [];
-  const duplicate = favorites.some((item) => item.name.toLowerCase() === name.trim().toLowerCase());
   const roomIds = rooms.filter((room) => selected.includes(room.id)).map((room) => room.id);
   const steps = createVacuumSchedulerPlan(
     mode === 'default'
@@ -50,19 +55,16 @@ const QuickClean = ({
   );
   const missingRoom = roomIds.length !== selected.length;
   const disabled = busy || steps.length === 0 || missingRoom;
-  const save = async () => {
-    if (disabled || duplicate || !name.trim()) return;
-    if (await actions.updateGlobal({ save_favorite: { name: name.trim(), steps } })) {
-      setName('');
-      setNaming(false);
-    }
-  };
-
   return (
     <section className="ha-vacuum-scheduler-quick">
       {favorites.length > 0 && (
         <div>
-          <h3>{t('Favorites')}</h3>
+          <div className="quick-heading">
+            <h3>{t('Favorites')}</h3>
+            <button type="button" aria-pressed={editing} onClick={() => setEditing(!editing)}>
+              {editing ? t('Done') : t('Edit')}
+            </button>
+          </div>
           <div className="quick-favorites">
             {favorites.map((favorite) => {
               const unavailable = favorite.steps.some(
@@ -72,11 +74,20 @@ const QuickClean = ({
                 <button
                   type="button"
                   key={favorite.name}
-                  disabled={busy || unavailable}
-                  aria-label={unavailable ? undefined : t('Start {name}', { name: favorite.name })}
-                  onClick={() => void actions.startPlan('custom', favorite.steps)}
+                  disabled={busy || (!editing && unavailable)}
+                  aria-label={
+                    editing
+                      ? t('Edit {name}', { name: favorite.name })
+                      : unavailable
+                        ? undefined
+                        : t('Start {name}', { name: favorite.name })
+                  }
+                  onClick={() => {
+                    if (editing) onFavorite(favorite.steps, favorite);
+                    else void actions.startPlan('custom', favorite.steps);
+                  }}
                 >
-                  <ha-icon icon="mdi:play-circle"></ha-icon>
+                  <ha-icon icon={editing ? 'mdi:pencil-outline' : 'mdi:play-circle'}></ha-icon>
                   <span>
                     {favorite.name}
                     {unavailable && <small>{t('Room unavailable')}</small>}
@@ -168,38 +179,11 @@ const QuickClean = ({
               <ha-icon icon="mdi:tune"></ha-icon>
               {t('Advanced')}
             </button>
-            <button
-              type="button"
-              disabled={disabled}
-              aria-expanded={naming}
-              onClick={() => setNaming(!naming)}
-            >
+            <button type="button" disabled={disabled} onClick={() => onFavorite(steps)}>
               <ha-icon icon="mdi:star-outline"></ha-icon>
               {t('Save favorite')}
             </button>
           </div>
-        )}
-        {naming && roomIds.length > 0 && (
-          <>
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                void save();
-              }}
-            >
-              <input
-                aria-label={t('Favorite name')}
-                placeholder={t('Favorite name')}
-                maxLength={60}
-                value={name}
-                onInput={(event) => setName(event.currentTarget.value)}
-              />
-              <button type="submit" disabled={disabled || duplicate || !name.trim()}>
-                {t('Save')}
-              </button>
-            </form>
-            {duplicate && <p role="alert">{t('Favorite already exists')}</p>}
-          </>
         )}
       </div>
     </section>

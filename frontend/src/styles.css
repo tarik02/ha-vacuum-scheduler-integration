@@ -1496,7 +1496,7 @@ article.ha-vacuum-scheduler-due {
   flex: none;
 }
 
-.ha-vacuum-scheduler-quick :is(.quick-heading, .quick-tools, .quick-favorites, form) {
+.ha-vacuum-scheduler-quick :is(.quick-heading, .quick-tools, .quick-favorites) {
   display: flex;
   gap: 8px;
   align-items: center;
@@ -1586,10 +1586,26 @@ article.ha-vacuum-scheduler-due {
   opacity: 1;
 }
 
-.ha-vacuum-scheduler-quick input {
+.ha-vacuum-scheduler-favorite label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ha-vacuum-scheduler-favorite p {
+  margin-top: 6px;
+}
+
+.ha-vacuum-scheduler-favorite [role='alert'] {
+  color: var(--error-color);
+}
+
+.ha-vacuum-scheduler-favorite input {
   font: inherit;
+  font-size: 16px;
   color: inherit;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ha-color-border-neutral-normal, var(--divider-color));
   border-radius: 8px;
   background: transparent;
   padding: 10px;

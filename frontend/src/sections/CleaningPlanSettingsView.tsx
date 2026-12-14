@@ -24,7 +24,7 @@ import Switch from '../components/Switch';
 import Tooltip from '../components/Tooltip';
 import ViewHeader from '../components/ViewHeader';
 import { orderVacuumSchedulerRooms } from '../cleaning-plan';
-import type { VacuumSchedulerRoom } from '../domain';
+import type { CleaningFavorite, VacuumSchedulerRoom } from '../domain';
 import {
   useVacuumSchedulerCardStore,
   useVacuumSchedulerCardStoreSelector,
@@ -36,6 +36,8 @@ import ScheduleSection from './ScheduleSection';
 type SettingsTab = 'rooms' | 'schedule' | 'preferences';
 
 interface CleaningPlanSettingsViewProps {
+  readonly initialTab?: SettingsTab;
+  readonly onEditFavorite: (favorite: CleaningFavorite) => void;
   readonly notice?: ReactNode;
   readonly onBack: () => void;
 }
@@ -77,12 +79,17 @@ const SortableSettingsRoomRow = ({ busy, position, room }: SortableSettingsRoomR
   );
 };
 
-const CleaningPlanSettingsView = ({ notice, onBack }: CleaningPlanSettingsViewProps) => {
+const CleaningPlanSettingsView = ({
+  initialTab = 'rooms',
+  notice,
+  onBack,
+  onEditFavorite,
+}: CleaningPlanSettingsViewProps) => {
   const t = useTranslate();
   const { actions } = useVacuumSchedulerCardStore();
   const schedulerState = useVacuumSchedulerCardStoreSelector((state) => state.schedulerState);
   const loading = useVacuumSchedulerCardStoreSelector((state) => state.loading);
-  const [tab, setTab] = useState<SettingsTab>('rooms');
+  const [tab, setTab] = useState<SettingsTab>(initialTab);
   const [reorderingRooms, setReorderingRooms] = useState(false);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -255,9 +262,10 @@ const CleaningPlanSettingsView = ({ notice, onBack }: CleaningPlanSettingsViewPr
                   className="ha-vacuum-scheduler-action-button"
                   type="button"
                   disabled={loading}
-                  onClick={() => void actions.updateGlobal({ delete_favorite: item.name })}
+                  aria-label={t('Edit {name}', { name: item.name })}
+                  onClick={() => onEditFavorite(item)}
                 >
-                  {t('Remove')}
+                  {t('Edit')}
                 </button>
               </div>
             ))}

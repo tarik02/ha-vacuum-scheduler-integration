@@ -515,16 +515,28 @@ class VacuumScheduler:
                 if not isinstance(name, str) or not 1 <= len(name.strip()) <= 60:
                     raise ValueError("Invalid favorite name")
                 name = name.strip()
-                if any(item["name"].casefold() == name.casefold() for item in favorites):
+                index = len(favorites)
+                if "previous" in favorite:
+                    # An edit must still match the plan opened on this device.
+                    try:
+                        index = favorites.index(favorite["previous"])
+                    except ValueError as err:
+                        raise ValueError("Favorite changed. Reopen it to edit.") from err
+                if any(
+                    pos != index and item["name"].casefold() == name.casefold()
+                    for pos, item in enumerate(favorites)
+                ):
                     raise ValueError("Favorite already exists")
                 if not isinstance(steps, list) or not steps:
                     raise ValueError("A favorite needs at least one step")
-                favorites.append(
-                    {
-                        "name": name,
-                        "steps": validate_plan_steps(steps, self.options[CONF_ROOMS]),
-                    }
-                )
+                saved = {
+                    "name": name,
+                    "steps": validate_plan_steps(steps, self.options[CONF_ROOMS]),
+                }
+                if index == len(favorites):
+                    favorites.append(saved)
+                else:
+                    favorites[index] = saved
             else:
                 name = data["delete_favorite"]
                 if not isinstance(name, str) or not name.strip():

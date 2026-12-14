@@ -2,6 +2,7 @@ import type { NormalizedVacuumSchedulerCardConfig } from '../../card-config';
 import { normalizeVacuumSchedulerCardConfig } from '../../card-config';
 import { createVacuumSchedulerPlan } from '../../cleaning-plan';
 import type {
+  CleaningFavorite,
   VacuumSchedulerPlanStep,
   VacuumSchedulerRoom,
   VacuumSchedulerRunSource,
@@ -183,13 +184,19 @@ export class MockSchedulerBackend implements SchedulerBackend {
     _schedulerId: string,
     config: VacuumSchedulerGlobalPatch,
   ): Promise<VacuumSchedulerState> {
+    const updateFavorites = (favorites: CleaningFavorite[] = []) => {
+      if (!config.save_favorite) {
+        return favorites.filter((item) => item.name !== config.delete_favorite);
+      }
+      const { name, steps, previous } = config.save_favorite;
+      if (!previous) return [...favorites, { name, steps }];
+      return favorites.map((item) => (item.name === previous.name ? { name, steps } : item));
+    };
     return await this.applyAndNotify(
       { type: 'vacuum_scheduler/update_global', config },
       (state) => ({
         ...state,
-        favorites: config.save_favorite
-          ? [...(state.favorites ?? []), config.save_favorite]
-          : state.favorites?.filter((item) => item.name !== config.delete_favorite),
+        favorites: updateFavorites(state.favorites),
         ...(config.enabled === undefined ? {} : { enabled: config.enabled }),
         ...(config.mop_after_vacuum_strategy === undefined
           ? {}

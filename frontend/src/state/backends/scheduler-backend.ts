@@ -10,7 +10,10 @@ import type {
 
 export type VacuumSchedulerGlobalPatch = Partial<
   Pick<VacuumSchedulerState, 'enabled' | 'mop_after_vacuum_strategy' | 'room_order' | 'schedule'>
-> & { save_favorite?: CleaningFavorite; delete_favorite?: string };
+> & {
+  save_favorite?: CleaningFavorite & { previous?: CleaningFavorite };
+  delete_favorite?: string;
+};
 
 export interface SchedulerBackendSeedState {
   config: NormalizedVacuumSchedulerCardConfig;

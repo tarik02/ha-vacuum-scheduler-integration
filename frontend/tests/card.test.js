@@ -202,3 +202,58 @@ it('starts selected rooms in scheduler order and defers mopping until all vacuum
     card.remove();
   }
 });
+
+it('renames a shared plan in place, keeping its settings and blocking conflicting names', async () => {
+  const previous = {
+    name: 'Evening',
+    steps: [
+      { room_id: 'room-kitchen', kind: 'vacuum', iterations: 3, suction_level: 1 },
+      { room_id: 'room-kitchen', kind: 'mop', water_volume: 4 },
+    ],
+  };
+  const morning = { ...previous, name: 'Morning' };
+  const state = { ...mockState, favorites: [previous, morning] };
+  const updated = { ...previous, name: 'After dinner' };
+  const sendMessagePromise = vi.fn().mockResolvedValue({ ...state, favorites: [updated, morning] });
+  const card = document.createElement('vacuum-scheduler-card');
+  card.setConfig({ type: 'custom:vacuum-scheduler-card' });
+  card.hass = {
+    states: { 'sensor.vacuum_scheduler': { attributes: state } },
+    connection: { sendMessagePromise },
+  };
+  document.body.append(card);
+  const button = (text) =>
+    [...card.querySelectorAll('button')].find((item) => item.textContent.trim() === text);
+  try {
+    button('Edit').click();
+    await vi.waitFor(() =>
+      expect(button('Evening').getAttribute('aria-label')).toBe('Edit Evening'),
+    );
+    button('Evening').click();
+    await vi.waitFor(() => expect(card.querySelector('input')?.value).toBe('Evening'));
+    const rename = (name) => {
+      const field = card.querySelector('input');
+      field.value = name;
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    rename(' morning ');
+    await vi.waitFor(() => expect(button('Save').disabled).toBe(true));
+    rename(' After dinner ');
+    await vi.waitFor(() => expect(button('Save').disabled).toBe(false));
+    button('Save').click();
+    await vi.waitFor(() =>
+      expect(button('After dinner')?.getAttribute('aria-label')).toBe('Start After dinner'),
+    );
+    expect(sendMessagePromise.mock.calls).toEqual([
+      [
+        {
+          type: 'vacuum_scheduler/update_global',
+          scheduler_id: 'scheduler-1',
+          config: { save_favorite: { ...updated, previous } },
+        },
+      ],
+    ]);
+  } finally {
+    card.remove();
+  }
+});

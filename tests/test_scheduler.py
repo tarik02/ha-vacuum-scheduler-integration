@@ -55,6 +55,33 @@ class SchedulerTest(IsolatedAsyncioTestCase):
         self.assertEqual(self.scheduler.options["favorites"], [])
         self.start.assert_awaited_once()
 
+    async def test_edit_favorite_replaces_in_place_and_rejects_stale_edits(self):
+        plan = await self.scheduler.async_preview_plan(["6"])
+        original = {"name": "Спальня", "steps": plan}
+        other = {"name": "Вечір", "steps": plan[:1]}
+        for favorite in (original, other):
+            await self.scheduler.async_update_global({"save_favorite": favorite})
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            await self.scheduler.async_update_global(
+                {"save_favorite": {**original, "name": " вечір ", "previous": original}}
+            )
+        with self.assertRaisesRegex(ValueError, "Unknown room"):
+            await self.scheduler.async_update_global(
+                {"save_favorite": {**original, "steps": [{"room_id": "gone"}], "previous": original}}
+            )
+        edited = {"name": "Помити спальню", "steps": plan[1:]}
+        await self.scheduler.async_update_global(
+            {"save_favorite": {**edited, "previous": original}}
+        )
+        with self.assertRaisesRegex(ValueError, "Favorite changed"):
+            await self.scheduler.async_update_global(
+                {"save_favorite": {**original, "previous": original}}
+            )
+        saved = self.hass.config_entries.async_update_entry.call_args.kwargs["options"]
+        self.assertEqual(normalize_options(saved)["favorites"], [edited, other])
+        self.assertEqual(self.scheduler.options["favorites"], [edited, other])
+        self.start.assert_awaited_once()
+
     async def observe(self, state, seconds=15):
         self.states["vacuum.robot"] = state
         self.now += timedelta(seconds=seconds)
