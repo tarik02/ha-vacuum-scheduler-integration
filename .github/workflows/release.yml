@@ -12,32 +12,18 @@ jobs:
     name: Release
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repo
-        uses: actions/checkout@v5
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          python-version: "3.13"
-
-      - name: Setup uv
-        uses: astral-sh/setup-uv@v6
-
-      - name: Install Dependencies
-        run: uv sync --locked
-
-      - name: Bump manifest version
-        run: uv run python scripts/bump_version ${{ github.ref_name }}
-
-      - name: Create zip package
-        working-directory: custom_components/vacuum_scheduler
-        run: zip -r vacuum-scheduler.zip .
-
-      - name: Upload zip to release
-        uses: svenstaro/upload-release-action@v2
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: custom_components/vacuum_scheduler/vacuum-scheduler.zip
-          asset_name: vacuum-scheduler.zip
-          tag: ${{ github.ref }}
-          overwrite: true
+          python-version: "3.14"
+      - name: Package integration
+        run: |
+          python scripts/bump_version "$GITHUB_REF_NAME"
+          cd custom_components/vacuum_scheduler
+          zip -r ../../vacuum-scheduler.zip . -x '*/__pycache__/*' '*.pyc'
+      - name: Attach integration to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" vacuum-scheduler.zip --clobber
