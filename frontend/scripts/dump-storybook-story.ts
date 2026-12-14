@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { choice, map, object, option, string } from '@optique/core';
-import { run } from '@optique/run';
+import { parseArgs } from 'node:util';
+import * as v from 'valibot';
 import { chromium, type Page } from '@playwright/test';
 
 import { routeStaticStorybook } from './storybook-static-route.ts';
@@ -23,27 +23,6 @@ const STYLE_KEYS = [
   'color',
   'background-color',
 ] as const;
-
-const cli = object({
-  outDir: option('--out-dir', string({ metavar: 'DIR' }), {
-    description: 'Output directory.',
-  }),
-  storyId: option('--story-id', string({ metavar: 'STORY_ID' }), {
-    description: 'Storybook story id.',
-  }),
-  mode: option('--mode', choice(['light', 'dark'] as const, { metavar: 'MODE' }), {
-    description: 'Theme mode.',
-  }),
-  viewport: map(
-    option('--viewport', string({ metavar: 'WIDTHxHEIGHT', pattern: /^\d+x\d+$/ }), {
-      description: 'Viewport size.',
-    }),
-    (value) => {
-      const [width, height] = value.split('x').map(Number);
-      return { height, width };
-    },
-  ),
-});
 
 interface DumpOptions {
   mode: 'light' | 'dark';
@@ -66,11 +45,30 @@ function storyUrl(storyId: string, theme: 'light' | 'dark'): string {
 }
 
 function parseOptions(): DumpOptions {
-  return run(cli, {
-    help: 'option',
-    programName: 'dump-storybook-story',
-    showChoices: true,
+  const { values } = parseArgs({
+    options: {
+      'story-id': { type: 'string' },
+      'out-dir': { type: 'string' },
+      mode: { type: 'string' },
+      viewport: { type: 'string' },
+    },
   });
+  const args = v.parse(
+    v.object({
+      'story-id': v.string(),
+      'out-dir': v.string(),
+      mode: v.picklist(['dark', 'light']),
+      viewport: v.pipe(v.string(), v.regex(/^[1-9]\d*x[1-9]\d*$/)),
+    }),
+    values,
+  );
+  const [width, height] = args.viewport.split('x').map(Number);
+  return {
+    outDir: args['out-dir'],
+    storyId: args['story-id'],
+    mode: args.mode,
+    viewport: { width, height },
+  };
 }
 
 async function captureLayout(page: Page) {
@@ -139,7 +137,7 @@ async function main(): Promise<void> {
   const outDir = path.resolve(options.outDir);
   await mkdir(outDir, { recursive: true });
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   try {
     const context = await browser.newContext({ viewport: options.viewport });
     await routeStaticStorybook(context);

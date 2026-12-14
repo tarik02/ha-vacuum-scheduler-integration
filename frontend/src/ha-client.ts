@@ -1,76 +1,59 @@
-import type { VacuumSchedulerState, VacuumSchedulerSummary } from './domain';
+import * as v from 'valibot';
+import messages from './messages.json';
+import { schedulerSchema, type VacuumSchedulerState } from './domain';
 
 export interface HomeAssistantWithConnection {
   language?: string;
   locale?: { language?: string };
-  callService?: (
-    domain: string,
-    service: string,
-    serviceData?: Record<string, unknown>,
-  ) => Promise<unknown> | unknown;
   connection?: {
-    sendMessagePromise?: <T>(message: Record<string, unknown>) => Promise<T>;
-    subscribeEvents?: (
-      callback: (event: Record<string, unknown>) => void,
-      eventType?: string,
-    ) => (() => void) | Promise<() => void>;
+    sendMessagePromise: (message: Record<string, unknown>) => Promise<unknown>;
+    subscribeMessage: (
+      callback: (event: unknown) => void,
+      message: Record<string, unknown>,
+    ) => Promise<() => void>;
   };
-  entities?: Record<
-    string,
-    {
-      entity_id?: string;
-      name?: string;
-      platform?: string;
-    }
-  >;
-  states?: Record<string, unknown>;
 }
 
-export async function fetchSchedulerState(
-  hass: HomeAssistantWithConnection | undefined,
-  schedulerId?: string,
-): Promise<VacuumSchedulerState> {
-  const connection = hass?.connection;
-  if (!connection?.sendMessagePromise) {
-    throw new Error('Home Assistant websocket API is unavailable.');
+const failure = v.object({ code: v.string(), message: v.string() });
+export function errorCode(error: unknown): string {
+  const parsed = v.safeParse(failure, error);
+  if (parsed.success) {
+    const { code } = parsed.output;
+    return Object.hasOwn(messages, code) ? code : 'service_failed';
   }
-  return await connection.sendMessagePromise<VacuumSchedulerState>({
-    type: 'vacuum_scheduler/get_state',
-    ...(schedulerId === undefined ? {} : { scheduler_id: schedulerId }),
-  });
+  if (v.isValiError(error)) return 'invalid_state';
+  return 'connection_failed';
 }
 
-export async function fetchSchedulerList(
-  hass: HomeAssistantWithConnection | undefined,
-): Promise<VacuumSchedulerSummary[]> {
-  const connection = hass?.connection;
-  if (!connection?.sendMessagePromise) {
-    throw new Error('Home Assistant websocket API is unavailable.');
+export function subscribeSchedulers(
+  hass: HomeAssistantWithConnection,
+  onUpdate: (schedulers: VacuumSchedulerState[], error?: string) => void,
+) {
+  let closed = false;
+  let unsubscribe: (() => void) | undefined;
+  if (!hass.connection) {
+    onUpdate([], 'connection_failed');
+  } else {
+    void hass.connection
+      .subscribeMessage(
+        (event) => {
+          if (closed) return;
+          const parsed = v.safeParse(v.array(schedulerSchema), event);
+          if (parsed.success) onUpdate(parsed.output);
+          else onUpdate([], 'invalid_state');
+        },
+        { type: 'vacuum_scheduler/subscribe' },
+      )
+      .then((stop) => {
+        if (closed) stop();
+        else unsubscribe = stop;
+      })
+      .catch((error: unknown) => {
+        if (!closed) onUpdate([], errorCode(error));
+      });
   }
-  return await connection.sendMessagePromise<VacuumSchedulerSummary[]>({
-    type: 'vacuum_scheduler/list',
-  });
-}
-
-export async function sendSchedulerCommand<T>(
-  hass: HomeAssistantWithConnection | undefined,
-  message: Record<string, unknown>,
-  schedulerId?: string,
-): Promise<T> {
-  const connection = hass?.connection;
-  if (!connection?.sendMessagePromise) {
-    throw new Error('Home Assistant websocket API is unavailable.');
-  }
-  try {
-    return await connection.sendMessagePromise<T>({
-      ...message,
-      ...(schedulerId === undefined ? {} : { scheduler_id: schedulerId }),
-    });
-  } catch (error) {
-    // HA rejects failed commands with the WebSocket response's {code, message}.
-    if (error instanceof Object && 'code' in error && 'message' in error) {
-      throw new Error(String(error.message));
-    }
-    throw error;
-  }
+  return () => {
+    closed = true;
+    unsubscribe?.();
+  };
 }

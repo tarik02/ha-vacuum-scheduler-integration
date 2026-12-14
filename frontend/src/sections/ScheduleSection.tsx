@@ -1,31 +1,15 @@
 import { useTranslate } from '../i18n';
 import type { FocusEvent } from 'react';
-import { useCallback, useEffect, useState } from 'preact/hooks';
-import {
-  DndContext,
-  closestCenter,
-  KeyboardSensor,
-  PointerSensor,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from '@dnd-kit/core';
-import {
-  SortableContext,
-  sortableKeyboardCoordinates,
-  verticalListSortingStrategy,
-  useSortable,
-} from '@dnd-kit/sortable';
+import { useCallback, useState } from 'preact/hooks';
+import { SortableList } from '../components/SortableList';
+import type { DragEndEvent } from '@dnd-kit/core';
+import { SortableContext, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import {
   useVacuumSchedulerCardStore,
   useVacuumSchedulerCardStoreSelector,
 } from '../state/vacuum-scheduler-store';
-import {
-  scheduleItemDays,
-  scheduleTimePart,
-  WEEKDAYS,
-} from '../vacuum-scheduler-card-view-helpers';
+import { scheduleTimePart, WEEKDAYS } from '../vacuum-scheduler-card-view-helpers';
 import type { VacuumSchedulerScheduleItem } from '../domain';
 import SegmentedControl from '../components/SegmentedControl';
 import Switch from '../components/Switch';
@@ -34,7 +18,7 @@ import Tooltip from '../components/Tooltip';
 interface SortableScheduleItemProps {
   item: VacuumSchedulerScheduleItem;
   busy: boolean;
-  onToggleDay: (id: string, day: string) => void;
+  onToggleDay: (id: string, day: VacuumSchedulerScheduleItem['days'][number]) => void;
   onToggleEnabled: (id: string, checked: boolean) => void;
   onTimeChange: (id: string, part: 'hour' | 'minute', value: string) => void;
   onRemove: (id: string) => void;
@@ -53,7 +37,24 @@ const SortableScheduleItem = ({
   const t = useTranslate();
   const { attributes, listeners, setActivatorNodeRef, setNodeRef, transform, transition } =
     useSortable({ id: item.id });
-  const selectedDays = scheduleItemDays(item);
+  const selectedDays = item.days;
+  const [draft, setDraft] = useState<{ part: 'hour' | 'minute'; value: string }>();
+  const timeField = (part: 'hour' | 'minute') => {
+    const current = scheduleTimePart(item.time, part);
+    return {
+      value: draft?.part === part ? draft.value : current,
+      onChange: (event: React.ChangeEvent<HTMLInputElement>) =>
+        setDraft({ part, value: event.currentTarget.value }),
+      onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => {
+        if (event.key === 'Enter') event.currentTarget.blur();
+      },
+      onBlur: (event: React.FocusEvent<HTMLInputElement>) => {
+        const value = event.currentTarget.value;
+        setDraft(undefined);
+        if (value !== current && /^\d{1,2}$/.test(value)) onTimeChange(item.id, part, value);
+      },
+    };
+  };
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -61,7 +62,7 @@ const SortableScheduleItem = ({
   };
 
   const onDaysChange = (nextDays: string | string[]) => {
-    if (!Array.isArray(nextDays)) return;
+    if (!Array.isArray(nextDays) || !nextDays.length) return;
     const changedDay =
       WEEKDAYS.map(([day]) => day).find(
         (day) => selectedDays.includes(day) !== nextDays.includes(day),
@@ -72,20 +73,14 @@ const SortableScheduleItem = ({
   };
 
   return (
-    <li
-      ref={setNodeRef}
-      style={style}
-      {...attributes}
-      className="ha-vacuum-scheduler-schedule-item"
-      aria-label={`${t('Reorder schedule')} ${item.id}`}
-      role="listitem"
-    >
+    <li ref={setNodeRef} style={style} className="ha-vacuum-scheduler-schedule-item">
       <button
         className="ha-vacuum-scheduler-drag-handle"
         ref={setActivatorNodeRef}
+        {...attributes}
         {...listeners}
         type="button"
-        aria-label={t('Reorder schedule')}
+        aria-label={`${t('Reorder schedule')} ${item.time}`}
       >
         <ha-icon icon="mdi:drag"></ha-icon>
       </button>
@@ -111,9 +106,9 @@ const SortableScheduleItem = ({
         onChange={onDaysChange}
       />
 
-      <div
+      <fieldset
         className="ha-vacuum-scheduler-schedule-time"
-        role="group"
+
         aria-label={t('Schedule time')}
       >
         <input
@@ -123,9 +118,8 @@ const SortableScheduleItem = ({
           maxLength={2}
           pattern="[0-9]*"
           type="text"
-          value={scheduleTimePart(item.time, 'hour')}
           onFocus={onFocusSelect}
-          onChange={(event) => onTimeChange(item.id, 'hour', event.currentTarget.value)}
+          {...timeField('hour')}
         />
         <span>:</span>
         <input
@@ -135,11 +129,10 @@ const SortableScheduleItem = ({
           maxLength={2}
           pattern="[0-9]*"
           type="text"
-          value={scheduleTimePart(item.time, 'minute')}
           onFocus={onFocusSelect}
-          onChange={(event) => onTimeChange(item.id, 'minute', event.currentTarget.value)}
+          {...timeField('minute')}
         />
-      </div>
+      </fieldset>
 
       <Tooltip content={t('Remove schedule')}>
         <button
@@ -168,41 +161,14 @@ const ScheduleSection = ({ showHeading = true }: ScheduleSectionProps) => {
   );
   const busy = useVacuumSchedulerCardStoreSelector((state) => state.loading);
 
-  const [localItems, setLocalItems] = useState<VacuumSchedulerScheduleItem[]>(items);
-  useEffect(() => {
-    setLocalItems(items.map((item) => ({ ...item, days: [...item.days] })));
-  }, [items]);
-
-  const sensors = useSensors(
-    useSensor(PointerSensor),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    }),
-  );
-
-  const handleDragEnd = useCallback(
-    (event: DragEndEvent) => {
-      const { active, over } = event;
-      if (over && active.id !== over.id) {
-        setLocalItems((prevItems) => {
-          const oldIndex = prevItems.findIndex((item) => item.id === active.id);
-          const newIndex = prevItems.findIndex((item) => item.id === over.id);
-          if (oldIndex === -1 || newIndex === -1 || oldIndex === newIndex) {
-            return prevItems;
-          }
-          const next = [...prevItems];
-          const [removed] = next.splice(oldIndex, 1);
-          next.splice(newIndex, 0, removed);
-          void actions.schedule.reorderSchedule(active.id as string, over.id as string);
-          return next;
-        });
-      }
-    },
-    [actions],
-  );
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
+    if (!busy && over && active.id !== over.id) {
+      void actions.schedule.reorderSchedule(String(active.id), String(over.id));
+    }
+  };
 
   const onToggleDay = useCallback(
-    (id: string, day: string) => {
+    (id: string, day: VacuumSchedulerScheduleItem['days'][number]) => {
       void actions.schedule.toggleScheduleDay(id, day);
     },
     [actions],
@@ -253,27 +219,19 @@ const ScheduleSection = ({ showHeading = true }: ScheduleSectionProps) => {
       ) : null}
 
       <div className="ha-vacuum-scheduler-schedule-list">
-        {localItems.length === 0 ? (
+        {items.length === 0 ? (
           <div className="ha-vacuum-scheduler-empty ha-vacuum-scheduler-section-empty">
             <ha-icon icon="mdi:calendar-plus"></ha-icon>
             <strong>{t('No schedule yet')}</strong>
           </div>
         ) : (
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragEnd={handleDragEnd}
-          >
+          <SortableList onDragEnd={handleDragEnd}>
             <SortableContext
-              items={localItems.map((item) => item.id)}
+              items={items.map((item) => item.id)}
               strategy={verticalListSortingStrategy}
             >
-              <ul
-                className="ha-vacuum-scheduler-schedule-rows"
-                role="list"
-                aria-label={t('Schedule entries')}
-              >
-                {localItems.map((item) => (
+              <ul className="ha-vacuum-scheduler-schedule-rows" aria-label={t('Schedule entries')}>
+                {items.map((item) => (
                   <SortableScheduleItem
                     key={item.id}
                     item={item}
@@ -287,7 +245,7 @@ const ScheduleSection = ({ showHeading = true }: ScheduleSectionProps) => {
                 ))}
               </ul>
             </SortableContext>
-          </DndContext>
+          </SortableList>
         )}
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { NumberField } from '@base-ui/react/number-field';
 import * as React from 'react';
-import { useCallback } from 'preact/hooks';
+import { useCallback, useState } from 'preact/hooks';
 
 import Tooltip from './Tooltip';
 
@@ -30,12 +30,14 @@ const NumberStepper = (props: Readonly<NumberStepperProps>) => {
     step = 1,
     value,
   } = props;
+  const [draft, setDraft] = useState<number | null | undefined>();
   const handleValueChange = useCallback(
     (nextValue: number | null) => {
-      if (nextValue === null) return;
+      setDraft(undefined);
+      if (nextValue === null || nextValue === value) return;
       onChange(nextValue);
     },
-    [onChange],
+    [onChange, value],
   );
 
   return (
@@ -45,8 +47,9 @@ const NumberStepper = (props: Readonly<NumberStepperProps>) => {
       max={max}
       min={min}
       step={step}
-      value={value}
-      onValueChange={handleValueChange}
+      value={draft === undefined ? value : draft}
+      onValueChange={setDraft}
+      onValueCommitted={handleValueChange}
     >
       <NumberField.Group className={className}>
         <Tooltip content={decrementLabel}>

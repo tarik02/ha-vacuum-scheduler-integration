@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import asyncio
-import json
+import logging
 from collections.abc import Callable
 from copy import deepcopy
 from datetime import datetime, time, timedelta
@@ -10,9 +10,13 @@ from uuid import uuid4
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import Event, HomeAssistant, State, callback
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import ConfigEntryNotReady, HomeAssistantError
 from homeassistant.helpers import entity_registry
-from homeassistant.helpers.event import async_track_state_change_event, async_track_time_interval
+from homeassistant.helpers.dispatcher import async_dispatcher_send
+from homeassistant.helpers.event import (
+    async_track_state_change_event,
+    async_track_time_interval,
+)
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
@@ -31,7 +35,11 @@ from .const import (
     DOCKED_STATES,
     DOMAIN,
 )
+from .errors import SchedulerError
+from .favorites import REFERENCE, find_favorite, save_favorite
 from .model import (
+    GLOBAL_PATCH,
+    ROOM_PATCH,
     build_step_payload,
     compile_plan_steps,
     default_room_config,
@@ -39,20 +47,22 @@ from .model import (
     next_schedule_after,
     normalize_options,
     normalize_room_order,
-    normalize_room_patch,
-    normalize_schedule,
     parse_datetime,
-    room_is_fully_completed,
+    plan_input,
     room_due_date,
+    room_is_fully_completed,
     validate_plan_steps,
 )
+from .run_machine import RECOVERABLE, Effect, Observation, available_actions, reconcile
+from .schedule import ScheduleDecision, schedule_decision, validate_schedule
+from .valetudo import STATUS_FIELDS, discover_entities, send_step
 
+_LOGGER = logging.getLogger(__name__)
+SIGNAL_CHANGED = f"{DOMAIN}_changed"
 Listener = Callable[[], None]
-READY_STATES = DOCKED_STATES | {"idle"}
 RUN_RECONCILE_INTERVAL = 15
 STEP_READY_GRACE = timedelta(seconds=15)
 NEXT_STEP_START_DELAY = timedelta(seconds=5)
-RESUMABLE_VACUUM_STATES = {"paused", "error", "errored"}
 
 
 class VacuumScheduler:
@@ -76,12 +86,16 @@ class VacuumScheduler:
         self._listeners: list[Listener] = []
         self._unsub: list[Callable[[], None]] = []
         self._run_lock = asyncio.Lock()
-        self._valetudo_robot_id: str | None = None
+        self._vacuum = entry.data[CONF_VACUUM_ENTITY]
+        self._sensors: dict[str, str] = {}
+        self._last_saved: dict[str, Any] | None = None
+        self._save_lock = asyncio.Lock()
+        self._today = dt_util.now().date()
         self._map_segments_entity: str | None = None
 
     @property
     def vacuum_entity(self) -> str:
-        return self.entry.data[CONF_VACUUM_ENTITY]
+        return self._vacuum
 
     @property
     def valetudo_robot_id(self) -> str | None:
@@ -91,6 +105,8 @@ class VacuumScheduler:
     async def async_start(self) -> None:
         stored = await self.store.async_load()
         if isinstance(stored, dict):
+            if "options" in stored:
+                self.options = normalize_options(stored["options"])
             self.active_run = self._normalize_active_run(stored.get("active_run"))
             self.last_error = stored.get("last_error")
             self.last_skip_reason = stored.get("last_skip_reason")
@@ -99,8 +115,22 @@ class VacuumScheduler:
             self.next_scheduled = stored.get("next_scheduled")
             self.last_dry_run = stored.get("last_dry_run")
 
-        self._refresh_valetudo_binding()
-        self._map_segments_entity = self._find_map_segments_entity()
+        if robot_id := self.valetudo_robot_id:
+            registry = entity_registry.async_get(self.hass)
+            vacuum = registry.async_get_entity_id(
+                "vacuum", "mqtt", f"{robot_id}_vacuum"
+            )
+            if not vacuum:
+                raise ConfigEntryNotReady("Waiting for Valetudo MQTT discovery")
+            self._vacuum = vacuum
+            self._sensors = discover_entities(self.hass, self._vacuum, robot_id)
+            self._unsub.append(
+                self.hass.bus.async_listen(
+                    entity_registry.EVENT_ENTITY_REGISTRY_UPDATED,
+                    self._registry_updated,
+                )
+            )
+        self._map_segments_entity = self._sensors.get("MapSegments")
         if self._map_segments_entity is not None:
             await self._sync_rooms_from_map_segments(
                 self.hass.states.get(self._map_segments_entity)
@@ -108,20 +138,29 @@ class VacuumScheduler:
         await self._ensure_next_scheduled(dt_util.now())
 
         self._unsub.append(
-            async_track_time_interval(self.hass, self._handle_minute, interval_seconds(60))
+            async_track_time_interval(
+                self.hass, self._handle_minute, timedelta(seconds=60)
+            )
         )
         self._unsub.append(
             async_track_time_interval(
                 self.hass,
                 self._handle_run_reconcile_interval,
-                interval_seconds(RUN_RECONCILE_INTERVAL),
+                timedelta(seconds=RUN_RECONCILE_INTERVAL),
             )
         )
 
         self._unsub.append(
             async_track_state_change_event(
                 self.hass,
-                [self.vacuum_entity],
+                [
+                    self.vacuum_entity,
+                    *(
+                        entity
+                        for key, entity in self._sensors.items()
+                        if key != "MapSegments"
+                    ),
+                ],
                 self._handle_vacuum_state_change,
             )
         )
@@ -134,8 +173,35 @@ class VacuumScheduler:
                 )
             )
 
-        self.hass.async_create_task(self.async_maybe_run(dt_util.now()))
-        self.hass.async_create_task(self._reconcile_active_run("startup"))
+        self.entry.async_create_background_task(
+            self.hass, self.async_maybe_run(dt_util.now()), "vacuum schedule"
+        )
+        self.entry.async_create_background_task(
+            self.hass, self._reconcile_active_run(), "vacuum recovery"
+        )
+
+    @callback
+    def _registry_updated(self, event: Event) -> None:
+        data = event.data
+        entity_id = data["entity_id"]
+        old_id = data.get("old_entity_id", entity_id)
+        if old_id == self.vacuum_entity or old_id in self._sensors.values():
+            if (
+                old_id != entity_id
+                or data["action"] == "remove"
+                or "disabled_by" in data.get("changes", {})
+            ):
+                self.hass.config_entries.async_schedule_reload(self.entry.entry_id)
+            return
+        if data["action"] != "create" and "disabled_by" not in data.get("changes", {}):
+            return
+        robot_id = self.valetudo_robot_id
+        if (
+            robot_id
+            and entity_id
+            in discover_entities(self.hass, self.vacuum_entity, robot_id).values()
+        ):
+            self.hass.config_entries.async_schedule_reload(self.entry.entry_id)
 
     async def async_stop(self) -> None:
         for unsub in self._unsub:
@@ -143,20 +209,20 @@ class VacuumScheduler:
         self._unsub.clear()
         await self._save_runtime()
 
-    def add_listener(self, listener: Listener) -> None:
+    def add_listener(self, listener: Listener) -> Callable[[], None]:
         self._listeners.append(listener)
+        return lambda: self._listeners.remove(listener)
 
     def _notify(self) -> None:
-        for listener in self._listeners:
+        for listener in tuple(self._listeners):
             listener()
-
-    async def _save_options(self) -> None:
-        self.hass.config_entries.async_update_entry(self.entry, options=deepcopy(self.options))
-        self._notify()
+        async_dispatcher_send(self.hass, SIGNAL_CHANGED)
 
     async def _save_runtime(self) -> None:
-        await self.store.async_save(
-            {
+        # Keep progress, room history and the schedule in a single atomic record.
+        async with self._save_lock:
+            data = {
+                "options": self.options,
                 "active_run": self.active_run,
                 "last_error": self.last_error,
                 "last_skip_reason": self.last_skip_reason,
@@ -165,15 +231,23 @@ class VacuumScheduler:
                 "next_scheduled": self.next_scheduled,
                 "last_dry_run": self.last_dry_run,
             }
-        )
+            if self._last_saved == data:
+                return
+            snapshot = deepcopy(data)
+            await self.store.async_save(snapshot)
+            self._last_saved = snapshot
         self._notify()
 
     async def _handle_minute(self, now: datetime) -> None:
+        today = dt_util.as_local(now).date()
+        if self._today != today:
+            self._today = today
+            self._notify()
         await self.async_maybe_run(now)
 
     async def _handle_run_reconcile_interval(self, now: datetime) -> None:
         del now
-        await self._reconcile_active_run("interval")
+        await self._reconcile_active_run()
 
     async def async_maybe_run(self, now: datetime | None = None) -> None:
         now = dt_util.as_local(now or dt_util.now())
@@ -187,20 +261,23 @@ class VacuumScheduler:
             return
 
         due_at = await self._ensure_next_scheduled(now)
-        if due_at is None or now < due_at:
+        decision = schedule_decision(
+            now,
+            due_at,
+            self.last_schedule_run,
+            self.options[CONF_MISSED_RUN_GRACE_MINUTES],
+        )
+        if decision == ScheduleDecision.WAIT or due_at is None:
             return
-
-        due_key = due_at.isoformat()
-        if self.last_schedule_run == due_key:
+        if decision == ScheduleDecision.ADVANCE:
             await self._advance_next_schedule(due_at)
             return
-
-        grace_period = timedelta(
-            minutes=int(self.options[CONF_MISSED_RUN_GRACE_MINUTES])
-        )
-        if now > due_at + grace_period:
+        due_key = due_at.isoformat()
+        if decision == ScheduleDecision.EXPIRE:
             self.last_schedule_run = due_key
-            await self._advance_next_schedule(due_at, skip_reason="missed_schedule_expired")
+            await self._advance_next_schedule(
+                due_at, skip_reason="missed_schedule_expired"
+            )
             return
 
         room_ids = due_room_ids(self.options, now)
@@ -223,7 +300,9 @@ class VacuumScheduler:
         source: str = "custom",
     ) -> dict[str, Any]:
         if source not in {"scheduled", "due", "custom"}:
-            raise ValueError("Plan source must be scheduled, due, or custom")
+            raise SchedulerError(
+                "invalid_plan", "Plan source must be scheduled, due, or custom"
+            )
         steps = await self.async_preview_plan(room_ids)
         if not steps:
             return await self._skip("no_due_rooms")
@@ -248,13 +327,16 @@ class VacuumScheduler:
         self, source: str, steps: list[dict[str, Any]] | tuple[dict[str, Any], ...]
     ) -> dict[str, Any]:
         if source not in {"scheduled", "due", "custom"}:
-            raise ValueError("Plan source must be scheduled, due, or custom")
+            raise SchedulerError(
+                "invalid_plan", "Plan source must be scheduled, due, or custom"
+            )
         normalized_steps = validate_plan_steps(steps, self.options[CONF_ROOMS])
         if not normalized_steps:
-            raise ValueError("A plan must contain at least one step")
+            raise SchedulerError(
+                "invalid_plan", "A plan must contain at least one step"
+            )
 
-        self._refresh_valetudo_binding()
-        if self._valetudo_robot_id is None:
+        if self.valetudo_robot_id is None:
             return await self._skip("valetudo_unavailable")
 
         state = self._runtime_vacuum_state()
@@ -276,7 +358,6 @@ class VacuumScheduler:
                 "status": "running",
                 "current_step_id": None,
                 "steps": [self._build_run_step(step) for step in normalized_steps],
-                "last_state": vacuum_state,
                 "next_step_not_before": None,
             }
             self.last_started = started_at
@@ -284,32 +365,25 @@ class VacuumScheduler:
             self.last_skip_reason = None
             await self._save_runtime()
 
-        await self._reconcile_active_run("run_created")
+        await self._reconcile_active_run()
         return {"started": True}
 
     def _build_run_step(self, step: dict[str, Any]) -> dict[str, Any]:
         room = self.options[CONF_ROOMS][str(step["room_id"])]
         return {
             "step_id": str(uuid4()),
-            "room_id": str(step["room_id"]),
-            "room_name": str(room["name"]),
-            "segment_id": int(room["segment_id"]),
-            "kind": str(step["kind"]),
-            **(
-                {
-                    "iterations": int(step["iterations"]),
-                    "suction_level": int(step["suction_level"]),
-                }
-                if step["kind"] == "vacuum"
-                else {"water_volume": int(step["water_volume"])}
-            ),
+            **step,
+            "room_name": room["name"],
+            "segment_id": room["segment_id"],
             "status": "pending",
             "started_at": None,
             "finished_at": None,
         }
 
     def _has_live_run(self) -> bool:
-        return self.active_run is not None and str(self.active_run.get("status")) not in {
+        return self.active_run is not None and str(
+            self.active_run.get("status")
+        ) not in {
             "completed",
             "cancelled",
         }
@@ -337,9 +411,7 @@ class VacuumScheduler:
         return self._find_step(current_step_id)
 
     def _pending_steps(self) -> list[dict[str, Any]]:
-        return [
-            step for step in self._steps() if step.get("status") == "pending"
-        ]
+        return [step for step in self._steps() if step.get("status") == "pending"]
 
     async def _skip(self, reason: str) -> dict[str, Any]:
         self.last_skip_reason = reason
@@ -352,7 +424,9 @@ class VacuumScheduler:
             if scheduled is not None:
                 return dt_util.as_local(scheduled)
 
-        scheduled = next_schedule_after(self.options, dt_util.as_local(now - timedelta(minutes=1)))
+        scheduled = next_schedule_after(
+            self.options, dt_util.as_local(now - timedelta(minutes=1))
+        )
         self.next_scheduled = scheduled.isoformat() if scheduled else None
         await self._save_runtime()
         return scheduled
@@ -373,22 +447,25 @@ class VacuumScheduler:
         if today not in dismissed:
             dismissed.append(today)
         self.options["dismissed_dates"] = dismissed[-30:]
-        await self._save_options()
         await self._advance_next_schedule(
             datetime.combine(now.date(), time.max, tzinfo=now.tzinfo),
-            skip_reason="Schedule skipped for today.",
+            skip_reason="schedule_dismissed",
         )
 
-    async def async_mark_rooms_clean(self, room_ids: list[str] | tuple[str, ...]) -> None:
+    async def async_mark_rooms_clean(
+        self, room_ids: list[str] | tuple[str, ...]
+    ) -> None:
         cleaned = dt_util.now().isoformat()
         for room_id in room_ids:
             room = self.options[CONF_ROOMS].get(str(room_id))
             if room:
                 room["last_cleaned"] = cleaned
                 room["skipped_date"] = None
-        await self._save_options()
+        await self._save_runtime()
 
-    async def async_skip_rooms_today(self, room_ids: list[str] | tuple[str, ...]) -> None:
+    async def async_skip_rooms_today(
+        self, room_ids: list[str] | tuple[str, ...]
+    ) -> None:
         skipped_date = dt_util.now().date().isoformat()
         for room_id in room_ids:
             room = self.options[CONF_ROOMS].get(str(room_id))
@@ -396,215 +473,60 @@ class VacuumScheduler:
                 room["skipped_date"] = (
                     None if room.get("skipped_date") == skipped_date else skipped_date
                 )
-        await self._save_options()
+        await self._save_runtime()
 
     async def async_update_room(self, room_id: str, data: dict[str, Any]) -> None:
         room = self.options[CONF_ROOMS].get(str(room_id))
         if room is None:
-            raise ValueError(f"Unknown room_id: {room_id}")
-        room.update(normalize_room_patch(data))
-        await self._save_options()
-
-    async def async_debug_apply_room_config(self, room_id: str) -> dict[str, Any]:
-        self._refresh_valetudo_binding()
-
-        room = self.options[CONF_ROOMS].get(str(room_id))
-        if room is None:
-            raise ValueError(f"Unknown room_id: {room_id}")
-
-        if self._valetudo_robot_id is None:
-            return {
-                "applied": False,
-                "reason": "valetudo_unavailable",
-                "vacuum_snapshot": self._debug_vacuum_snapshot(),
-            }
-
-        state = self._runtime_vacuum_state()
-        vacuum_state = state.state if state else "unavailable"
-        vacuum_snapshot = self._debug_vacuum_snapshot()
-        if vacuum_state in BAD_STATES:
-            return {
-                "applied": False,
-                "reason": f"vacuum_{vacuum_state}",
-                "vacuum_snapshot": vacuum_snapshot,
-            }
-        if vacuum_state in BUSY_STATES or self._has_live_run():
-            return {
-                "applied": False,
-                "reason": f"vacuum_busy_{vacuum_state}",
-                "vacuum_snapshot": vacuum_snapshot,
-            }
-
-        plan_step = compile_plan_steps(self.options, [str(room_id)])[0]
-        step = {
-            **plan_step,
-            "room_name": room["name"],
-            "segment_id": int(room["segment_id"]),
-        }
-        payload = build_step_payload(step)
-
-        applied_properties: list[dict[str, Any]] = []
-        failed_properties: list[dict[str, Any]] = []
-
-        await self._debug_try_mqtt_preset(
-            "cleaning_mode",
-            "OperationModeControlCapability/preset/set",
-            str(payload["mode_preset"]),
-            applied_properties,
-            failed_properties,
-        )
-        if step["kind"] == "vacuum":
-            await self._debug_try_mqtt_preset(
-                "suction_level",
-                "FanSpeedControlCapability/preset/set",
-                str(payload["fan_preset"]),
-                applied_properties,
-                failed_properties,
-            )
-        else:
-            await self._debug_try_mqtt_preset(
-                "water_volume",
-                "WaterUsageControlCapability/preset/set",
-                str(payload["water_preset"]),
-                applied_properties,
-                failed_properties,
-            )
-
-        self.last_error = None if applied_properties else (
-            failed_properties[0]["reason"] if failed_properties else "debug apply failed"
-        )
-        self.last_skip_reason = None
+            raise SchedulerError("unknown_room", f"Unknown room_id: {room_id}")
+        room.update(ROOM_PATCH(data))
         await self._save_runtime()
-        return {
-            "applied": bool(applied_properties),
-            "room_id": str(room_id),
-            "room_name": room["name"],
-            "applied_properties": applied_properties,
-            "failed_properties": failed_properties,
-            "vacuum_snapshot": self._debug_vacuum_snapshot(),
-        }
 
-    async def _debug_try_mqtt_preset(
-        self,
-        property_name: str,
-        topic_suffix: str,
-        value: str,
-        applied_properties: list[dict[str, Any]],
-        failed_properties: list[dict[str, Any]],
-    ) -> bool:
-        try:
-            await self._publish_mqtt(topic_suffix, value)
-        except (HomeAssistantError, RuntimeError) as err:
-            failed_properties.append({"key": property_name, "value": value, "reason": str(err)})
-            return False
+    async def async_save_favorite(self, favorite: dict[str, Any]) -> None:
+        save_favorite(self.options[CONF_FAVORITES], favorite, self.options[CONF_ROOMS])
+        await self._save_runtime()
 
-        applied_properties.append({"key": property_name, "value": value})
-        return True
+    async def async_delete_favorite(self, reference: dict[str, Any]) -> None:
+        favorites = self.options[CONF_FAVORITES]
+        del favorites[find_favorite(favorites, REFERENCE(reference))]
+        await self._save_runtime()
 
     async def async_update_global(self, data: dict[str, Any]) -> None:
-        if "save_favorite" in data or "delete_favorite" in data:
-            if len(data) != 1:
-                raise ValueError("Update one favorite at a time")
-            favorites = self.options[CONF_FAVORITES]
-            if "save_favorite" in data:
-                favorite = data["save_favorite"]
-                if not isinstance(favorite, dict):
-                    raise ValueError("Invalid favorite")
-                name = favorite.get("name")
-                steps = favorite.get("steps")
-                if not isinstance(name, str) or not 1 <= len(name.strip()) <= 60:
-                    raise ValueError("Invalid favorite name")
-                name = name.strip()
-                index = len(favorites)
-                if "previous" in favorite:
-                    # An edit must still match the plan opened on this device.
-                    try:
-                        index = favorites.index(favorite["previous"])
-                    except ValueError as err:
-                        raise ValueError("Favorite changed. Reopen it to edit.") from err
-                if any(
-                    pos != index and item["name"].casefold() == name.casefold()
-                    for pos, item in enumerate(favorites)
-                ):
-                    raise ValueError("Favorite already exists")
-                if not isinstance(steps, list) or not steps:
-                    raise ValueError("A favorite needs at least one step")
-                saved = {
-                    "name": name,
-                    "steps": validate_plan_steps(steps, self.options[CONF_ROOMS]),
-                }
-                if index == len(favorites):
-                    favorites.append(saved)
-                else:
-                    favorites[index] = saved
-            else:
-                name = data["delete_favorite"]
-                if not isinstance(name, str) or not name.strip():
-                    raise ValueError("Invalid favorite name")
-                self.options[CONF_FAVORITES] = [
-                    item for item in favorites if item["name"] != name
-                ]
-            await self._save_options()
-            return
-
-        if CONF_ENABLED in data:
-            self.options[CONF_ENABLED] = bool(data[CONF_ENABLED])
-        if CONF_MISSED_RUN_GRACE_MINUTES in data:
-            self.options[CONF_MISSED_RUN_GRACE_MINUTES] = max(
-                0, int(data[CONF_MISSED_RUN_GRACE_MINUTES])
-            )
-        if CONF_MOP_AFTER_VACUUM_STRATEGY in data:
-            self.options = normalize_options(
-                {
-                    **self.options,
-                    CONF_MOP_AFTER_VACUUM_STRATEGY: data[CONF_MOP_AFTER_VACUUM_STRATEGY],
-                }
-            )
+        schedule = (
+            validate_schedule(data[CONF_SCHEDULE]) if CONF_SCHEDULE in data else None
+        )
+        data = GLOBAL_PATCH(data)
+        previous = (self.options[CONF_ENABLED], self.options[CONF_SCHEDULE])
         if CONF_ROOM_ORDER in data:
-            self.options[CONF_ROOM_ORDER] = normalize_room_order(
+            data[CONF_ROOM_ORDER] = normalize_room_order(
                 data[CONF_ROOM_ORDER], self.options[CONF_ROOMS]
             )
-        schedule = data.get(CONF_SCHEDULE)
-        if isinstance(schedule, list):
-            self.options[CONF_SCHEDULE] = normalize_schedule(schedule)
-        await self._save_options()
-        await self._advance_next_schedule(dt_util.now() - timedelta(minutes=1))
+        if schedule is not None:
+            data[CONF_SCHEDULE] = schedule
+        self.options.update(data)
+        if previous != (self.options[CONF_ENABLED], self.options[CONF_SCHEDULE]):
+            await self._advance_next_schedule(dt_util.now() - timedelta(minutes=1))
+        else:
+            await self._save_runtime()
 
     def _require_active_run(self, run_id: str) -> dict[str, Any]:
         if not self._has_live_run() or self.active_run is None:
-            raise ValueError("No active run")
+            raise SchedulerError("run_changed", "No active run")
         if self.active_run.get("run_id") != run_id:
-            raise ValueError("Active run does not match run_id")
+            raise SchedulerError("run_changed", "Active run does not match run_id")
         return self.active_run
-
-    def _step_as_plan_input(self, step: dict[str, Any]) -> dict[str, Any]:
-        if step["kind"] == "vacuum":
-            return {
-                "room_id": str(step["room_id"]),
-                "kind": "vacuum",
-                "iterations": int(step["iterations"]),
-                "suction_level": int(step["suction_level"]),
-            }
-        return {
-            "room_id": str(step["room_id"]),
-            "kind": "mop",
-            "water_volume": int(step["water_volume"]),
-        }
 
     async def async_append_steps(
         self, run_id: str, steps: list[dict[str, Any]]
     ) -> None:
         normalized_steps = validate_plan_steps(steps, self.options[CONF_ROOMS])
         if not normalized_steps:
-            raise ValueError("At least one step is required")
+            raise SchedulerError("invalid_plan", "At least one step is required")
 
         async with self._run_lock:
             active_run = self._require_active_run(run_id)
-            if active_run["status"] == "cancel_requested":
-                raise ValueError("Cannot append steps while cancellation is pending")
             validate_plan_steps(
-                [self._step_as_plan_input(step) for step in self._steps()]
-                + normalized_steps,
+                [plan_input(step) for step in self._steps()] + normalized_steps,
                 self.options[CONF_ROOMS],
             )
             active_run["steps"].extend(
@@ -612,7 +534,7 @@ class VacuumScheduler:
             )
             await self._save_runtime()
 
-        await self._reconcile_active_run("steps_appended")
+        await self._reconcile_active_run()
 
     async def async_reorder_pending_steps(
         self, run_id: str, step_ids: list[str]
@@ -622,12 +544,13 @@ class VacuumScheduler:
             pending_steps = self._pending_steps()
             pending_ids = [str(step["step_id"]) for step in pending_steps]
             if len(step_ids) != len(set(step_ids)) or set(step_ids) != set(pending_ids):
-                raise ValueError("step_ids must contain exactly the current pending steps")
+                raise SchedulerError(
+                    "step_changed",
+                    "step_ids must contain exactly the current pending steps",
+                )
 
-            reordered = iter(
-                {str(step["step_id"]): step for step in pending_steps}[step_id]
-                for step_id in step_ids
-            )
+            by_id = {step["step_id"]: step for step in pending_steps}
+            reordered = iter(by_id[step_id] for step_id in step_ids)
             active_run["steps"] = [
                 next(reordered) if step.get("status") == "pending" else step
                 for step in self._steps()
@@ -639,39 +562,39 @@ class VacuumScheduler:
             active_run = self._require_active_run(run_id)
             step = self._find_step(step_id)
             if step is None:
-                raise ValueError("Unknown step_id")
+                raise SchedulerError("step_changed", "Unknown step_id")
             if step.get("status") != "pending":
-                raise ValueError("Only pending steps can be removed")
+                raise SchedulerError(
+                    "step_changed", "Only pending steps can be removed"
+                )
             active_run["steps"] = [
                 candidate
                 for candidate in self._steps()
                 if candidate.get("step_id") != step_id
             ]
-            if room_is_fully_completed(
-                self._steps(), str(step["room_id"])
-            ):
+            if room_is_fully_completed(self._steps(), str(step["room_id"])):
                 await self.async_mark_rooms_clean([str(step["room_id"])])
             await self._save_runtime()
 
-        await self._reconcile_active_run("step_removed")
+        await self._reconcile_active_run()
 
     async def async_finish_current_step(
         self, run_id: str, step_id: str, status: str
     ) -> None:
         if status not in {"done", "skipped"}:
-            raise ValueError("Current step status must be done or skipped")
+            raise SchedulerError(
+                "invalid_plan", "Current step status must be done or skipped"
+            )
 
         async with self._run_lock:
             self._require_active_run(run_id)
             current_step = self._current_step()
             if current_step is None or str(current_step["step_id"]) != step_id:
-                raise ValueError("The active cleaning step changed")
+                raise SchedulerError("step_changed", "The active cleaning step changed")
 
             state = self._runtime_vacuum_state()
             vacuum_state = state.state if state else "unavailable"
-            if (
-                vacuum_state != "returning" and vacuum_state not in DOCKED_STATES
-            ):
+            if vacuum_state != "returning" and vacuum_state not in DOCKED_STATES:
                 await self.hass.services.async_call(
                     "vacuum",
                     "return_to_base",
@@ -682,34 +605,25 @@ class VacuumScheduler:
                 self.active_run["status"] = "running"
             await self._finish_current_step(status)
 
-        await self._reconcile_active_run(f"current_step_{status}")
+        await self._reconcile_active_run()
 
     async def async_pause_active_run(self, run_id: str) -> None:
-        should_pause_vacuum = False
         async with self._run_lock:
-            active_run = self._require_active_run(run_id)
-            if active_run.get("status") in {
-                "paused",
-                "pause_requested",
-                "home_requested",
-                "paused_at_home",
-            }:
-                raise ValueError("Run is already paused")
-
+            run = self._require_active_run(run_id)
+            state = self._runtime_vacuum_state()
+            if "pause" not in available_actions(
+                run["status"], state.state if state else "unavailable"
+            ):
+                raise SchedulerError("pause_unavailable", "Cannot pause this run")
             if self._current_step() is None:
-                active_run["status"] = "paused"
+                run["status"] = "paused"
             else:
-                active_run["status"] = "pause_requested"
-                should_pause_vacuum = True
+                await self.hass.services.async_call(
+                    "vacuum", "pause", {"entity_id": self.vacuum_entity}, blocking=True
+                )
+                run["status"] = "pause_requested"
+                run["pause_requested_at"] = dt_util.now().isoformat()
             await self._save_runtime()
-
-        if should_pause_vacuum:
-            await self.hass.services.async_call(
-                "vacuum",
-                "pause",
-                {"entity_id": self.vacuum_entity},
-                blocking=True,
-            )
 
     def _requeue_current_step(self) -> None:
         step = self._current_step()
@@ -721,33 +635,24 @@ class VacuumScheduler:
         self.active_run["current_step_id"] = None
         self.active_run["next_step_not_before"] = None
 
-    def _low_battery(self) -> bool:
-        error = self._related_state(self.vacuum_entity, "sensor", "error")
-        return error is not None and error.state == "Low battery"
-
-    async def _wait_for_charge(self) -> None:
-        if self.active_run is None:
-            return
-        self._requeue_current_step()
-        self.active_run["status"] = "waiting_for_charge"
-        self.last_error = None
-        await self._save_runtime()
-
     async def async_resume_active_run(self, run_id: str) -> None:
         async with self._run_lock:
             active_run = self._require_active_run(run_id)
             state = self._runtime_vacuum_state()
             vacuum_state = state.state if state else "unavailable"
             current_step = self._current_step()
-            if active_run["status"] == "cancel_requested":
-                raise ValueError("Run is being cancelled")
-            if self._low_battery():
-                await self._wait_for_charge()
+            if self._sensor_value("error") == "Low battery":
+                self._requeue_current_step()
+                active_run["status"] = "waiting_for_charge"
+                self.last_error = None
+                await self._save_runtime()
                 return
+            if "resume" not in available_actions(active_run["status"], vacuum_state):
+                raise SchedulerError("not_resumable", "Run is not resumable")
             if (
                 current_step is None
                 and self._pending_steps()
-                and vacuum_state in RESUMABLE_VACUUM_STATES
+                and vacuum_state in RECOVERABLE
             ):
                 active_run["status"] = "running"
                 active_run.pop("waiting_for_dock", None)
@@ -757,12 +662,9 @@ class VacuumScheduler:
                 return
             if (
                 current_step is not None
-                and vacuum_state in RESUMABLE_VACUUM_STATES
-                and active_run.get("status")
-                not in {"home_requested", "cancel_requested"}
+                and vacuum_state in RECOVERABLE
+                and active_run.get("status") != "home_requested"
             ):
-                active_run["status"] = "resume_requested"
-                await self._save_runtime()
                 await self._restart_current_step(current_step)
                 return
             elif active_run.get("status") in {
@@ -772,21 +674,21 @@ class VacuumScheduler:
             }:
                 active_run["status"] = "running"
             else:
-                raise ValueError("Run is not resumable")
+                raise SchedulerError("not_resumable", "Run is not resumable")
             await self._save_runtime()
 
-        await self._reconcile_active_run("manual_resume")
+        await self._reconcile_active_run()
 
     async def async_send_home(self, run_id: str) -> None:
         async with self._run_lock:
             active_run = self._require_active_run(run_id)
             state = self._runtime_vacuum_state()
             vacuum_state = state.state if state else "unavailable"
-            if active_run.get("status") == "paused_at_home" or (
-                active_run.get("status") == "home_requested"
-                and vacuum_state not in RESUMABLE_VACUUM_STATES
-            ):
-                raise ValueError("Vacuum is already paused at home or returning home")
+            if "home" not in available_actions(active_run["status"], vacuum_state):
+                raise SchedulerError(
+                    "home_unavailable",
+                    "Vacuum is already paused at home or returning home",
+                )
 
             await self.hass.services.async_call(
                 "vacuum",
@@ -799,260 +701,95 @@ class VacuumScheduler:
             self.last_error = None
             await self._save_runtime()
 
-        await self._reconcile_active_run("send_home")
+        await self._reconcile_active_run()
 
     async def async_cancel_active_run(self, run_id: str) -> None:
-        should_stop_vacuum = False
         async with self._run_lock:
-            active_run = self._require_active_run(run_id)
+            self._require_active_run(run_id)
             if self._current_step() is not None:
-                active_run["status"] = "cancel_requested"
-                should_stop_vacuum = True
-                await self._save_runtime()
-
-        if should_stop_vacuum:
-            try:
                 await self.hass.services.async_call(
-                    "vacuum",
-                    "stop",
-                    {"entity_id": self.vacuum_entity},
-                    blocking=True,
+                    "vacuum", "stop", {"entity_id": self.vacuum_entity}, blocking=True
                 )
-            finally:
-                async with self._run_lock:
-                    if (
-                        self.active_run is not None
-                        and self.active_run.get("run_id") == run_id
-                    ):
-                        await self._finish_active_run("cancelled")
-            return
-
-        async with self._run_lock:
-            if (
-                self.active_run is not None
-                and self.active_run.get("run_id") == run_id
-            ):
-                await self._finish_active_run("cancelled")
+            await self._finish_active_run("cancelled")
 
     @callback
     def _handle_vacuum_state_change(self, event: Event) -> None:
-        old_state = event.data.get("old_state")
-        new_state = event.data.get("new_state")
-        if new_state is None:
-            return
-        if self.active_run is not None:
-            self.active_run["last_state"] = new_state.state
-        previous_state = old_state.state if old_state is not None else "unavailable"
-        self.hass.async_create_task(
-            self._reconcile_active_run(
-                f"state:{previous_state}:{new_state.state}"
-            )
+        old = event.data.get("old_state")
+        new = event.data.get("new_state")
+        resumed = bool(
+            event.data["entity_id"] == self.vacuum_entity
+            and old
+            and new
+            and old.state == "paused"
+            and new.state == "cleaning"
         )
-
-    async def _reconcile_active_run(self, trigger: str) -> None:
-        if not self._has_live_run():
-            return
-
-        async with self._run_lock:
-            if not self._has_live_run() or self.active_run is None:
-                return
-
-            self._refresh_valetudo_binding()
-            state = self._runtime_vacuum_state()
-            vacuum_state = state.state if state else "unavailable"
-            self.active_run["last_state"] = vacuum_state
-            run_status = str(self.active_run.get("status", "running"))
-            current_step = self._current_step()
-            resume_is_stable = (
-                current_step is not None
-                and current_step.get("cleaning_confirmed") is True
-                and self._start_grace_elapsed(current_step)
+        self._notify()
+        if self._has_live_run():
+            self.entry.async_create_background_task(
+                self.hass,
+                self._reconcile_active_run(resumed=resumed),
+                "vacuum observation",
             )
 
-            if current_step is not None and run_status in {
-                "paused",
-                "pause_requested",
-            }:
-                if run_status == "paused" and trigger == "state:paused:cleaning":
-                    await self._restart_current_step(current_step)
-                    return
-                if vacuum_state == "paused":
-                    if run_status != "paused":
-                        self.active_run["status"] = "paused"
-                        self.last_error = None
-                        await self._save_runtime()
-                    return
-                if vacuum_state == "returning" or vacuum_state in READY_STATES:
-                    self._requeue_current_step()
-                    if vacuum_state in DOCKED_STATES:
-                        self.active_run["status"] = "paused_at_home"
-                    elif vacuum_state == "returning":
-                        self.active_run["status"] = "home_requested"
-                    else:
-                        self.active_run["status"] = "paused"
-                    self.last_error = None
-                    await self._save_runtime()
-                    return
-                if run_status == "pause_requested" and vacuum_state in {
-                    "error",
-                    "errored",
-                }:
-                    self.active_run["status"] = "paused"
-                    self.last_error = "Vacuum could not pause. Resolve the error and resume"
-                    await self._save_runtime()
-                    return
-
-            if run_status == "home_requested":
-                if vacuum_state in DOCKED_STATES:
-                    self.active_run["status"] = "paused_at_home"
-                    self.last_error = None
-                elif vacuum_state in {"error", "errored"}:
-                    self.last_error = (
-                        "Vacuum could not return home. Resume the queue or try Home again"
-                    )
-                elif vacuum_state == "returning":
-                    self.last_error = None
-                await self._save_runtime()
+    async def _reconcile_active_run(self, *, resumed: bool = False) -> None:
+        async with self._run_lock:
+            run = self.active_run
+            if not run:
                 return
-
-            if run_status == "cancel_requested":
-                if vacuum_state in READY_STATES:
-                    await self._finish_active_run("cancelled")
-                return
-
-            if run_status == "waiting_for_charge" and self._pending_steps():
-                battery = self._related_state(self.vacuum_entity, "sensor", "battery_level")
-                error = self._related_state(self.vacuum_entity, "sensor", "error")
-                if (
-                    vacuum_state not in DOCKED_STATES
-                    or battery is None
-                    or battery.state != "100"
-                    or error is None
-                    or error.state != "No error"
-                ):
-                    self._notify()
-                    return
-                self.active_run["status"] = "running"
-
-            if current_step is not None:
-                if run_status in {"paused", "pause_requested"}:
-                    return
-
-                if self._low_battery():
-                    await self._wait_for_charge()
-                    return
-
-                if vacuum_state in {"error", "errored"}:
-                    # An interrupted attempt cannot complete by returning to base.
-                    current_step["cleaning_confirmed"] = False
-                    self.active_run["status"] = "running"
-                    self.last_error = (
-                        f"Vacuum reported an error during {current_step['room_name']}. "
-                        "Waiting for it to recover."
-                    )
-                    await self._save_runtime()
-                    return
-
-                if vacuum_state in BAD_STATES:
-                    self.last_error = f"Vacuum state is {vacuum_state} during active run."
-                    await self._save_runtime()
-                    return
-
-                if vacuum_state == "paused":
-                    self.active_run["status"] = "paused"
-                    self.last_error = None
-                    await self._save_runtime()
-                    return
-
-                confirmed = current_step.get("cleaning_confirmed") is True
-                if vacuum_state == "cleaning":
-                    if not confirmed or self.last_error or run_status == "resume_requested":
-                        current_step["cleaning_confirmed"] = True
-                        if run_status == "resume_requested" and resume_is_stable:
-                            self.active_run["status"] = "running"
-                        self.last_error = None
-                        await self._save_runtime()
-                    return
-
-                if vacuum_state == "returning" or vacuum_state in DOCKED_STATES:
-                    if confirmed and (run_status != "resume_requested" or resume_is_stable):
-                        self.active_run["status"] = "running"
-                        await self._finish_current_step()
-                        return
-
-                # A start command can be accepted by MQTT without the robot moving.
-                # A timeout is a reason to pause, never evidence of completion.
-                if vacuum_state == "returning" or (
-                    vacuum_state in READY_STATES and self._start_grace_elapsed(current_step)
-                ):
-                    self._requeue_current_step()
-                    if vacuum_state == "returning":
-                        self.active_run["status"] = "home_requested"
-                    elif vacuum_state in DOCKED_STATES:
-                        self.active_run["status"] = "paused_at_home"
-                    else:
-                        self.active_run["status"] = "paused"
-                    self.last_error = (
-                        f"Cleaning in {current_step['room_name']} was not confirmed. "
-                        "Resume to retry the step."
-                    )
-                    await self._save_runtime()
-                return
-
-            if not self._pending_steps() and self._current_step() is None:
-                if (
-                    self.active_run.get("waiting_for_dock")
-                    and vacuum_state not in DOCKED_STATES
-                ):
-                    await self._save_runtime()
-                    return
-                await self._finish_active_run("completed")
-                return
-
-            if self.active_run.get("status") in {
-                "paused",
-                "pause_requested",
-                "paused_at_home",
-            }:
-                await self._save_runtime()
-                return
-
-            if vacuum_state == "error":
-                self.last_error = "Vacuum is in error state. Waiting until it recovers."
-                await self._save_runtime()
-                return
-
-            if vacuum_state in BAD_STATES:
-                self.last_error = f"Vacuum state is {vacuum_state}. Waiting for a usable state."
-                await self._save_runtime()
-                return
-
+            state = self._runtime_vacuum_state()
+            robot = Observation(
+                state.state if state else "unavailable",
+                self._sensor_value("error"),
+                self._sensor_value("battery_level"),
+                resumed,
+            )
+            step = self._current_step()
+            now = dt_util.now()
+            started = parse_datetime(step.get("started_at")) if step else None
+            pause_at = parse_datetime(run.get("pause_requested_at"))
+            next_start = parse_datetime(run.get("next_step_not_before"))
+            transition = reconcile(
+                run["status"],
+                robot,
+                current=step is not None,
+                pending=bool(self._pending_steps()),
+                confirmed=bool(step and step.get("cleaning_confirmed")),
+                grace_elapsed=bool(started and now - started >= STEP_READY_GRACE),
+                waiting_for_dock=bool(run.get("waiting_for_dock")),
+                delay_elapsed=not next_start or now >= next_start,
+                pause_expired=not pause_at or now - pause_at >= STEP_READY_GRACE,
+            )
+            if transition.status:
+                run["status"] = transition.status
+                run.pop("pause_requested_at", None)
+            if transition.confirmed is not None and step:
+                step["cleaning_confirmed"] = transition.confirmed
             if (
-                self.active_run.get("waiting_for_dock")
-                and vacuum_state not in DOCKED_STATES
+                transition.status
+                or transition.error
+                or run["status"] == "waiting_for_charge"
             ):
-                await self._save_runtime()
-                return
-
-            if vacuum_state in READY_STATES:
-                next_step_not_before = parse_datetime(
-                    self.active_run.get("next_step_not_before")
-                )
-                if (
-                    next_step_not_before is not None
-                    and dt_util.now() < dt_util.as_local(next_step_not_before)
-                ):
+                self.last_error = transition.error
+            match transition.effect:
+                case Effect.COMPLETE_RUN:
+                    await self._finish_active_run("completed")
+                case Effect.COMPLETE_STEP:
+                    await self._finish_current_step()
+                case Effect.START:
+                    await self._start_next_step()
+                case Effect.RESTART:
+                    await self._restart_current_step(step)
+                case Effect.REQUEUE:
+                    self._requeue_current_step()
                     await self._save_runtime()
-                    return
-                self.active_run["status"] = "running"
-                self.active_run.pop("waiting_for_dock", None)
-                await self._start_next_step()
-
-    def _start_grace_elapsed(self, step: dict[str, Any]) -> bool:
-        started_at = parse_datetime(step.get("started_at"))
-        if started_at is None:
-            return False
-        return dt_util.now() - dt_util.as_local(started_at) >= STEP_READY_GRACE
+                case Effect.WAIT:
+                    if (
+                        transition.status
+                        or transition.error
+                        or transition.confirmed is not None
+                        or run["status"] == "waiting_for_charge"
+                    ):
+                        await self._save_runtime()
 
     async def _start_next_step(self) -> None:
         if self.active_run is None:
@@ -1062,119 +799,58 @@ class VacuumScheduler:
             await self._finish_active_run("completed")
             return
 
-        if self._valetudo_robot_id is None:
-            self.last_error = "Valetudo MQTT robot is unavailable."
+        if self.valetudo_robot_id is None:
+            self.last_error = "valetudo_unavailable"
             await self._save_runtime()
             return
 
-        step = pending_steps[0]
-        payload = build_step_payload(step)
-        started_at = dt_util.now().isoformat()
-        step.update(
-            {
-                "started_at": started_at,
-                "cleaning_confirmed": False,
-                "payload": payload,
-                "status": "running",
-            }
-        )
-        self.active_run["current_step_id"] = str(step["step_id"])
-        self.active_run["next_step_not_before"] = None
-        self.active_run.pop("waiting_for_dock", None)
-        self.last_started = started_at
-        self.last_error = None
-        await self._save_runtime()
-
-        try:
-            await self._send_step_start(step, payload)
-        except (HomeAssistantError, RuntimeError) as err:
-            self.last_error = str(err)
-            self.last_skip_reason = "mqtt_publish_failed"
-            if self.active_run is not None:
-                step["status"] = "pending"
-                step["started_at"] = None
-                step["cleaning_confirmed"] = False
-                step["payload"] = payload
-                self.active_run["current_step_id"] = None
-            await self._save_runtime()
-            return
-
-        await self._save_runtime()
+        await self._start_step(pending_steps[0], restart=False)
 
     async def _restart_current_step(self, step: dict[str, Any]) -> None:
-        if self.active_run is None:
-            return
+        await self._start_step(step, restart=True)
 
+    async def _start_step(self, step: dict[str, Any], *, restart: bool) -> None:
+        run = self.active_run
+        if run is None:
+            return
         payload = build_step_payload(step)
-        started_at = dt_util.now().isoformat()
+        started = dt_util.now().isoformat()
         step.update(
-            {
-                "started_at": started_at,
-                "finished_at": None,
-                "cleaning_confirmed": False,
-                "payload": payload,
-                "status": "running",
-            }
+            started_at=started,
+            finished_at=None,
+            cleaning_confirmed=False,
+            status="running",
         )
-        self.active_run["current_step_id"] = str(step["step_id"])
-        self.active_run["next_step_not_before"] = None
-        self.active_run["status"] = "resume_requested"
-        self.last_started = started_at
+        run.update(
+            current_step_id=step["step_id"],
+            next_step_not_before=None,
+            status="resume_requested" if restart else "running",
+        )
+        run.pop("waiting_for_dock", None)
+        self.last_started = started
         self.last_error = None
         self.last_skip_reason = None
         await self._save_runtime()
-
         try:
-            await self._send_step_start(step, payload)
-        except (HomeAssistantError, RuntimeError) as err:
-            self.active_run["status"] = "paused"
-            self.last_error = f"Could not restore the current cleaning step: {err}"
+            prefix = self.entry.data.get("mqtt_prefix", "valetudo")
+            await send_step(self.hass, f"{prefix}/{self.valetudo_robot_id}", payload)
+        except (HomeAssistantError, RuntimeError, TimeoutError):
+            _LOGGER.exception("Could not publish cleaning step")
+            self._requeue_current_step()
+            run["status"] = "paused"
+            self.last_error = "mqtt_publish_failed"
             self.last_skip_reason = "mqtt_publish_failed"
-            try:
-                await self.hass.services.async_call(
-                    "vacuum",
-                    "pause",
-                    {"entity_id": self.vacuum_entity},
-                    blocking=True,
-                )
-            except HomeAssistantError:
-                pass
-
-        await self._save_runtime()
-
-    async def _send_step_start(
-        self, step: dict[str, Any], payload: dict[str, Any]
-    ) -> None:
-        await self._apply_step_configuration(step, payload)
-        await asyncio.sleep(1)
-        await self._publish_mqtt(
-            "MapSegmentationCapability/clean/set",
-            {
-                "action": "start_segment_action",
-                "segment_ids": payload["segment_ids"],
-                "iterations": payload["iterations"],
-                "customOrder": True,
-            },
-        )
-
-    async def _apply_step_configuration(
-        self, step: dict[str, Any], payload: dict[str, Any]
-    ) -> None:
-        kind = str(step["kind"])
-        await self._publish_mqtt(
-            "OperationModeControlCapability/preset/set",
-            str(payload["mode_preset"]),
-        )
-        if kind == "vacuum":
-            await self._publish_mqtt(
-                "FanSpeedControlCapability/preset/set",
-                str(payload["fan_preset"]),
-            )
-        else:
-            await self._publish_mqtt(
-                "WaterUsageControlCapability/preset/set",
-                str(payload["water_preset"]),
-            )
+            await self._save_runtime()
+            if restart:
+                try:
+                    await self.hass.services.async_call(
+                        "vacuum",
+                        "pause",
+                        {"entity_id": self.vacuum_entity},
+                        blocking=True,
+                    )
+                except HomeAssistantError:
+                    _LOGGER.exception("Could not pause after failed restart")
 
     async def _finish_current_step(self, status: str = "done") -> None:
         if self.active_run is None:
@@ -1198,18 +874,6 @@ class VacuumScheduler:
             await self.async_mark_rooms_clean([room_id])
 
         await self._save_runtime()
-
-    async def _notify_user(self, title: str, message: str) -> None:
-        await self.hass.services.async_call(
-            "persistent_notification",
-            "create",
-            {
-                "title": title,
-                "message": message,
-                "notification_id": f"{DOMAIN}_active_run",
-            },
-            blocking=True,
-        )
 
     async def _finish_active_run(self, status: str) -> None:
         if self.active_run is None:
@@ -1241,7 +905,6 @@ class VacuumScheduler:
                 "resume_requested",
                 "home_requested",
                 "paused_at_home",
-                "cancel_requested",
             }
             or not isinstance(steps, list)
         ):
@@ -1257,34 +920,17 @@ class VacuumScheduler:
                 else None
             ),
             "steps": [step for step in steps if isinstance(step, dict)],
-            "last_state": value.get("last_state"),
+            "pause_requested_at": value.get("pause_requested_at"),
             "next_step_not_before": value.get("next_step_not_before"),
             "waiting_for_dock": bool(value.get("waiting_for_dock", False)),
         }
 
-    def _refresh_valetudo_binding(self) -> None:
-        self._valetudo_robot_id = self.valetudo_robot_id
-
-    def _find_map_segments_entity(self) -> str | None:
-        registry = entity_registry.async_get(self.hass)
-        vacuum_entry = registry.async_get(self.vacuum_entity)
-        if vacuum_entry is None or vacuum_entry.device_id is None:
-            return None
-
-        expected_unique_id = f"{self.valetudo_robot_id}_sensor_MapSegments"
-        device_entries = entity_registry.async_entries_for_device(
-            registry,
-            vacuum_entry.device_id,
-        )
-        for entry in device_entries:
-            if entry.domain == "sensor" and entry.unique_id == expected_unique_id:
-                return entry.entity_id
-        return None
-
     @callback
     def _handle_map_segments_change(self, event: Event) -> None:
-        self.hass.async_create_task(
-            self._sync_rooms_from_map_segments(event.data.get("new_state"))
+        self.entry.async_create_background_task(
+            self.hass,
+            self._sync_rooms_from_map_segments(event.data.get("new_state")),
+            "vacuum map update",
         )
 
     async def _sync_rooms_from_map_segments(self, state: State | None) -> None:
@@ -1315,9 +961,7 @@ class VacuumScheduler:
             rooms[room_id] = room
 
         room_order = [
-            room_id
-            for room_id in self.options[CONF_ROOM_ORDER]
-            if room_id in rooms
+            room_id for room_id in self.options[CONF_ROOM_ORDER] if room_id in rooms
         ]
         room_order.extend(room_id for room_id in rooms if room_id not in room_order)
         if rooms == current_rooms and room_order == self.options[CONF_ROOM_ORDER]:
@@ -1325,70 +969,45 @@ class VacuumScheduler:
 
         self.options[CONF_ROOMS] = rooms
         self.options[CONF_ROOM_ORDER] = room_order
-        await self._save_options()
-
-    def _runtime_vacuum_entity(self) -> str:
-        return self.vacuum_entity
+        await self._save_runtime()
 
     def _runtime_vacuum_state(self) -> State | None:
-        return self.hass.states.get(self._runtime_vacuum_entity())
+        return self.hass.states.get(self.vacuum_entity)
 
-    def _related_entity_id(self, vacuum_entity_id: str, domain: str, suffix: str) -> str:
-        slug = vacuum_entity_id.split(".", 1)[1]
-        return f"{domain}.{slug}_{suffix}"
+    def _sensor_value(self, key: str) -> str | None:
+        entity_id = self._sensors.get(key)
+        state = self.hass.states.get(entity_id) if entity_id else None
+        return state.state if state else None
 
-    def _related_state(self, vacuum_entity_id: str, domain: str, suffix: str) -> State | None:
-        return self.hass.states.get(self._related_entity_id(vacuum_entity_id, domain, suffix))
-
-    async def _publish_mqtt(self, topic_suffix: str, payload: str | dict[str, Any]) -> None:
-        if self._valetudo_robot_id is None:
-            raise RuntimeError("Valetudo MQTT robot is unavailable.")
-
-        rendered_payload = payload if isinstance(payload, str) else json.dumps(payload)
-        await self.hass.services.async_call(
-            "mqtt",
-            "publish",
-            {
-                "topic": f"valetudo/{self._valetudo_robot_id}/{topic_suffix}",
-                "payload": rendered_payload,
-            },
-            blocking=True,
-        )
-
-    def _debug_vacuum_snapshot(self) -> dict[str, Any]:
+    def _vacuum_snapshot(self) -> dict[str, str]:
         state = self._runtime_vacuum_state()
-        if state is None:
-            return {}
-
-        vacuum_entity_id = self._runtime_vacuum_entity()
-        snapshot: dict[str, Any] = {"state": state.state}
-        related_values = {
-            "mode": self._related_state(vacuum_entity_id, "select", "mode"),
-            "fan": self._related_state(vacuum_entity_id, "select", "fan"),
-            "water": self._related_state(vacuum_entity_id, "select", "water"),
-            "mop_attachment": self._related_state(vacuum_entity_id, "binary_sensor", "mop_attachment"),
-            "status_flag": self._related_state(vacuum_entity_id, "sensor", "status_flag"),
-            "dock_status": self._related_state(vacuum_entity_id, "sensor", "dock_status"),
-            "battery_level": self._related_state(vacuum_entity_id, "sensor", "battery_level"),
-            "error": self._related_state(vacuum_entity_id, "sensor", "error"),
-        }
-        for key, related_state in related_values.items():
-            if related_state is not None:
-                snapshot[key] = related_state.state
+        snapshot = {"state": state.state if state else "unavailable"}
+        for key in STATUS_FIELDS:
+            if (value := self._sensor_value(key)) is not None:
+                snapshot[key] = value
         return snapshot
 
     def serialize_state(self) -> dict[str, Any]:
-        today = dt_util.now().date()
+        now = dt_util.now()
+        today = now.date()
+        vacuum = self._vacuum_snapshot()
         rooms = []
         room_order = normalize_room_order(
             self.options.get(CONF_ROOM_ORDER), self.options[CONF_ROOMS]
         )
-        due_room_order = due_room_ids(self.options, dt_util.now())
+        due_room_order = due_room_ids(self.options, now)
         due_ids = set(due_room_order)
         for room_id in room_order:
             room = self.options[CONF_ROOMS][room_id]
             next_clean = room_due_date(room, today).isoformat()
-            rooms.append({**room, "id": room_id, "due": room_id in due_ids, "next_clean": next_clean})
+            rooms.append(
+                {
+                    **room,
+                    "id": room_id,
+                    "due": room_id in due_ids,
+                    "next_clean": next_clean,
+                }
+            )
         return {
             "scheduler_id": self.entry.entry_id,
             "scheduler_name": self.entry.title,
@@ -1404,15 +1023,15 @@ class VacuumScheduler:
             "last_schedule_run": self.last_schedule_run,
             "rooms": rooms,
             "due_room_ids": due_room_order,
-            "active_run": self._serialize_active_run(),
+            "active_run": self._serialize_active_run(vacuum["state"]),
             "last_error": self.last_error,
             "last_skip_reason": self.last_skip_reason,
             "last_dry_run": deepcopy(self.last_dry_run),
             "vacuum_entity": self.vacuum_entity,
-            "vacuum_status": self._debug_vacuum_snapshot(),
+            "vacuum_status": vacuum,
         }
 
-    def _serialize_active_run(self) -> dict[str, Any] | None:
+    def _serialize_active_run(self, state: str) -> dict[str, Any] | None:
         if self.active_run is None:
             return None
 
@@ -1420,18 +1039,9 @@ class VacuumScheduler:
         for step in self._steps():
             serialized_step = {
                 "step_id": str(step["step_id"]),
-                "room_id": str(step["room_id"]),
-                "room_name": str(step["room_name"]),
-                "segment_id": int(step["segment_id"]),
-                "kind": str(step["kind"]),
-                **(
-                    {
-                        "iterations": int(step["iterations"]),
-                        "suction_level": int(step["suction_level"]),
-                    }
-                    if step["kind"] == "vacuum"
-                    else {"water_volume": int(step["water_volume"])}
-                ),
+                **plan_input(step),
+                "room_name": step["room_name"],
+                "segment_id": step["segment_id"],
                 "status": str(step["status"]),
                 "started_at": step.get("started_at"),
                 "finished_at": step.get("finished_at"),
@@ -1440,13 +1050,10 @@ class VacuumScheduler:
 
         return {
             "run_id": str(self.active_run["run_id"]),
+            "available_actions": available_actions(self.active_run["status"], state),
             "source": str(self.active_run["source"]),
             "started_at": str(self.active_run["started_at"]),
             "status": str(self.active_run["status"]),
             "current_step_id": self.active_run.get("current_step_id"),
             "steps": steps,
         }
-
-
-def interval_seconds(seconds: int):
-    return timedelta(seconds=seconds)

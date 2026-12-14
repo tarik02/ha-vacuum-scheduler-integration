@@ -73,7 +73,7 @@ const QuickClean = ({
               return (
                 <button
                   type="button"
-                  key={favorite.name}
+                  key={favorite.id}
                   disabled={busy || (!editing && unavailable)}
                   aria-label={
                     editing
@@ -147,7 +147,7 @@ const QuickClean = ({
       </div>
       <div>
         <h3>{t('How to clean?')}</h3>
-        <div className="quick-modes" role="group" aria-label={t('Cleaning mode')}>
+        <fieldset className="quick-modes" aria-label={t('Cleaning mode')}>
           {modes.map(([value, label, icon]) => (
             <button
               type="button"
@@ -159,7 +159,7 @@ const QuickClean = ({
               {t(label)}
             </button>
           ))}
-        </div>
+        </fieldset>
       </div>
       <div>
         <button

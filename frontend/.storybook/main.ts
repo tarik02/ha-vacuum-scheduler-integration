@@ -1,3 +1,4 @@
+import { mergeConfig } from 'vite';
 import type { StorybookConfig } from '@storybook/preact-vite';
 
 const config: StorybookConfig = {
@@ -8,12 +9,9 @@ const config: StorybookConfig = {
   },
   stories: ['../stories/**/*.stories.@(js|jsx|ts|tsx)'],
   viteFinal(config) {
-    return {
-      ...config,
+    return mergeConfig(config, {
       resolve: {
-        ...(config.resolve ?? {}),
         alias: {
-          ...(config.resolve?.alias ?? {}),
           react: 'preact/compat',
           'react-dom': 'preact/compat',
           'react-dom/client': 'preact/compat',
@@ -21,7 +19,7 @@ const config: StorybookConfig = {
           'react/jsx-dev-runtime': 'preact/jsx-dev-runtime',
         },
       },
-    };
+    });
   },
 };
 

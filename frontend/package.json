@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "check": "tsc --noEmit && pnpm test",
+    "check": "tsc --noEmit && pnpm lint && pnpm test",
+    "lint": "vp lint src stories scripts tests .storybook",
     "clean": "rimraf coverage",
     "test": "pnpm build && vitest run",
     "preview": "vite preview",
@@ -28,11 +29,10 @@
     "react": "npm:@preact/compat@^18.3.2",
     "react-dom": "npm:@preact/compat@^18.3.2",
     "use-sync-external-store": "^1.7.0",
+    "valibot": "^1.6.0",
     "vite-plus": "^1.10.0"
   },
   "devDependencies": {
-    "@optique/core": "^1.4.0",
-    "@optique/run": "^1.4.0",
     "@playwright/test": "^1.66.0",
     "@prefresh/vite": "^4.0.2",
     "@storybook/addon-docs": "^11.0.5",
@@ -41,15 +41,13 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/use-sync-external-store": "^1.7.0",
-    "home-assistant-js-websocket": "^9.10.0",
     "jsdom": "^31.2.0",
     "mrmime": "^2.0.1",
     "rimraf": "^6.1.4",
     "storybook": "^11.0.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
-    "vitest": "^5.1.2",
-    "ws": "^8.23.2"
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.29.0"
 }

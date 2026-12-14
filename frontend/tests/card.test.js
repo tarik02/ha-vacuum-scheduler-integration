@@ -25,7 +25,7 @@ const mockState = {
       repeats: 1,
       segment_id: 1,
       suction_level: 2,
-      water_volume: 0,
+      water_volume: 1,
     },
   ],
   schedule: [
@@ -50,6 +50,7 @@ it('shows the interrupted pass as pending and allows pausing automatic retry', a
     vacuum_status: { state: 'docked', battery_level: '12', error: 'No error' },
     active_run: {
       run_id: 'run-1',
+      available_actions: ['cancel', 'pause'],
       source: 'custom',
       status: 'waiting_for_charge',
       started_at: '2026-12-11T14:15:07Z',
@@ -71,8 +72,13 @@ it('shows the interrupted pass as pending and allows pausing automatic retry', a
   const sendMessagePromise = vi.fn().mockResolvedValue(charging);
   card.setConfig({ type: 'custom:vacuum-scheduler-card' });
   card.hass = {
-    states: { 'sensor.vacuum_scheduler': { attributes: charging } },
-    connection: { sendMessagePromise },
+    connection: {
+      sendMessagePromise,
+      subscribeMessage: async (cb) => {
+        cb([charging]);
+        return () => {};
+      },
+    },
   };
   document.body.append(card);
   try {
@@ -101,13 +107,20 @@ it('saves a one-off wet clean and starts the shared favorite with both passes', 
   const state = { ...mockState, rooms: [room] };
   const step = { room_id: room.id, kind: 'mop', water_volume: 3 };
   const favorite = { name: 'Ввечері', steps: [step, step] };
-  const sendMessagePromise = vi.fn().mockResolvedValue({ ...state, favorites: [favorite] });
+  const sendMessagePromise = vi
+    .fn()
+    .mockResolvedValue({ ...state, favorites: [{ ...favorite, id: 'a', revision: 1 }] });
   const card = document.createElement('vacuum-scheduler-card');
   card.setConfig({ type: 'custom:vacuum-scheduler-card' });
   card.hass = {
     locale: { language: 'uk' },
-    states: { 'sensor.vacuum_scheduler': { attributes: state } },
-    connection: { sendMessagePromise },
+    connection: {
+      sendMessagePromise,
+      subscribeMessage: async (cb) => {
+        cb([state]);
+        return () => {};
+      },
+    },
   };
   document.body.append(card);
   const click = async (text) => {
@@ -115,7 +128,7 @@ it('saves a one-off wet clean and starts the shared favorite with both passes', 
       const match = [...card.querySelectorAll('button')].find((item) =>
         item.textContent.trim().startsWith(text),
       );
-      expect(match?.disabled, text).toBe(false);
+      expect(match?.disabled).toBe(false);
       return match;
     });
     button.click();
@@ -136,9 +149,9 @@ it('saves a one-off wet clean and starts the shared favorite with both passes', 
     expect(sendMessagePromise.mock.calls).toEqual([
       [
         {
-          type: 'vacuum_scheduler/update_global',
+          type: 'vacuum_scheduler/save_favorite',
           scheduler_id: 'scheduler-1',
-          config: { save_favorite: favorite },
+          favorite,
         },
       ],
       [
@@ -164,7 +177,12 @@ it('starts selected rooms in scheduler order and defers mopping until all vacuum
     room_order: ['hall', kitchen.id],
     mop_after_vacuum_strategy: 'after_all',
     favorites: [
-      { name: 'Whole home', steps: [{ room_id: 'missing', kind: 'mop', water_volume: 2 }] },
+      {
+        name: 'Whole home',
+        id: 'whole',
+        revision: 1,
+        steps: [{ room_id: 'missing', kind: 'mop', water_volume: 2 }],
+      },
     ],
   };
   const sendMessagePromise = vi.fn().mockResolvedValue(state);
@@ -172,8 +190,13 @@ it('starts selected rooms in scheduler order and defers mopping until all vacuum
   card.setConfig({ type: 'custom:vacuum-scheduler-card' });
   card.hass = {
     language: 'en',
-    states: { 'sensor.vacuum_scheduler': { attributes: state } },
-    connection: { sendMessagePromise },
+    connection: {
+      sendMessagePromise,
+      subscribeMessage: async (cb) => {
+        cb([state]);
+        return () => {};
+      },
+    },
   };
   document.body.append(card);
   try {
@@ -205,21 +228,28 @@ it('starts selected rooms in scheduler order and defers mopping until all vacuum
 
 it('renames a shared plan in place, keeping its settings and blocking conflicting names', async () => {
   const previous = {
+    id: 'evening',
+    revision: 3,
     name: 'Evening',
     steps: [
       { room_id: 'room-kitchen', kind: 'vacuum', iterations: 3, suction_level: 1 },
       { room_id: 'room-kitchen', kind: 'mop', water_volume: 4 },
     ],
   };
-  const morning = { ...previous, name: 'Morning' };
+  const morning = { ...previous, id: 'morning', name: 'Morning' };
   const state = { ...mockState, favorites: [previous, morning] };
   const updated = { ...previous, name: 'After dinner' };
   const sendMessagePromise = vi.fn().mockResolvedValue({ ...state, favorites: [updated, morning] });
   const card = document.createElement('vacuum-scheduler-card');
   card.setConfig({ type: 'custom:vacuum-scheduler-card' });
   card.hass = {
-    states: { 'sensor.vacuum_scheduler': { attributes: state } },
-    connection: { sendMessagePromise },
+    connection: {
+      sendMessagePromise,
+      subscribeMessage: async (cb) => {
+        cb([state]);
+        return () => {};
+      },
+    },
   };
   document.body.append(card);
   const button = (text) =>
@@ -247,9 +277,13 @@ it('renames a shared plan in place, keeping its settings and blocking conflictin
     expect(sendMessagePromise.mock.calls).toEqual([
       [
         {
-          type: 'vacuum_scheduler/update_global',
+          type: 'vacuum_scheduler/save_favorite',
           scheduler_id: 'scheduler-1',
-          config: { save_favorite: { ...updated, previous } },
+          favorite: {
+            name: updated.name,
+            steps: previous.steps,
+            previous: { id: previous.id, revision: previous.revision },
+          },
         },
       ],
     ]);
@@ -260,19 +294,29 @@ it('renames a shared plan in place, keeping its settings and blocking conflictin
 
 it('keeps unsaved changes visible if another phone updated the same favorite', async () => {
   const previous = {
+    id: 'evening',
+    revision: 3,
     name: 'Ввечері',
     steps: [{ room_id: 'room-kitchen', kind: 'vacuum', iterations: 2, suction_level: 1 }],
   };
   const state = { ...mockState, favorites: [previous] };
   const sendMessagePromise = vi
     .fn()
-    .mockRejectedValue({ code: 'invalid_config', message: 'Favorite changed. Reopen it to edit.' });
+    .mockRejectedValue({
+      code: 'favorite_changed',
+      message: 'Favorite changed. Reopen it to edit.',
+    });
   const card = document.createElement('vacuum-scheduler-card');
   card.setConfig({ type: 'custom:vacuum-scheduler-card' });
   card.hass = {
     language: 'uk',
-    states: { 'sensor.vacuum_scheduler': { attributes: state } },
-    connection: { sendMessagePromise },
+    connection: {
+      sendMessagePromise,
+      subscribeMessage: async (cb) => {
+        cb([state]);
+        return () => {};
+      },
+    },
   };
   document.body.append(card);
   try {
@@ -292,6 +336,39 @@ it('keeps unsaved changes visible if another phone updated the same favorite', a
       expect(card.querySelector('[role=alert]')?.textContent).toContain('Сценарій змінився'),
     );
     expect(card.querySelector('input').value).toBe('Вранці');
+  } finally {
+    card.remove();
+  }
+});
+
+it('switches cards after setConfig without letting stale events retarget commands', async () => {
+  const card = document.createElement('vacuum-scheduler-card');
+  const handlers = [];
+  const other = {
+    ...mockState,
+    scheduler_id: 'other',
+    rooms: [{ ...mockState.rooms[0], name: 'Office' }],
+  };
+  const configure = (id) =>
+    card.setConfig({ type: 'custom:vacuum-scheduler-card', selected_scheduler_id: id });
+  configure(mockState.scheduler_id);
+  card.hass = {
+    connection: {
+      subscribeMessage: async (cb) => {
+        handlers.push(cb);
+        cb([mockState, other]);
+        return () => {};
+      },
+      sendMessagePromise: vi.fn(),
+    },
+  };
+  document.body.append(card);
+  try {
+    expect(card.textContent).toContain('Kitchen');
+    configure('other');
+    handlers[0]([mockState]);
+    await vi.waitFor(() => expect(card.textContent).toContain('Office'));
+    expect(card.textContent).not.toContain('Kitchen');
   } finally {
     card.remove();
   }

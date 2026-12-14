@@ -1,0 +1,30 @@
+{
+  "scheduler_id": "robot",
+  "scheduler_name": "My robot",
+  "vacuum_entity": "vacuum.renamed",
+  "vacuum_status": {"state": "docked", "battery_level": "12", "error": "No error"},
+  "enabled": false,
+  "dismissed_today": false,
+  "schedule": [{"id": "morning", "time": "07:45", "days": ["monday"], "enabled": true}],
+  "mop_after_vacuum_strategy": "per_room",
+  "room_order": ["6"],
+  "rooms": [{
+    "id": "6",
+    "name": "Bedroom",
+    "segment_id": 6,
+    "enabled": true,
+    "frequency_days": 7,
+    "cleaning_mode": "vacuum_mop",
+    "repeats": 1,
+    "suction_level": 2,
+    "water_volume": 2,
+    "mop_passes": 1,
+    "last_cleaned": null,
+    "skipped_date": null,
+    "due": true,
+    "next_clean": "2026-12-14"
+  }],
+  "due_room_ids": ["6"],
+  "favorites": [],
+  "active_run": null
+}

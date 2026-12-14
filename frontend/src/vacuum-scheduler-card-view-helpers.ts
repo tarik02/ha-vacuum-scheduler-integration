@@ -1,10 +1,8 @@
 import type { Translate } from './i18n';
 import type {
   VacuumSchedulerPlanStep,
-  VacuumSchedulerRoom,
   VacuumSchedulerRunStep,
   VacuumSchedulerRunStepStatus,
-  VacuumSchedulerScheduleItem,
   VacuumSchedulerState,
 } from './domain';
 
@@ -47,51 +45,8 @@ export const MOP_AFTER_VACUUM_STRATEGY_OPTIONS = [
   { label: 'Mop after all', value: 'after_all' },
 ] as const;
 
-export function scheduleItemDays(item: VacuumSchedulerScheduleItem): string[] {
-  if (Array.isArray(item.days)) {
-    return item.days;
-  }
-  const legacyDay = (item as VacuumSchedulerScheduleItem & { day?: string }).day;
-  return legacyDay ? [legacyDay] : [];
-}
-
-export function normalizeScheduleTime(value: string): string {
-  const match = value.trim().match(/^(\d{1,2}):?(\d{2})$/);
-  if (!match) {
-    return '10:00';
-  }
-  const hour = Math.min(23, Math.max(0, Number(match[1])));
-  const minute = Math.min(59, Math.max(0, Number(match[2])));
-  return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-}
-
-export function scheduleTimePart(time: string, part: 'hour' | 'minute'): string {
-  const [hour = '10', minute = '00'] = normalizeScheduleTime(time).split(':');
-  return part === 'hour' ? hour : minute;
-}
-
-export function modeOption(value: string) {
-  return MODE_OPTIONS.find((option) => option.value === value) ?? MODE_OPTIONS[2];
-}
-
-export function modeShortLabel(value: string): string {
-  if (value === 'vacuum') {
-    return 'Vac';
-  }
-  if (value === 'mop') {
-    return 'Mop';
-  }
-  if (value === 'mop_after_vacuum') {
-    return 'M+V';
-  }
-  return 'V+M';
-}
-
-export function compareRoomsForDisplay(a: VacuumSchedulerRoom, b: VacuumSchedulerRoom): number {
-  if (a.enabled !== b.enabled) {
-    return a.enabled ? -1 : 1;
-  }
-  return a.next_clean.localeCompare(b.next_clean) || a.name.localeCompare(b.name);
+export function scheduleTimePart(time: string, part: 'hour' | 'minute') {
+  return time.split(':')[part === 'hour' ? 0 : 1];
 }
 
 export function formatDate(value: string | null | undefined): string {
@@ -99,22 +54,6 @@ export function formatDate(value: string | null | undefined): string {
     return 'Never';
   }
   return value.slice(0, 10);
-}
-
-export function formatDateTime(value: string | null | undefined): string {
-  if (!value) {
-    return 'Now';
-  }
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return value;
-  }
-  return date.toLocaleString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    month: 'short',
-    day: 'numeric',
-  });
 }
 
 export function mopPassNumber(

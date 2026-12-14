@@ -5,7 +5,8 @@
         "title": "Планувальник прибирання",
         "data": {
           "name": "Назва",
-          "vacuum_entity": "Робот-пилосос"
+          "vacuum_entity": "Робот-пилосос",
+          "mqtt_prefix": "Префікс MQTT Valetudo"
         }
       }
     },

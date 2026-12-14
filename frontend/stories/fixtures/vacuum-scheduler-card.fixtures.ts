@@ -1,4 +1,4 @@
-import { DEFAULT_FEATURE_LAYOUT, type VacuumSchedulerCardConfig } from '../../src/card-config';
+import { type VacuumSchedulerCardConfig } from '../../src/card-config';
 import type { VacuumSchedulerState } from '../../src/domain';
 
 export interface StoryFixture {
@@ -28,19 +28,6 @@ const baseConfig: VacuumSchedulerCardConfig = {
   title: 'Vacuum Scheduler',
   selected_scheduler_id: 'scheduler-1',
   type: 'custom:vacuum-scheduler-card',
-};
-
-const combinedConfig: VacuumSchedulerCardConfig = {
-  ...baseConfig,
-  feature_layout: DEFAULT_FEATURE_LAYOUT.map((feature) => ({
-    ...feature,
-    visible: feature.id === 'issues' ? false : feature.visible,
-  })),
-};
-
-const settingsConfig: VacuumSchedulerCardConfig = {
-  ...baseConfig,
-  feature_layout: DEFAULT_FEATURE_LAYOUT.map((feature) => ({ ...feature })),
 };
 
 const baseState: VacuumSchedulerState = {
@@ -202,6 +189,7 @@ function denseState(): VacuumSchedulerState {
   });
   state.active_run = {
     run_id: 'run-morning-clean',
+    available_actions: ['cancel', 'pause', 'home'],
     current_step_id: 'step-office-vacuum',
     source: 'scheduled',
     started_at: '2026-05-02T05:20:00+00:00',
@@ -258,18 +246,10 @@ function denseState(): VacuumSchedulerState {
 
 const activeRunState = denseState();
 
-const uxPrototypeState = denseState();
-uxPrototypeState.active_run = null;
-uxPrototypeState.vacuum_status = {
-  ...uxPrototypeState.vacuum_status,
-  state: 'idle',
-  status_flag: 'ready',
-};
-
 const issuesState = (() => {
   const state = cloneState(baseState);
-  state.last_error = 'Failed to call Dreame service: timeout while starting clean.';
-  state.last_skip_reason = 'Kitchen skipped today because mop pads are drying.';
+  state.last_error = 'mqtt_publish_failed';
+  state.last_skip_reason = 'mqtt_publish_failed';
   return state;
 })();
 
@@ -280,9 +260,16 @@ ukrainianState.rooms.forEach((room, i) => {
 ukrainianState.favorites = [
   {
     name: 'Після вечері',
+    id: 'evening',
+    revision: 1,
     steps: [{ room_id: 'kitchen', kind: 'vacuum', iterations: 1, suction_level: 2 }],
   },
-  { name: 'Помити кухню', steps: [{ room_id: 'kitchen', kind: 'mop', water_volume: 2 }] },
+  {
+    name: 'Помити кухню',
+    id: 'kitchen',
+    revision: 1,
+    steps: [{ room_id: 'kitchen', kind: 'mop', water_volume: 2 }],
+  },
 ];
 ukrainianState.next_scheduled = '2026-12-15T08:30:00Z';
 const ukrainianCard: StoryFixture = {
@@ -304,6 +291,7 @@ export const vacuumSchedulerStoryFixtures: StoryFixture[] = [
       vacuum_status: { state: 'docked', battery_level: '18', error: 'Low battery' },
       active_run: {
         run_id: 'charging-1',
+        available_actions: ['cancel', 'pause'],
         source: 'custom',
         started_at: '2026-12-11T14:15:07Z',
         status: 'waiting_for_charge',
@@ -390,22 +378,14 @@ export const vacuumSchedulerStoryFixtures: StoryFixture[] = [
     viewport: { height: 1400, width: TEST_RENDER_WIDTH },
   },
   {
-    config: baseConfig,
-    id: 'ux-prototypes',
-    preview: { hideDevtool: true },
-    state: uxPrototypeState,
-    title: 'ux-prototypes',
-    viewport: { height: 1100, width: TEST_RENDER_WIDTH },
-  },
-  {
-    config: cloneConfig(settingsConfig),
+    config: cloneConfig(baseConfig),
     id: 'settings',
     storyMode: 'settings',
     title: 'settings',
     viewport: { height: 900, width: 450 },
   },
   {
-    config: cloneConfig(combinedConfig),
+    config: cloneConfig(baseConfig),
     id: 'combined',
     storyMode: 'combined',
     state: cloneState(baseState),

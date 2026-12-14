@@ -48,7 +48,9 @@ const Select = <Value extends string>(props: Readonly<SelectProps<Value>>) => {
     },
     [onChange],
   );
-  const fieldClassName = ['ha-vacuum-scheduler-ui-select-field', className].filter(Boolean).join(' ');
+  const fieldClassName = ['ha-vacuum-scheduler-ui-select-field', className]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <BaseSelect.Root<Value>

@@ -7,8 +7,8 @@ from custom_components.vacuum_scheduler.model import (
     default_room_config,
     due_room_ids,
     next_schedule_after,
-    normalize_schedule,
     normalize_options,
+    normalize_schedule,
     room_is_fully_completed,
 )
 

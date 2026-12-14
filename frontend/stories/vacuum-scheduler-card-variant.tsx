@@ -8,7 +8,7 @@ import {
 import { VacuumSchedulerCardSettings } from '../src/vacuum-scheduler-card-settings';
 import { STORY_ID, type StoryFixture } from './fixtures/vacuum-scheduler-card.fixtures';
 
-interface StoryShellDimension {
+interface StoryShellDimension extends React.CSSProperties {
   ['--story-card-width']: string;
   ['--story-settings-width']: string;
 }
@@ -49,13 +49,7 @@ const VacuumSchedulerCardVariant = ({ fixture }: VacuumSchedulerCardVariantProps
     <VacuumSchedulerCardSettings config={config} onConfigChanged={handleSettingsConfigChange} />
   );
 
-  const cardView = (
-    <VacuumSchedulerCardContent
-      config={config}
-      previewExpandedRoomIds={fixture.preview?.expandedRoomIds}
-      previewSelectedRoomIds={fixture.preview?.selectedRoomIds}
-    />
-  );
+  const cardView = <VacuumSchedulerCardContent config={config} />;
 
   return (
     <Language.Provider value={fixture.language ?? 'en'}>

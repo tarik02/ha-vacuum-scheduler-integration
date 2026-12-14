@@ -1,52 +1,41 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { useSyncExternalStoreWithSelector } from 'use-sync-external-store/with-selector';
-import {
-  normalizeVacuumSchedulerCardConfig,
-  type NormalizedVacuumSchedulerCardConfig,
-} from '../card-config';
 import type {
+  CleaningFavorite,
+  FavoriteDraft,
   VacuumSchedulerPlanStep,
   VacuumSchedulerRoom,
   VacuumSchedulerRunSource,
   VacuumSchedulerScheduleItem,
   VacuumSchedulerState,
-  VacuumSchedulerSummary,
 } from '../domain';
-import {
-  normalizeScheduleTime,
-  scheduleTimePart,
-} from '../vacuum-scheduler-card-view-helpers';
+import { errorCode } from '../ha-client';
 import type {
-  SchedulerBackend,
-  SchedulerBackendSeedState,
-  VacuumSchedulerGlobalPatch,
-} from './backends/scheduler-backend';
+  HomeAssistantSchedulerBackend,
+  SchedulerSnapshot,
+} from './backends/home-assistant-scheduler-backend';
+type VacuumSchedulerGlobalPatch = Partial<
+  Pick<VacuumSchedulerState, 'enabled' | 'mop_after_vacuum_strategy' | 'room_order' | 'schedule'>
+>;
 
+type Weekday = VacuumSchedulerScheduleItem['days'][number];
 const DEFAULT_SCHEDULE_TIME = '10:00';
 const DEFAULT_SCHEDULE_DAY = 'monday';
 
 function createScheduleId(): string {
-  return `schedule-${crypto.randomUUID()}`;
+  return `schedule-${crypto.getRandomValues(new Uint32Array(2)).join('-')}`;
 }
 
-export interface SchedulerCardState {
-  config: NormalizedVacuumSchedulerCardConfig;
-  summaries: VacuumSchedulerSummary[];
-  selectedSchedulerId: string | undefined;
-  schedulerState: VacuumSchedulerState | undefined;
+export interface SchedulerCardState extends SchedulerSnapshot {
   loading: boolean;
-  errorMessage: string | undefined;
-  hasLoadedInitialState: boolean;
+  errorMessage?: string;
 }
 
 interface ScheduleApi {
   addSchedule: () => Promise<VacuumSchedulerState | undefined>;
   removeSchedule: (scheduleId: string) => Promise<VacuumSchedulerState | undefined>;
-  toggleScheduleDay: (id: string, day: string) => Promise<VacuumSchedulerState | undefined>;
-  updateScheduleEnabled: (
-    id: string,
-    value: boolean,
-  ) => Promise<VacuumSchedulerState | undefined>;
+  toggleScheduleDay: (id: string, day: Weekday) => Promise<VacuumSchedulerState | undefined>;
+  updateScheduleEnabled: (id: string, value: boolean) => Promise<VacuumSchedulerState | undefined>;
   updateScheduleTimePart: (
     id: string,
     part: 'hour' | 'minute',
@@ -59,7 +48,8 @@ interface ScheduleApi {
 }
 
 export interface SchedulerCardActions {
-  selectScheduler: (schedulerId: string) => void;
+  saveFavorite: (draft: FavoriteDraft) => Promise<VacuumSchedulerState | undefined>;
+  deleteFavorite: (favorite: CleaningFavorite) => Promise<VacuumSchedulerState | undefined>;
   dismissError: () => void;
   updateGlobal: (config: VacuumSchedulerGlobalPatch) => Promise<VacuumSchedulerState | undefined>;
   updateMopAfterVacuumStrategy: (
@@ -75,15 +65,8 @@ export interface SchedulerCardActions {
     value: VacuumSchedulerRoom[Field],
   ) => Promise<VacuumSchedulerState | undefined>;
   updateRoomOrder: (roomIds: string[]) => Promise<VacuumSchedulerState | undefined>;
-  stepFrequencyDays: (
-    room: VacuumSchedulerRoom,
-    delta: number,
-  ) => Promise<VacuumSchedulerState | undefined>;
   markRoomClean: (room: VacuumSchedulerRoom) => Promise<VacuumSchedulerState | undefined>;
-  skipRoomToday: (room: VacuumSchedulerRoom) => Promise<VacuumSchedulerState | undefined>;
   dismissToday: () => Promise<VacuumSchedulerState | undefined>;
-  cleanSelectedRooms: (roomIds: string[]) => Promise<VacuumSchedulerState | undefined>;
-  cleanDue: () => Promise<VacuumSchedulerState | undefined>;
   previewPlan: (roomIds: string[]) => Promise<VacuumSchedulerPlanStep[]>;
   startPlan: (
     source: VacuumSchedulerRunSource,
@@ -119,20 +102,11 @@ function normalizeSchedulePatch(
 }
 
 export function createVacuumSchedulerCardStore(
-  backend: SchedulerBackend,
+  backend: HomeAssistantSchedulerBackend,
 ): VacuumSchedulerCardStore {
   const listeners = new Set<() => void>();
-  let backendUnsubscribe: (() => void) | null = null;
-  let state: SchedulerCardState = {
-    config: normalizeVacuumSchedulerCardConfig(undefined),
-    summaries: [],
-    selectedSchedulerId: undefined,
-    schedulerState: undefined,
-    loading: false,
-    errorMessage: undefined,
-    hasLoadedInitialState: false,
-  };
-
+  let state: SchedulerCardState = { ...backend.getState(), loading: false };
+  let generation = 0;
   const emit = (): void => {
     listeners.forEach((listener) => {
       listener();
@@ -149,78 +123,48 @@ export function createVacuumSchedulerCardStore(
     emit();
   };
 
-  const applySeedState = (seed: SchedulerBackendSeedState): void => {
-    state = {
-      config: seed.config,
-      summaries: [...seed.summaries],
-      selectedSchedulerId: seed.selectedSchedulerId,
-      schedulerState: seed.schedulerState,
-      loading: seed.loading,
-      errorMessage: seed.errorMessage,
-      hasLoadedInitialState: seed.hasLoadedInitialState,
-    };
-  };
-
-  const ensureBackendSubscribed = (): void => {
-    if (backendUnsubscribe !== null) {
-      return;
+  const stop = backend.subscribe((next) => {
+    if (state.schedulerState?.scheduler_id !== next.schedulerState?.scheduler_id) {
+      generation++;
+      state = { ...next, loading: false };
+    } else {
+      state = { ...state, ...next };
     }
-    backendUnsubscribe = backend.subscribe((nextState) => {
-      applySeedState(nextState);
-      emit();
-    });
-  };
+    emit();
+  });
 
-  const stopBackendSubscription = (): void => {
-    if (backendUnsubscribe === null) {
-      return;
-    }
-    backendUnsubscribe();
-    backendUnsubscribe = null;
-  };
-
-  const selectedSchedulerId = (): string | undefined =>
-    state.selectedSchedulerId ?? state.schedulerState?.scheduler_id;
-
-  const performCanonicalMutation = async (
-    mutation: (schedulerId: string) => Promise<VacuumSchedulerState>,
-  ): Promise<VacuumSchedulerState | undefined> => {
-    const schedulerId = selectedSchedulerId();
-    if (!schedulerId) {
-      setState(() => ({ errorMessage: 'No vacuum scheduler selected.' }));
-      return undefined;
-    }
+  async function perform<T>(operation: (id: string) => Promise<T>): Promise<T | undefined> {
+    const id = state.schedulerState?.scheduler_id;
+    if (!id || state.loading) return undefined;
+    const current = generation;
     setState(() => ({ loading: true, errorMessage: undefined }));
     try {
-      const schedulerState = await mutation(schedulerId);
-      setState(() => ({ schedulerState, loading: false, errorMessage: undefined }));
-      return schedulerState;
+      const result = await operation(id);
+      if (generation !== current) return undefined;
+      setState(() => ({ loading: false }));
+      return result;
     } catch (error) {
-      setState(() => ({
-        loading: false,
-        errorMessage: error instanceof Error ? error.message : String(error),
-      }));
+      if (generation === current)
+        setState(() => ({ loading: false, errorMessage: errorCode(error) }));
       return undefined;
     }
-  };
+  }
 
-  const updateGlobal = async (
-    config: VacuumSchedulerGlobalPatch,
-  ): Promise<VacuumSchedulerState | undefined> =>
-    await performCanonicalMutation((schedulerId) => backend.updateGlobal(schedulerId, config));
+  const command = async (name: string, data: Record<string, unknown> = {}) => {
+    const snapshot = state.schedulerState;
+    const result = await perform((id) => backend.execute(id, name, data));
+    if (result && state.schedulerState === snapshot) setState(() => ({ schedulerState: result }));
+    return result;
+  };
+  const updateGlobal = (config: VacuumSchedulerGlobalPatch) => command('update_global', { config });
 
   const updateMopAfterVacuumStrategy = async (
     value: VacuumSchedulerState['mop_after_vacuum_strategy'],
   ): Promise<VacuumSchedulerState | undefined> =>
     await updateGlobal({ mop_after_vacuum_strategy: value });
 
-  const updateRoom = async (
-    room: VacuumSchedulerRoom,
-    patch: Partial<VacuumSchedulerRoom>,
-  ): Promise<VacuumSchedulerState | undefined> =>
-    await performCanonicalMutation((schedulerId) =>
-      backend.updateRoom(schedulerId, room.id, patch),
-    );
+  const updateRoom = (room: VacuumSchedulerRoom, config: Partial<VacuumSchedulerRoom>) =>
+    command('update_room', { room_id: room.id, config });
 
   const updateRoomValue = async <Field extends keyof VacuumSchedulerRoom>(
     room: VacuumSchedulerRoom,
@@ -232,183 +176,14 @@ export function createVacuumSchedulerCardStore(
     return await updateRoom(room, patch);
   };
 
-  const updateRoomOrder = async (
-    roomIds: string[],
-  ): Promise<VacuumSchedulerState | undefined> => await updateGlobal({ room_order: roomIds });
+  const updateRoomOrder = async (roomIds: string[]): Promise<VacuumSchedulerState | undefined> =>
+    await updateGlobal({ room_order: roomIds });
 
-  const stepFrequencyDays = async (
-    room: VacuumSchedulerRoom,
-    delta: number,
-  ): Promise<VacuumSchedulerState | undefined> =>
-    await updateRoom(room, { frequency_days: Math.max(1, room.frequency_days + delta) });
-
-  const markRoomClean = async (
-    room: VacuumSchedulerRoom,
-  ): Promise<VacuumSchedulerState | undefined> =>
-    await performCanonicalMutation((schedulerId) =>
-      backend.markRoomClean(schedulerId, room.id),
-    );
-
-  const skipRoomToday = async (
-    room: VacuumSchedulerRoom,
-  ): Promise<VacuumSchedulerState | undefined> =>
-    await performCanonicalMutation((schedulerId) =>
-      backend.skipRoomToday(schedulerId, room.id),
-    );
-
-  const dismissToday = async (): Promise<VacuumSchedulerState | undefined> =>
-    await performCanonicalMutation((schedulerId) => backend.dismissToday(schedulerId));
-
-  const previewPlan = async (roomIds: string[]): Promise<VacuumSchedulerPlanStep[]> => {
-    const schedulerId = selectedSchedulerId();
-    if (!schedulerId) {
-      setState(() => ({ errorMessage: 'No vacuum scheduler selected.' }));
-      return [];
-    }
-    setState(() => ({ loading: true, errorMessage: undefined }));
-    try {
-      const steps = await backend.previewPlan(schedulerId, roomIds);
-      setState(() => ({ loading: false }));
-      return steps;
-    } catch (error) {
-      setState(() => ({
-        loading: false,
-        errorMessage: error instanceof Error ? error.message : String(error),
-      }));
-      return [];
-    }
+  const runCommand = (name: string, data: Record<string, unknown> = {}) => {
+    const run = state.schedulerState?.active_run;
+    if (!run) return Promise.resolve(undefined);
+    return command(name, { run_id: run.run_id, ...data });
   };
-
-  const startPlan = async (
-    source: VacuumSchedulerRunSource,
-    steps: VacuumSchedulerPlanStep[],
-  ): Promise<VacuumSchedulerState | undefined> =>
-    await performCanonicalMutation((schedulerId) =>
-      backend.startPlan(schedulerId, source, steps),
-    );
-
-  const cleanSelectedRooms = async (
-    roomIds: string[],
-  ): Promise<VacuumSchedulerState | undefined> => {
-    const steps = await previewPlan(roomIds);
-    return steps.length === 0 ? undefined : await startPlan('custom', steps);
-  };
-
-  const cleanDue = async (): Promise<VacuumSchedulerState | undefined> => {
-    const roomIds = state.schedulerState?.due_room_ids ?? [];
-    const steps = await previewPlan(roomIds);
-    return steps.length === 0 ? undefined : await startPlan('due', steps);
-  };
-
-  const appendSteps = async (
-    steps: VacuumSchedulerPlanStep[],
-  ): Promise<VacuumSchedulerState | undefined> => {
-    const runId = state.schedulerState?.active_run?.run_id;
-    if (!runId) {
-      setState(() => ({ errorMessage: 'No cleaning run is active.' }));
-      return undefined;
-    }
-    return await performCanonicalMutation((schedulerId) =>
-      backend.appendSteps(schedulerId, runId, steps),
-    );
-  };
-
-  const reorderPendingSteps = async (
-    stepIds: string[],
-  ): Promise<VacuumSchedulerState | undefined> => {
-    const runId = state.schedulerState?.active_run?.run_id;
-    if (!runId) {
-      setState(() => ({ errorMessage: 'No cleaning run is active.' }));
-      return undefined;
-    }
-    return await performCanonicalMutation((schedulerId) =>
-      backend.reorderPendingSteps(schedulerId, runId, stepIds),
-    );
-  };
-
-  const removePendingStep = async (
-    stepId: string,
-  ): Promise<VacuumSchedulerState | undefined> => {
-    const runId = state.schedulerState?.active_run?.run_id;
-    if (!runId) {
-      setState(() => ({ errorMessage: 'No cleaning run is active.' }));
-      return undefined;
-    }
-    return await performCanonicalMutation((schedulerId) =>
-      backend.removePendingStep(schedulerId, runId, stepId),
-    );
-  };
-
-  const skipCurrentStep = async (
-    stepId: string,
-  ): Promise<VacuumSchedulerState | undefined> => {
-    const runId = state.schedulerState?.active_run?.run_id;
-    if (!runId) {
-      setState(() => ({ errorMessage: 'No cleaning run is active.' }));
-      return undefined;
-    }
-    return await performCanonicalMutation((schedulerId) =>
-      backend.skipCurrentStep(schedulerId, runId, stepId),
-    );
-  };
-
-  const markCurrentStepDone = async (
-    stepId: string,
-  ): Promise<VacuumSchedulerState | undefined> => {
-    const runId = state.schedulerState?.active_run?.run_id;
-    if (!runId) {
-      setState(() => ({ errorMessage: 'No cleaning run is active.' }));
-      return undefined;
-    }
-    return await performCanonicalMutation((schedulerId) =>
-      backend.markCurrentStepDone(schedulerId, runId, stepId),
-    );
-  };
-
-  const pauseActiveRun = async (): Promise<VacuumSchedulerState | undefined> => {
-    const runId = state.schedulerState?.active_run?.run_id;
-    if (!runId) {
-      setState(() => ({ errorMessage: 'No cleaning run is active.' }));
-      return undefined;
-    }
-    return await performCanonicalMutation((schedulerId) =>
-      backend.pauseActiveRun(schedulerId, runId),
-    );
-  };
-
-  const resumeActiveRun = async (): Promise<VacuumSchedulerState | undefined> => {
-    const runId = state.schedulerState?.active_run?.run_id;
-    if (!runId) {
-      setState(() => ({ errorMessage: 'No cleaning run is active.' }));
-      return undefined;
-    }
-    return await performCanonicalMutation((schedulerId) =>
-      backend.resumeActiveRun(schedulerId, runId),
-    );
-  };
-
-  const cancelActiveRun = async (): Promise<VacuumSchedulerState | undefined> => {
-    const runId = state.schedulerState?.active_run?.run_id;
-    if (!runId) {
-      setState(() => ({ errorMessage: 'No cleaning run is active.' }));
-      return undefined;
-    }
-    return await performCanonicalMutation((schedulerId) =>
-      backend.cancelActiveRun(schedulerId, runId),
-    );
-  };
-
-  const sendVacuumHome = async (): Promise<VacuumSchedulerState | undefined> => {
-    const runId = state.schedulerState?.active_run?.run_id;
-    if (!runId) {
-      setState(() => ({ errorMessage: 'No cleaning run is active.' }));
-      return undefined;
-    }
-    return await performCanonicalMutation((schedulerId) =>
-      backend.sendVacuumHome(schedulerId, runId),
-    );
-  };
-
   const saveSchedule = async (
     schedule: VacuumSchedulerScheduleItem[],
   ): Promise<VacuumSchedulerState | undefined> =>
@@ -425,13 +200,9 @@ export function createVacuumSchedulerCardStore(
       },
     ]);
 
-  const removeSchedule = async (
-    id: string,
-  ): Promise<VacuumSchedulerState | undefined> =>
+  const removeSchedule = async (id: string): Promise<VacuumSchedulerState | undefined> =>
     await saveSchedule(
-      normalizeSchedulePatch(state.schedulerState?.schedule ?? []).filter(
-        (item) => item.id !== id,
-      ),
+      normalizeSchedulePatch(state.schedulerState?.schedule ?? []).filter((item) => item.id !== id),
     );
 
   const reorderSchedule = async (
@@ -455,7 +226,7 @@ export function createVacuumSchedulerCardStore(
 
   const toggleScheduleDay = async (
     id: string,
-    day: string,
+    day: Weekday,
   ): Promise<VacuumSchedulerState | undefined> => {
     const next = normalizeSchedulePatch(state.schedulerState?.schedule ?? []).map((item) => {
       if (item.id !== id) {
@@ -463,6 +234,7 @@ export function createVacuumSchedulerCardStore(
       }
       const days = new Set(item.days);
       if (days.has(day)) {
+        if (days.size === 1) return item;
         days.delete(day);
       } else {
         days.add(day);
@@ -491,43 +263,40 @@ export function createVacuumSchedulerCardStore(
       if (item.id !== id) {
         return item;
       }
-      const [hour, minute] = normalizeScheduleTime(item.time).split(':');
+      if (!/^\d{1,2}$/.test(value)) return item;
+      const [hour, minute] = item.time.split(':');
+      const partValue = String(Math.min(part === 'hour' ? 23 : 59, Number(value))).padStart(2, '0');
       return {
         ...item,
-        time:
-          part === 'hour'
-            ? `${scheduleTimePart(value, 'hour')}:${minute}`
-            : `${hour}:${scheduleTimePart(value, 'minute')}`,
+        time: part === 'hour' ? `${partValue}:${minute}` : `${hour}:${partValue}`,
       };
     });
     return await saveSchedule(next);
   };
 
   const actions: SchedulerCardActions = {
-    selectScheduler: (schedulerId) => setState(() => ({ selectedSchedulerId: schedulerId })),
+    saveFavorite: (favorite) => command('save_favorite', { favorite }),
+    deleteFavorite: ({ id, revision }) =>
+      command('delete_favorite', { reference: { id, revision } }),
     dismissError: () => setState(() => ({ errorMessage: undefined })),
     updateGlobal,
     updateMopAfterVacuumStrategy,
     updateRoom,
     updateRoomValue,
     updateRoomOrder,
-    stepFrequencyDays,
-    markRoomClean,
-    skipRoomToday,
-    dismissToday,
-    cleanSelectedRooms,
-    cleanDue,
-    previewPlan,
-    startPlan,
-    appendSteps,
-    reorderPendingSteps,
-    removePendingStep,
-    skipCurrentStep,
-    markCurrentStepDone,
-    pauseActiveRun,
-    resumeActiveRun,
-    cancelActiveRun,
-    sendVacuumHome,
+    markRoomClean: (room) => command('mark_room_clean', { room_ids: [room.id] }),
+    dismissToday: () => command('dismiss_today'),
+    previewPlan: async (roomIds) => (await perform((id) => backend.previewPlan(id, roomIds))) ?? [],
+    startPlan: (source, steps) => command('start_plan', { source, steps }),
+    appendSteps: (steps) => runCommand('append_steps', { steps }),
+    reorderPendingSteps: (step_ids) => runCommand('reorder_pending_steps', { step_ids }),
+    removePendingStep: (step_id) => runCommand('remove_pending_step', { step_id }),
+    skipCurrentStep: (step_id) => runCommand('skip_current_step', { step_id }),
+    markCurrentStepDone: (step_id) => runCommand('mark_current_step_done', { step_id }),
+    pauseActiveRun: () => runCommand('pause_run'),
+    resumeActiveRun: () => runCommand('resume_run'),
+    cancelActiveRun: () => runCommand('cancel_run'),
+    sendVacuumHome: () => runCommand('send_home'),
     schedule: {
       addSchedule,
       removeSchedule,
@@ -538,33 +307,17 @@ export function createVacuumSchedulerCardStore(
     },
   };
 
-  try {
-    applySeedState(backend.getState());
-    emit();
-  } catch (error) {
-    setState(() => ({
-      loading: false,
-      hasLoadedInitialState: true,
-      errorMessage: error instanceof Error ? error.message : String(error),
-    }));
-  }
-
   return {
     getSnapshot: () => state,
-    subscribe: (listener: () => void) => {
+    subscribe: (listener) => {
       listeners.add(listener);
-      if (listeners.size === 1) {
-        ensureBackendSubscribed();
-      }
       return () => {
         listeners.delete(listener);
-        if (listeners.size === 0) {
-          stopBackendSubscription();
-        }
       };
     },
     dispose: () => {
-      stopBackendSubscription();
+      generation++;
+      stop();
       listeners.clear();
     },
     actions,

@@ -9,10 +9,6 @@ declare global {
   }
 }
 
-export interface HomeAssistantConfigForm {
-  schema: Array<Record<string, unknown>>;
-}
-
 export interface HomeAssistantGridOptions {
   columns?: number;
   rows?: number;
@@ -26,12 +22,6 @@ export interface HomeAssistantCardElement<TConfig> extends HTMLElement {
   config?: Readonly<TConfig>;
   hass?: unknown;
   setConfig(config: TConfig): void;
-}
-
-export function assertObject(value: unknown): asserts value is Record<string, unknown> {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    throw new Error('Configuration should be an object.');
-  }
 }
 
 export function defineCustomElement(tagName: string, elementClass: CustomElementConstructor): void {
@@ -67,10 +57,7 @@ export function installElementStyles(element: HTMLElement, cssText: string, styl
 
 export function createHomeAssistantCardElement<TConfig>(options: {
   assertConfig?: (config: unknown) => asserts config is TConfig;
-  connected?: (
-    element: HTMLElement,
-    props: { config?: Readonly<TConfig>; hass?: unknown },
-  ) => void;
+  connected?: (element: HTMLElement, props: { config?: Readonly<TConfig>; hass?: unknown }) => void;
   hassChanged?: (
     element: HTMLElement,
     props: { config?: Readonly<TConfig>; hass?: unknown },

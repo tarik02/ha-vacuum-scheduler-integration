@@ -1,10 +1,6 @@
 import { Language, cardLanguage } from './i18n';
 import { createRoot } from 'preact/compat/client';
-import {
-  createHomeAssistantCardElement,
-  type HomeAssistantConfigForm,
-  type HomeAssistantGridOptions,
-} from './runtime';
+import { createHomeAssistantCardElement, type HomeAssistantGridOptions } from './runtime';
 import cardStyles from './styles.css?inline';
 import { HomeAssistantSchedulerBackend } from './state/backends/home-assistant-scheduler-backend';
 import {
@@ -43,19 +39,6 @@ const BaseVacuumSchedulerCard = createHomeAssistantCardElement<VacuumSchedulerCa
   assertConfig: assertVacuumSchedulerCardConfig,
   styles: cardStyles,
   styleId: 'vacuum-scheduler-card',
-  connected: (element, props) => {
-    const normalizedConfig = normalizeVacuumSchedulerCardConfig(props.config);
-    const backend = new HomeAssistantSchedulerBackend(
-      (props.hass as HomeAssistantWithConnection | undefined) ?? {},
-      normalizedConfig,
-    );
-    element.__vacuumSchedulerBackend = backend;
-    element.__vacuumSchedulerCardConfig = normalizedConfig;
-    element.__vacuumSchedulerStore = createVacuumSchedulerCardStore(backend);
-  },
-  hassChanged: (element, props) => {
-    element.__vacuumSchedulerBackend!.updateHass(props.hass as HomeAssistantWithConnection);
-  },
   disconnected: (element) => {
     element.__reactRoot?.unmount();
     element.__vacuumSchedulerStore?.dispose();
@@ -65,6 +48,21 @@ const BaseVacuumSchedulerCard = createHomeAssistantCardElement<VacuumSchedulerCa
     delete element.__vacuumSchedulerStore;
   },
   render: (element, props) => {
+    const config = normalizeVacuumSchedulerCardConfig(props.config);
+    const hass = (props.hass as HomeAssistantWithConnection | undefined) ?? {};
+    if (
+      !element.__vacuumSchedulerBackend ||
+      config.selected_scheduler_id !== element.__vacuumSchedulerCardConfig?.selected_scheduler_id
+    ) {
+      element.__vacuumSchedulerStore?.dispose();
+      element.__vacuumSchedulerBackend = new HomeAssistantSchedulerBackend(hass, config);
+      element.__vacuumSchedulerStore = createVacuumSchedulerCardStore(
+        element.__vacuumSchedulerBackend,
+      );
+    } else {
+      element.__vacuumSchedulerBackend.updateHass(hass);
+    }
+    element.__vacuumSchedulerCardConfig = config;
     let container = element.querySelector(':scope > div') as HTMLElement | null;
     if (!container) {
       container = document.createElement('div');
@@ -81,7 +79,7 @@ const BaseVacuumSchedulerCard = createHomeAssistantCardElement<VacuumSchedulerCa
       >
         <ha-card data-layout-id="card-shell">
           <VacuumSchedulerCardStoreProvider store={element.__vacuumSchedulerStore!}>
-            <VacuumSchedulerCardContent config={element.__vacuumSchedulerCardConfig!} />
+            <VacuumSchedulerCardContent key={config.selected_scheduler_id} config={config} />
           </VacuumSchedulerCardStoreProvider>
         </ha-card>
       </Language.Provider>,
@@ -98,27 +96,6 @@ export class VacuumSchedulerCard extends BaseVacuumSchedulerCard {
       );
     }
     return document.createElement(VACUUM_SCHEDULER_CARD_EDITOR_TAG_NAME);
-  }
-
-  static getConfigForm(): HomeAssistantConfigForm {
-    return {
-      schema: [
-        {
-          name: 'title',
-          selector: {
-            text: {},
-          },
-        },
-        {
-          name: 'selected_scheduler_id',
-          selector: {
-            integration: {
-              domain: 'vacuum_scheduler',
-            },
-          },
-        },
-      ],
-    };
   }
 
   static getStubConfig(): VacuumSchedulerCardConfig {
@@ -140,7 +117,7 @@ export class VacuumSchedulerCard extends BaseVacuumSchedulerCard {
 }
 
 export const vacuumSchedulerCardDefinition = {
-  description: 'Vacuum Scheduler room cadence and Dreame run control card.',
+  description: 'Vacuum Scheduler room cadence and Valetudo run control card.',
   documentationURL: 'https://github.com/tarik02/ha-vacuum-scheduler-integration',
   name: 'Vacuum Scheduler Card',
   type: CARD_TAG_NAME,

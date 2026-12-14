@@ -8,42 +8,50 @@
   padding: 16px;
 }
 
-section,
-header,
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) section,
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) header,
 .ha-vacuum-scheduler-rooms {
   min-width: 0;
 }
 
-header {
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) header {
   align-items: center;
   display: flex;
   gap: 12px;
 }
 
-header {
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) header {
   justify-content: space-between;
 }
 
-h2,
-h3,
-p {
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) h2,
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) h3,
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) p {
   margin: 0;
 }
 
-h2 {
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) h2 {
   font-size: 20px;
   font-weight: 600;
 }
 
-h3 {
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) h3 {
   font-size: 15px;
   font-weight: 600;
   margin-bottom: 10px;
 }
 
-p {
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) p {
   color: var(--secondary-text-color);
   font-size: 13px;
+}
+
+.ha-vacuum-scheduler-card :where(ul, fieldset) {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  min-width: 0;
+  border: 0;
 }
 
 /* Header Switch */
@@ -627,7 +635,7 @@ p {
 }
 
 /* Room Card */
-article {
+:where(.ha-vacuum-scheduler-card, .ha-vacuum-scheduler-card-editor) article {
   border: 1px solid var(--divider-color);
   border-radius: 8px;
   min-width: 0;

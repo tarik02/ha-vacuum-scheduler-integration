@@ -11,6 +11,7 @@ room vacuuming and mopping steps, reorder pending work and schedule recurring cl
    `https://github.com/tarik02/ha-vacuum-scheduler-integration` as an **Integration**.
 3. Download a published release and restart Home Assistant.
 4. In **Settings → Devices & services**, add **Vacuum Scheduler** and select the vacuum.
+   If you changed the Valetudo MQTT prefix, enter it here (default `valetudo`).
 5. Refresh the browser and add **Vacuum Scheduler Card** to a dashboard.
 
 The release includes the card. The integration registers it automatically. If you previously
@@ -20,6 +21,15 @@ and reload the page to avoid loading two versions. Existing cards keep the same 
 ```yaml
 type: custom:vacuum-scheduler-card
 ```
+
+With multiple schedulers, choose one in the card editor. The card waits for the selected
+scheduler if it goes offline. You can rename the vacuum and its sensors in Home Assistant.
+Keep the map segments sensor enabled for room discovery.
+
+Update the card and integration together. The card subscribes to `vacuum_scheduler/subscribe`
+for live state. The status sensor exposes only the scheduler and vacuum identifiers as
+attributes. Home Assistant stores room history, schedules, favorites and the active queue
+together in one storage record per scheduler.
 
 ## Quick cleaning
 
@@ -70,10 +80,16 @@ Python sources live in `custom_components/vacuum_scheduler/`. The Preact card an
 Storybook examples live in `frontend/`. Use Python 3.14, uv, Node.js 24 and pnpm 12.
 
 ```sh
-uv run --locked --python 3.14 --with homeassistant==2026.12.2 --with pytest python -m pytest tests
+uv sync --locked
+uv run --locked ruff check custom_components tests
+uv run --locked ruff format --check custom_components tests
+uv run --locked python -m pytest -q tests
 cd frontend
 pnpm install --frozen-lockfile
 pnpm check
+pnpm story:build
+pnpm exec playwright install --only-shell chromium
+pnpm ui:check
 cd ..
 (cd custom_components/vacuum_scheduler && zip -r ../../vacuum-scheduler.zip . -x '*/__pycache__/*' '*.pyc')
 ```

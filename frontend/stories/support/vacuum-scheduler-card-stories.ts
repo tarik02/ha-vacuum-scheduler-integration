@@ -1,5 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/preact';
-import { DEFAULT_FEATURE_LAYOUT, type VacuumSchedulerCardFeatureId } from '../../src/card-config';
+import type { Meta, StoryObj } from '@storybook/preact-vite';
 import {
   vacuumSchedulerStoryFixtures,
   type StoryFixture,
@@ -43,21 +42,4 @@ export function createVacuumSchedulerCardStory(
       },
     },
   };
-}
-
-export function createVacuumSchedulerCardFeatureStory(
-  fixtureId: string,
-  featureId: VacuumSchedulerCardFeatureId,
-): VacuumSchedulerCardStory {
-  const fixture = getVacuumSchedulerStoryFixture(fixtureId);
-  return createVacuumSchedulerCardStory(fixtureId, {
-    config: {
-      ...fixture.config,
-      feature_layout: DEFAULT_FEATURE_LAYOUT.map((feature) => ({
-        ...feature,
-        visible: feature.id === featureId,
-      })),
-    },
-    hideHeader: true,
-  });
 }

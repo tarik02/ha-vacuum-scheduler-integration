@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import type { MockSchedulerBackendAction } from '../../src/state/backends/mock-scheduler-backend';
+import type { MockSchedulerBackendAction } from './mock-connection';
 
 interface MockSchedulerBackendDevtoolProps {
   backend: {

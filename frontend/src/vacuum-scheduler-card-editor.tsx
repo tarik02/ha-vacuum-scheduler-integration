@@ -1,11 +1,6 @@
 import { Language, cardLanguage } from './i18n';
 import { createRoot } from 'preact/compat/client';
-import {
-  CARD_TYPE,
-  DEFAULT_FEATURE_LAYOUT,
-  normalizeVacuumSchedulerCardConfig,
-  type VacuumSchedulerCardConfig,
-} from './card-config';
+import { CARD_TYPE, type VacuumSchedulerCardConfig } from './card-config';
 import type { HomeAssistantWithConnection } from './ha-client';
 import { installElementStyles } from './runtime';
 import cardStyles from './styles.css?inline';
@@ -21,7 +16,6 @@ type Root = ReturnType<typeof createRoot>;
 export class VacuumSchedulerCardEditorElement extends HTMLElement {
   private config: VacuumSchedulerCardConfig = {
     type: CARD_TYPE,
-    feature_layout: DEFAULT_FEATURE_LAYOUT.map((feature) => ({ ...feature })),
   };
 
   private container?: HTMLDivElement;
@@ -59,7 +53,6 @@ export class VacuumSchedulerCardEditorElement extends HTMLElement {
   setConfig(config: VacuumSchedulerCardConfig): void {
     this.config = compactVacuumSchedulerCardConfig({
       ...config,
-      feature_layout: normalizeVacuumSchedulerCardConfig(config).feature_layout,
       type: CARD_TYPE,
     });
     this.render();

@@ -1,15 +1,19 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 
 import voluptuous as vol
-
+from homeassistant.auth.permissions.const import POLICY_CONTROL, POLICY_READ
 from homeassistant.components import frontend, websocket_api
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall, callback
+from homeassistant.exceptions import HomeAssistantError, Unauthorized, UnknownUser
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.dispatcher import (
+    async_dispatcher_connect,
+    async_dispatcher_send,
+)
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 
@@ -17,42 +21,25 @@ from .const import (
     DOMAIN,
     SERVICE_CLEAN_DUE_ROOMS,
     SERVICE_CLEAN_ROOMS,
-    SERVICE_DEBUG_APPLY_ROOM_CONFIG,
     SERVICE_DISMISS_TODAY,
     SERVICE_MARK_ROOM_CLEAN,
     SERVICE_UPDATE_ROOM_CONFIG,
 )
-from .scheduler import VacuumScheduler
+from .errors import SchedulerError
+from .model import ROOM_PATCH
+from .scheduler import SIGNAL_CHANGED, VacuumScheduler
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 PLATFORMS = ["sensor"]
 CARD_FILE = "vacuum-scheduler-card.js"
 CARD_URL = f"/{DOMAIN}/{CARD_FILE}"
 
-VACUUM_PLAN_STEP_SCHEMA = vol.Schema(
-    {
-        vol.Required("room_id"): str,
-        vol.Required("kind"): "vacuum",
-        vol.Required("iterations"): vol.All(int, vol.Range(min=1, max=4)),
-        vol.Required("suction_level"): vol.All(int, vol.Range(min=0, max=3)),
-    },
-    extra=vol.PREVENT_EXTRA,
-)
-MOP_PLAN_STEP_SCHEMA = vol.Schema(
-    {
-        vol.Required("room_id"): str,
-        vol.Required("kind"): "mop",
-        vol.Required("water_volume"): vol.All(int, vol.Range(min=1, max=5)),
-    },
-    extra=vol.PREVENT_EXTRA,
-)
-PLAN_STEP_SCHEMA = vol.Any(VACUUM_PLAN_STEP_SCHEMA, MOP_PLAN_STEP_SCHEMA)
-PLAN_STEPS_SCHEMA = vol.All([PLAN_STEP_SCHEMA], vol.Length(min=1))
-RUN_SOURCE_SCHEMA = vol.In({"scheduled", "due", "custom"})
-
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Load one card module for all scheduler entries."""
+    hass.data[DOMAIN] = {}
+    _register_services(hass)
+    _register_websocket(hass)
     integration = await async_get_integration(hass, DOMAIN)
     card = Path(__file__).parent / "www" / CARD_FILE
     await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(card))])
@@ -62,119 +49,85 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     scheduler = VacuumScheduler(hass, entry)
-    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = scheduler
     await scheduler.async_start()
+    hass.data[DOMAIN][entry.entry_id] = scheduler
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    _register_services(hass)
-    _register_websocket(hass)
+    async_dispatcher_send(hass, SIGNAL_CHANGED)
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
-    scheduler: VacuumScheduler | None = hass.data.get(DOMAIN, {}).pop(entry.entry_id, None)
-    if scheduler:
+    if unload_ok:
+        scheduler = hass.data[DOMAIN].pop(entry.entry_id)
         await scheduler.async_stop()
+        async_dispatcher_send(hass, SIGNAL_CHANGED)
     return unload_ok
 
 
-def _get_schedulers(hass: HomeAssistant) -> dict[str, VacuumScheduler]:
-    return {
-        entry_id: scheduler
-        for entry_id, scheduler in hass.data.get(DOMAIN, {}).items()
-        if isinstance(scheduler, VacuumScheduler)
-    }
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    await VacuumScheduler(hass, entry).store.async_remove()
 
 
 def _get_scheduler(
-    hass: HomeAssistant,
-    scheduler_id: str | None = None,
-    *,
-    require_unique: bool = False,
+    hass: HomeAssistant, scheduler_id: str | None = None
 ) -> VacuumScheduler:
-    schedulers = _get_schedulers(hass)
-    if scheduler_id is not None:
-        scheduler = schedulers.get(scheduler_id)
-        if not isinstance(scheduler, VacuumScheduler):
-            raise ValueError("Vacuum Scheduler is not configured")
-        return scheduler
-
-    if len(schedulers) == 1:
+    schedulers = hass.data[DOMAIN]
+    if scheduler_id is None and len(schedulers) == 1:
         return next(iter(schedulers.values()))
-    if not schedulers:
-        raise ValueError("Vacuum Scheduler is not configured")
-    if not require_unique:
-        return next(iter(schedulers.values()))
-    raise ValueError("Multiple vacuum schedulers are configured. Pass scheduler_id.")
-
-
-def _get_scheduler_payload(
-    msg: dict[str, Any], key: str = "scheduler_id"
-) -> str | None:
-    value = msg.get(key)
-    return str(value) if isinstance(value, str) and value else None
-
-
-def _format_scheduler_info(scheduler: VacuumScheduler) -> dict[str, Any]:
-    return {
-        "scheduler_id": scheduler.entry.entry_id,
-        "title": scheduler.entry.title,
-        "vacuum_entity": scheduler.vacuum_entity,
-    }
-
-
-def _list_schedulers(hass: HomeAssistant) -> list[dict[str, Any]]:
-    return [_format_scheduler_info(scheduler) for scheduler in _get_schedulers(hass).values()]
+    if scheduler_id not in schedulers:
+        raise SchedulerError(
+            "scheduler_unavailable", "Select an available vacuum scheduler."
+        )
+    return schedulers[scheduler_id]
 
 
 def _register_services(hass: HomeAssistant) -> None:
-    if hass.services.has_service(DOMAIN, SERVICE_CLEAN_DUE_ROOMS):
-        return
+
+    async def target(call: ServiceCall) -> VacuumScheduler:
+        scheduler = _get_scheduler(hass, call.data.get("scheduler_id"))
+        if user_id := call.context.user_id:
+            user = await hass.auth.async_get_user(user_id)
+            if user is None:
+                raise UnknownUser(context=call.context)
+            if not user.permissions.check_entity(
+                scheduler.vacuum_entity, POLICY_CONTROL
+            ):
+                raise Unauthorized(
+                    context=call.context,
+                    entity_id=scheduler.vacuum_entity,
+                    permission=POLICY_CONTROL,
+                )
+        return scheduler
 
     async def clean_due(call: ServiceCall) -> None:
-        await _get_scheduler(
-            hass,
-            _get_scheduler_payload(call.data),
-            require_unique=True,
-        ).async_clean_due_rooms(dry_run=bool(call.data.get("dry_run", False)))
+        scheduler = await target(call)
+        await scheduler.async_clean_due_rooms(
+            dry_run=bool(call.data.get("dry_run", False))
+        )
 
     async def clean_rooms(call: ServiceCall) -> None:
-        await _get_scheduler(
-            hass,
-            _get_scheduler_payload(call.data),
-            require_unique=True,
-        ).async_clean_rooms(
+        scheduler = await target(call)
+        await scheduler.async_clean_rooms(
             [str(room_id) for room_id in call.data["room_ids"]],
             dry_run=bool(call.data.get("dry_run", False)),
         )
 
     async def dismiss_today(call: ServiceCall) -> None:
-        await _get_scheduler(
-            hass,
-            _get_scheduler_payload(call.data),
-            require_unique=True,
-        ).async_dismiss_today()
+        scheduler = await target(call)
+        await scheduler.async_dismiss_today()
 
     async def mark_room_clean(call: ServiceCall) -> None:
-        await _get_scheduler(
-            hass,
-            _get_scheduler_payload(call.data),
-            require_unique=True,
-        ).async_mark_rooms_clean([str(room_id) for room_id in call.data["room_ids"]])
+        scheduler = await target(call)
+        await scheduler.async_mark_rooms_clean(
+            [str(room_id) for room_id in call.data["room_ids"]]
+        )
 
     async def update_room_config(call: ServiceCall) -> None:
-        await _get_scheduler(
-            hass,
-            _get_scheduler_payload(call.data),
-            require_unique=True,
-        ).async_update_room(str(call.data["room_id"]), dict(call.data["config"]))
-
-    async def debug_apply_room_config(call: ServiceCall) -> None:
-        await _get_scheduler(
-            hass,
-            _get_scheduler_payload(call.data),
-            require_unique=True,
-        ).async_debug_apply_room_config(str(call.data["room_id"]))
+        scheduler = await target(call)
+        await scheduler.async_update_room(
+            str(call.data["room_id"]), dict(call.data["config"])
+        )
 
     shared_fields = {
         vol.Optional("scheduler_id"): str,
@@ -219,363 +172,118 @@ def _register_services(hass: HomeAssistant) -> None:
             {
                 **shared_fields,
                 vol.Required("room_id"): str,
-                vol.Required("config"): dict,
+                vol.Required("config"): ROOM_PATCH,
             },
         ),
-    )
-    hass.services.async_register(
-        DOMAIN,
-        SERVICE_DEBUG_APPLY_ROOM_CONFIG,
-        debug_apply_room_config,
-        schema=vol.Schema({**shared_fields, vol.Required("room_id"): str}),
     )
 
 
 @callback
 def _register_websocket(hass: HomeAssistant) -> None:
-    if hass.data.setdefault(DOMAIN, {}).get("_ws_registered"):
-        return
-    hass.data[DOMAIN]["_ws_registered"] = True
+    @websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/subscribe"})
+    @callback
+    def subscribe(hass, connection, msg):
+        @callback
+        def publish():
+            states = [
+                scheduler.serialize_state()
+                for scheduler in hass.data[DOMAIN].values()
+                if connection.user.permissions.check_entity(
+                    scheduler.vacuum_entity, POLICY_READ
+                )
+            ]
+            connection.send_message(websocket_api.event_message(msg["id"], states))
 
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/list"})
-    @websocket_api.async_response
-    async def ws_list(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        connection.send_result(msg["id"], _list_schedulers(hass))
-
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/get_state", vol.Optional("scheduler_id"): str})
-    @websocket_api.async_response
-    async def ws_get_state(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        connection.send_result(
-            msg["id"],
-            _get_scheduler(
-                hass,
-                _get_scheduler_payload(msg),
-                require_unique=True,
-            ).serialize_state(),
+        connection.subscriptions[msg["id"]] = async_dispatcher_connect(
+            hass, SIGNAL_CHANGED, publish
         )
+        connection.send_result(msg["id"])
+        publish()
 
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/update_global", vol.Optional("scheduler_id"): str, vol.Required("config"): dict})
-    @websocket_api.async_response
-    async def ws_update_global(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        try:
-            await scheduler.async_update_global(msg["config"])
-        except ValueError as err:
-            connection.send_error(msg["id"], "invalid_config", str(err))
-            return
-        connection.send_result(msg["id"], scheduler.serialize_state())
+    websocket_api.async_register_command(hass, subscribe)
 
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/update_room", vol.Optional("scheduler_id"): str, vol.Required("room_id"): str, vol.Required("config"): dict})
-    @websocket_api.async_response
-    async def ws_update_room(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_update_room(msg["room_id"], msg["config"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/clean_due", vol.Optional("scheduler_id"): str, vol.Optional("dry_run", default=False): bool})
-    @websocket_api.async_response
-    async def ws_clean_due(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_clean_due_rooms(dry_run=msg["dry_run"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/clean_rooms", vol.Optional("scheduler_id"): str, vol.Required("room_ids"): list, vol.Optional("dry_run", default=False): bool})
-    @websocket_api.async_response
-    async def ws_clean_rooms(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_clean_rooms(msg["room_ids"], dry_run=msg["dry_run"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/dismiss_today", vol.Optional("scheduler_id"): str})
-    @websocket_api.async_response
-    async def ws_dismiss_today(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_dismiss_today()
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/mark_room_clean", vol.Optional("scheduler_id"): str, vol.Required("room_ids"): list})
-    @websocket_api.async_response
-    async def ws_mark_room_clean(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_mark_rooms_clean(msg["room_ids"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/skip_rooms_today", vol.Optional("scheduler_id"): str, vol.Required("room_ids"): list})
-    @websocket_api.async_response
-    async def ws_skip_rooms_today(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_skip_rooms_today(msg["room_ids"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/debug_apply_room_config", vol.Optional("scheduler_id"): str, vol.Required("room_id"): str})
-    @websocket_api.async_response
-    async def ws_debug_apply_room_config(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_debug_apply_room_config(msg["room_id"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command(
-        {
-            vol.Required("type"): "vacuum_scheduler/preview_plan",
-            vol.Optional("scheduler_id"): str,
-            vol.Required("room_ids"): [str],
+    def register(name, fields, command, *, preview=False):
+        schema = {
+            vol.Required("type"): f"{DOMAIN}/{name}",
+            vol.Required("scheduler_id"): str,
+            **{vol.Required(key): validator for key, validator in fields.items()},
         }
+
+        @websocket_api.websocket_command(schema)
+        @websocket_api.async_response
+        async def handle(hass, connection, msg):
+            try:
+                scheduler = _get_scheduler(hass, msg["scheduler_id"])
+                policy = POLICY_READ if preview else POLICY_CONTROL
+                if not connection.user.permissions.check_entity(
+                    scheduler.vacuum_entity, policy
+                ):
+                    raise SchedulerError(
+                        "unauthorized", "Access to this vacuum is restricted."
+                    )
+                result = await command(scheduler, **{key: msg[key] for key in fields})
+                if name == "start_plan" and not result["started"]:
+                    raise SchedulerError(result["reason"], "Could not start plan")
+            except SchedulerError as err:
+                connection.send_error(msg["id"], err.code, str(err))
+            except (ValueError, vol.Invalid) as err:
+                connection.send_error(msg["id"], "invalid_config", str(err))
+            except (HomeAssistantError, TimeoutError) as err:
+                connection.send_error(msg["id"], "service_failed", str(err))
+            else:
+                connection.send_result(
+                    msg["id"], result if preview else scheduler.serialize_state()
+                )
+
+        websocket_api.async_register_command(hass, handle)
+
+    run = {"run_id": str}
+    step = {**run, "step_id": str}
+    steps = vol.All([dict], vol.Length(min=1))
+    rooms = {"room_ids": [str]}
+    register(
+        "update_global",
+        {"config": dict},
+        lambda s, config: s.async_update_global(config),
     )
-    @websocket_api.async_response
-    async def ws_preview_plan(
-        hass: HomeAssistant,
-        connection: websocket_api.ActiveConnection,
-        msg: dict[str, Any],
-    ) -> None:
-        steps = await _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        ).async_preview_plan(msg["room_ids"])
-        connection.send_result(msg["id"], steps)
-
-    @websocket_api.websocket_command(
-        {
-            vol.Required("type"): "vacuum_scheduler/start_plan",
-            vol.Optional("scheduler_id"): str,
-            vol.Required("source"): RUN_SOURCE_SCHEMA,
-            vol.Required("steps"): PLAN_STEPS_SCHEMA,
-        }
+    register("save_favorite", {"favorite": dict}, VacuumScheduler.async_save_favorite)
+    register(
+        "delete_favorite", {"reference": dict}, VacuumScheduler.async_delete_favorite
     )
-    @websocket_api.async_response
-    async def ws_start_plan(
-        hass: HomeAssistant,
-        connection: websocket_api.ActiveConnection,
-        msg: dict[str, Any],
-    ) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        result = await scheduler.async_start_plan(msg["source"], msg["steps"])
-        if not result["started"]:
-            raise ValueError(f"Could not start plan: {result['reason']}")
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command(
-        {
-            vol.Required("type"): "vacuum_scheduler/append_steps",
-            vol.Optional("scheduler_id"): str,
-            vol.Required("run_id"): str,
-            vol.Required("steps"): PLAN_STEPS_SCHEMA,
-        }
+    register(
+        "update_room",
+        {"room_id": str, "config": dict},
+        lambda s, room_id, config: s.async_update_room(room_id, config),
     )
-    @websocket_api.async_response
-    async def ws_append_steps(
-        hass: HomeAssistant,
-        connection: websocket_api.ActiveConnection,
-        msg: dict[str, Any],
-    ) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_append_steps(msg["run_id"], msg["steps"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command(
-        {
-            vol.Required("type"): "vacuum_scheduler/reorder_pending_steps",
-            vol.Optional("scheduler_id"): str,
-            vol.Required("run_id"): str,
-            vol.Required("step_ids"): [str],
-        }
+    register("dismiss_today", {}, VacuumScheduler.async_dismiss_today)
+    register("mark_room_clean", rooms, VacuumScheduler.async_mark_rooms_clean)
+    register("skip_rooms_today", rooms, VacuumScheduler.async_skip_rooms_today)
+    register("preview_plan", rooms, VacuumScheduler.async_preview_plan, preview=True)
+    register(
+        "start_plan",
+        {"source": vol.In({"due", "custom"}), "steps": steps},
+        VacuumScheduler.async_start_plan,
     )
-    @websocket_api.async_response
-    async def ws_reorder_pending_steps(
-        hass: HomeAssistant,
-        connection: websocket_api.ActiveConnection,
-        msg: dict[str, Any],
-    ) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_reorder_pending_steps(msg["run_id"], msg["step_ids"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command(
-        {
-            vol.Required("type"): "vacuum_scheduler/remove_pending_step",
-            vol.Optional("scheduler_id"): str,
-            vol.Required("run_id"): str,
-            vol.Required("step_id"): str,
-        }
+    register(
+        "append_steps", {**run, "steps": steps}, VacuumScheduler.async_append_steps
     )
-    @websocket_api.async_response
-    async def ws_remove_pending_step(
-        hass: HomeAssistant,
-        connection: websocket_api.ActiveConnection,
-        msg: dict[str, Any],
-    ) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_remove_pending_step(msg["run_id"], msg["step_id"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command(
-        {
-            vol.Required("type"): "vacuum_scheduler/skip_current_step",
-            vol.Optional("scheduler_id"): str,
-            vol.Required("run_id"): str,
-            vol.Required("step_id"): str,
-        }
+    register(
+        "reorder_pending_steps",
+        {**run, "step_ids": [str]},
+        VacuumScheduler.async_reorder_pending_steps,
     )
-    @websocket_api.async_response
-    async def ws_skip_current_step(
-        hass: HomeAssistant,
-        connection: websocket_api.ActiveConnection,
-        msg: dict[str, Any],
-    ) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_finish_current_step(
-            msg["run_id"], msg["step_id"], "skipped"
-        )
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command(
-        {
-            vol.Required("type"): "vacuum_scheduler/mark_current_step_done",
-            vol.Optional("scheduler_id"): str,
-            vol.Required("run_id"): str,
-            vol.Required("step_id"): str,
-        }
+    register("remove_pending_step", step, VacuumScheduler.async_remove_pending_step)
+    register(
+        "skip_current_step",
+        step,
+        lambda s, **ids: s.async_finish_current_step(**ids, status="skipped"),
     )
-    @websocket_api.async_response
-    async def ws_mark_current_step_done(
-        hass: HomeAssistant,
-        connection: websocket_api.ActiveConnection,
-        msg: dict[str, Any],
-    ) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_finish_current_step(
-            msg["run_id"], msg["step_id"], "done"
-        )
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command(
-        {
-            vol.Required("type"): "vacuum_scheduler/send_home",
-            vol.Optional("scheduler_id"): str,
-            vol.Required("run_id"): str,
-        }
+    register(
+        "mark_current_step_done",
+        step,
+        lambda s, **ids: s.async_finish_current_step(**ids, status="done"),
     )
-    @websocket_api.async_response
-    async def ws_send_home(
-        hass: HomeAssistant,
-        connection: websocket_api.ActiveConnection,
-        msg: dict[str, Any],
-    ) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_send_home(msg["run_id"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/pause_run", vol.Optional("scheduler_id"): str, vol.Required("run_id"): str})
-    @websocket_api.async_response
-    async def ws_pause_run(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_pause_active_run(msg["run_id"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/resume_run", vol.Optional("scheduler_id"): str, vol.Required("run_id"): str})
-    @websocket_api.async_response
-    async def ws_resume_run(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_resume_active_run(msg["run_id"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/cancel_run", vol.Optional("scheduler_id"): str, vol.Required("run_id"): str})
-    @websocket_api.async_response
-    async def ws_cancel_run(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-        scheduler = _get_scheduler(
-            hass,
-            _get_scheduler_payload(msg),
-            require_unique=True,
-        )
-        await scheduler.async_cancel_active_run(msg["run_id"])
-        connection.send_result(msg["id"], scheduler.serialize_state())
-
-    websocket_api.async_register_command(hass, ws_list)
-    websocket_api.async_register_command(hass, ws_get_state)
-    websocket_api.async_register_command(hass, ws_update_global)
-    websocket_api.async_register_command(hass, ws_update_room)
-    websocket_api.async_register_command(hass, ws_clean_due)
-    websocket_api.async_register_command(hass, ws_clean_rooms)
-    websocket_api.async_register_command(hass, ws_dismiss_today)
-    websocket_api.async_register_command(hass, ws_mark_room_clean)
-    websocket_api.async_register_command(hass, ws_skip_rooms_today)
-    websocket_api.async_register_command(hass, ws_debug_apply_room_config)
-    websocket_api.async_register_command(hass, ws_preview_plan)
-    websocket_api.async_register_command(hass, ws_start_plan)
-    websocket_api.async_register_command(hass, ws_append_steps)
-    websocket_api.async_register_command(hass, ws_reorder_pending_steps)
-    websocket_api.async_register_command(hass, ws_remove_pending_step)
-    websocket_api.async_register_command(hass, ws_skip_current_step)
-    websocket_api.async_register_command(hass, ws_mark_current_step_done)
-    websocket_api.async_register_command(hass, ws_send_home)
-    websocket_api.async_register_command(hass, ws_pause_run)
-    websocket_api.async_register_command(hass, ws_resume_run)
-    websocket_api.async_register_command(hass, ws_cancel_run)
+    register("send_home", run, VacuumScheduler.async_send_home)
+    register("pause_run", run, VacuumScheduler.async_pause_active_run)
+    register("resume_run", run, VacuumScheduler.async_resume_active_run)
+    register("cancel_run", run, VacuumScheduler.async_cancel_active_run)

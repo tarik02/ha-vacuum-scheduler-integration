@@ -1,6 +1,6 @@
 # Layout Testing
 
-These workflows use built Storybook from `dist-storybook/`. They do not start a local server; Playwright serves files through route interception.
+These workflows use built Storybook from `dist-storybook/`. Playwright serves files through route interception without a local server.
 
 ## When to Build
 
@@ -14,16 +14,17 @@ If `dist-storybook/` is already current, skip this.
 
 ## Visual Checks
 
-Run all Storybook visual snapshots:
+Run the mobile interaction and layout checks against the built Storybook.
 
 ```sh
+pnpm exec playwright install --only-shell chromium
 pnpm ui:check
 ```
 
-Update snapshots after an intentional layout change:
+Generate the mobile screenshots used in PR previews.
 
 ```sh
-pnpm exec playwright test --update-snapshots
+node scripts/preview-screenshots.ts
 ```
 
 Render the HTML report:
@@ -87,5 +88,4 @@ Use the screenshot first for quick visual judgment. Use the layout snapshot when
 3. Dump the affected story at the target viewport.
 4. Inspect `screenshot.png`.
 5. Inspect `layout.json` if the issue is spacing, wrapping, clipping, or target identity.
-6. Update snapshots if the change is intended.
-7. Run `pnpm ui:check`.
+6. Run `pnpm ui:check`.

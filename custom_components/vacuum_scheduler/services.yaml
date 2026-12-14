@@ -45,12 +45,3 @@ update_room_config:
       required: true
       selector:
         object:
-debug_apply_room_config:
-  fields:
-    scheduler_id:
-      selector:
-        text:
-    room_id:
-      required: true
-      selector:
-        text:

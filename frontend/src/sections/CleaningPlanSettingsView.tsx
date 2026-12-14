@@ -1,19 +1,11 @@
 import { useTranslate } from '../i18n';
 import type { ReactNode } from 'react';
-import { useMemo, useState } from 'preact/hooks';
-import {
-  DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  closestCenter,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from '@dnd-kit/core';
+import { useState } from 'preact/hooks';
+import { SortableList } from '../components/SortableList';
+import type { DragEndEvent } from '@dnd-kit/core';
 import {
   SortableContext,
   arrayMove,
-  sortableKeyboardCoordinates,
   useSortable,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
@@ -54,11 +46,11 @@ const SortableSettingsRoomRow = ({ busy, position, room }: SortableSettingsRoomR
     useSortable({ disabled: busy, id: room.id });
 
   return (
-    <div
+    <li
       ref={setNodeRef}
       aria-label={`${room.name} · ${t('Room position')} ${position}`}
       className="ha-vacuum-scheduler-timeline-item ha-vacuum-scheduler-settings-order-row"
-      role="listitem"
+
       style={{ transform: CSS.Transform.toString(transform), transition }}
     >
       <button
@@ -75,7 +67,7 @@ const SortableSettingsRoomRow = ({ busy, position, room }: SortableSettingsRoomR
       <div className="ha-vacuum-scheduler-timeline-copy">
         <strong>{room.name}</strong>
       </div>
-    </div>
+    </li>
   );
 };
 
@@ -91,16 +83,9 @@ const CleaningPlanSettingsView = ({
   const loading = useVacuumSchedulerCardStoreSelector((state) => state.loading);
   const [tab, setTab] = useState<SettingsTab>(initialTab);
   const [reorderingRooms, setReorderingRooms] = useState(false);
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  );
   const rooms = schedulerState?.rooms ?? [];
   const roomOrder = schedulerState?.room_order ?? [];
-  const orderedRooms = useMemo(
-    () => orderVacuumSchedulerRooms(rooms, roomOrder),
-    [roomOrder, rooms],
-  );
+  const orderedRooms = orderVacuumSchedulerRooms(rooms, roomOrder);
   const orderedRoomIds = orderedRooms.map((room) => room.id);
 
   if (reorderingRooms) {
@@ -115,9 +100,7 @@ const CleaningPlanSettingsView = ({
               <strong>{t('No rooms configured')}</strong>
             </div>
           ) : (
-            <DndContext
-              collisionDetection={closestCenter}
-              sensors={sensors}
+            <SortableList
               onDragEnd={(event: DragEndEvent) => {
                 if (loading || !event.over || event.active.id === event.over.id) {
                   return;
@@ -130,10 +113,9 @@ const CleaningPlanSettingsView = ({
               }}
             >
               <SortableContext items={orderedRoomIds} strategy={verticalListSortingStrategy}>
-                <div
+                <ul
                   aria-label={t('Room display order')}
                   className="ha-vacuum-scheduler-timeline-list"
-                  role="list"
                 >
                   {orderedRooms.map((room, index) => (
                     <SortableSettingsRoomRow
@@ -143,9 +125,9 @@ const CleaningPlanSettingsView = ({
                       room={room}
                     />
                   ))}
-                </div>
+                </ul>
               </SortableContext>
-            </DndContext>
+            </SortableList>
           )}
         </div>
         <div className="ha-vacuum-scheduler-footer-actions ha-vacuum-scheduler-flow-actions">
@@ -220,7 +202,6 @@ const CleaningPlanSettingsView = ({
                 orderedRooms.map((room) => (
                   <RoomCard
                     key={room.id}
-                    kind="settings"
                     onMarkRoomClean={() => void actions.markRoomClean(room)}
                     loading={loading}
                     room={room}
@@ -253,7 +234,7 @@ const CleaningPlanSettingsView = ({
             </div>
             <MopStrategySection showHeading={false} />
             {schedulerState?.favorites?.map((item) => (
-              <div key={item.name} className="ha-vacuum-scheduler-preference-row">
+              <div key={item.id} className="ha-vacuum-scheduler-preference-row">
                 <div>
                   <strong>{item.name}</strong>
                   <span>{t('Shared favorite')}</span>

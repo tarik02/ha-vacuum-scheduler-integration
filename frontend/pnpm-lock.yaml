@@ -218,16 +218,13 @@ importers:
       use-sync-external-store:
         specifier: ^1.7.0
         version: 1.7.0(@preact/compat@18.3.2(preact@11.3.0))
+      valibot:
+        specifier: ^1.6.0
+        version: 1.6.0(typescript@7.0.2)
       vite-plus:
         specifier: ^1.10.0
         version: 1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jsdom@31.2.0)(playwright@1.66.0)(typescript@7.0.2)
     devDependencies:
-      '@optique/core':
-        specifier: ^1.4.0
-        version: 1.4.0
-      '@optique/run':
-        specifier: ^1.4.0
-        version: 1.4.0
       '@playwright/test':
         specifier: ^1.66.0
         version: 1.66.0
@@ -252,9 +249,6 @@ importers:
       '@types/use-sync-external-store':
         specifier: ^1.7.0
         version: 1.7.0
-      home-assistant-js-websocket:
-        specifier: ^9.10.0
-        version: 9.10.0
       jsdom:
         specifier: ^31.2.0
         version: 31.2.0
@@ -276,9 +270,6 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.2.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2))
-      ws:
-        specifier: ^8.23.2
-        version: 8.23.2
 
 packages:
 
@@ -587,14 +578,6 @@ packages:
     peerDependencies:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
-
-  '@optique/core@1.4.0':
-    resolution: {integrity: sha512-ERjwixdopjgnHDX/E+nC/549QXWjWr7hnerw0v9+jdtYZBE9wq7uiPraE82ZDa0jLFECxO9umPz2wwaPG09z/g==}
-    engines: {bun: '>=1.2.0', deno: '>=2.3.0', node: '>=20.0.0'}
-
-  '@optique/run@1.4.0':
-    resolution: {integrity: sha512-jJzUP2B4meOVwpqAuWTskHiul/9gq2nhkWcltmOxJWJAaAvezXSLMc1/4q34LvakedKgERbByJn1d0MYe/Ft4A==}
-    engines: {bun: '>=1.2.0', deno: '>=2.3.0', node: '>=20.0.0'}
 
   '@oxc-parser/binding-android-arm-eabi@0.155.0':
     resolution: {integrity: sha512-A6xv7hDtnTm+xlZ7utn6rRQpRMJHRhVr3gjRGqlx0RUX84mNk0pAsy6YN/wWhuOTkaZhRrrzaLxf0NfbH77j2w==}
@@ -2193,6 +2176,14 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
+    peerDependencies:
+      typescript: '>=5'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   vite-plus@1.10.0:
     resolution: {integrity: sha512-qJvGJOJLA+8dl7x0r9YPbMnLx8Np4AumgbEq+B/tth/ZcDQCkVevBoqsoqsboVn4f4aKCIKCDgjqptXKaxs5Pg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
@@ -2572,12 +2563,6 @@ snapshots:
       '@emnapi/runtime': 1.11.0
       '@tybys/wasm-util': 0.10.5
     optional: true
-
-  '@optique/core@1.4.0': {}
-
-  '@optique/run@1.4.0':
-    dependencies:
-      '@optique/core': 1.4.0
 
   '@oxc-parser/binding-android-arm-eabi@0.155.0':
     optional: true
@@ -3787,6 +3772,10 @@ snapshots:
   use-sync-external-store@1.7.0(@preact/compat@18.3.2(preact@11.3.0)):
     dependencies:
       react: '@preact/compat@18.3.2(preact@11.3.0)'
+
+  valibot@1.6.0(typescript@7.0.2):
+    optionalDependencies:
+      typescript: 7.0.2
 
   vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jsdom@31.2.0)(playwright@1.66.0)(typescript@7.0.2):
     dependencies:

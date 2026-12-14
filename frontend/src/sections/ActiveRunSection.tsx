@@ -1,17 +1,9 @@
 import { useTranslate } from '../i18n';
-import {
-  DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  closestCenter,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from '@dnd-kit/core';
+import { SortableList } from '../components/SortableList';
+import type { DragEndEvent } from '@dnd-kit/core';
 import {
   SortableContext,
   arrayMove,
-  sortableKeyboardCoordinates,
   useSortable,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
@@ -71,12 +63,12 @@ const SortableRunStepRow = ({
   const displayedStatus = current ? 'running' : step.status;
 
   return (
-    <div
+    <li
       ref={setNodeRef}
       aria-label={`${label}, ${t(runStepStatusLabel(displayedStatus))}`}
       className={`ha-vacuum-scheduler-timeline-item ha-vacuum-scheduler-queue-step${editable ? ' ha-vacuum-scheduler-queue-step-editable' : ''}${current ? ' ha-vacuum-scheduler-running' : ''}`}
       data-dragging={isDragging ? 'true' : undefined}
-      role="listitem"
+
       style={{ transform: CSS.Transform.toString(transform), transition }}
     >
       {editable ? (
@@ -140,7 +132,7 @@ const SortableRunStepRow = ({
           </span>
         )}
       </div>
-    </div>
+    </li>
   );
 };
 
@@ -150,62 +142,31 @@ const ActiveRunSection = ({ onAddRooms, onCancel }: ActiveRunSectionProps) => {
   const schedulerState = useVacuumSchedulerCardStoreSelector((state) => state.schedulerState);
   const loading = useVacuumSchedulerCardStoreSelector((state) => state.loading);
   const activeRun = schedulerState?.active_run ?? null;
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  );
   const steps = activeRun?.steps ?? [];
   const pendingStepIds = steps
     .filter((step) => step.status === 'pending')
     .map((step) => step.step_id);
   const completedCount = steps.filter((step) => step.status === 'done').length;
   const vacuumState = schedulerState?.vacuum_status?.state;
-  const homeRecoveryAvailable =
-    activeRun?.status === 'home_requested' &&
-    (vacuumState === 'paused' || vacuumState === 'error' || vacuumState === 'errored');
-  const runMutationPending =
-    activeRun?.status === 'pause_requested' ||
-    activeRun?.status === 'resume_requested' ||
-    (activeRun?.status === 'home_requested' && !homeRecoveryAvailable) ||
-    activeRun?.status === 'cancel_requested';
+  const allowed = activeRun?.available_actions ?? [];
+  const canResume = allowed.includes('resume');
+  const runMutationPending = !canResume && !allowed.includes('pause');
+  const homeRecoveryAvailable = activeRun?.status === 'home_requested' && allowed.includes('home');
   const waitingForCharge = activeRun?.status === 'waiting_for_charge';
-  const canResume =
-    !waitingForCharge &&
-    (homeRecoveryAvailable ||
-      activeRun?.status === 'paused' ||
-      activeRun?.status === 'paused_at_home' ||
-      vacuumState === 'paused' ||
-      vacuumState === 'error' ||
-      vacuumState === 'errored');
-  const returningHome = activeRun?.status === 'home_requested' && !homeRecoveryAvailable;
-  const homeActionUnavailable =
-    returningHome ||
-    activeRun?.status === 'paused_at_home' ||
-    (waitingForCharge && (vacuumState === 'docked' || vacuumState === 'charging'));
-  const runControlLabel =
-    activeRun?.status === 'pause_requested'
-      ? 'Pausing'
-      : activeRun?.status === 'resume_requested'
-        ? 'Resuming'
-        : returningHome
-          ? 'Returning'
-          : activeRun?.status === 'cancel_requested'
-            ? 'Cancelling'
-            : canResume
-              ? 'Resume'
-              : 'Pause';
-  const runControlIcon =
-    activeRun?.status === 'pause_requested'
-      ? 'mdi:pause-circle-outline'
-      : activeRun?.status === 'resume_requested'
-        ? 'mdi:play-circle-outline'
-        : returningHome
-          ? 'mdi:home-clock'
-          : activeRun?.status === 'cancel_requested'
-            ? 'mdi:stop-circle-outline'
-            : canResume
-              ? 'mdi:play'
-              : 'mdi:pause';
+  const runControlLabel = canResume
+    ? 'Resume'
+    : !runMutationPending
+      ? 'Pause'
+      : activeRun?.status === 'pause_requested'
+        ? 'Pausing'
+        : activeRun?.status === 'resume_requested'
+          ? 'Resuming'
+          : 'Returning';
+  const runControlIcon = canResume
+    ? 'mdi:play'
+    : runControlLabel === 'Returning'
+      ? 'mdi:home-clock'
+      : 'mdi:pause';
 
   if (!activeRun) return null;
   const current = steps.find((step) => step.step_id === activeRun.current_step_id);
@@ -217,7 +178,7 @@ const ActiveRunSection = ({ onAddRooms, onCancel }: ActiveRunSectionProps) => {
 
   return (
     <section data-layout-id="current-run">
-      <div className="ha-vacuum-scheduler-progress" role="status">
+      <output className="ha-vacuum-scheduler-progress">
         {waitingForCharge && <p>{retryMessage}</p>}
         {[current, next].map(
           (step) =>
@@ -232,7 +193,7 @@ const ActiveRunSection = ({ onAddRooms, onCancel }: ActiveRunSectionProps) => {
         )}
         <progress value={completedCount} max={Math.max(1, steps.length)} />
         <p>{t('{done}/{total} steps done', { done: completedCount, total: steps.length })}</p>
-      </div>
+      </output>
       <details className="ha-vacuum-scheduler-queue">
         <summary>{t('Edit queue')}</summary>
         <div className="ha-vacuum-scheduler-section-head-actions">
@@ -246,9 +207,7 @@ const ActiveRunSection = ({ onAddRooms, onCancel }: ActiveRunSectionProps) => {
             {t('Add rooms')}
           </button>
         </div>
-        <DndContext
-          collisionDetection={closestCenter}
-          sensors={sensors}
+        <SortableList
           onDragEnd={(event: DragEndEvent) => {
             if (runMutationPending || !event.over || event.active.id === event.over.id) {
               return;
@@ -261,10 +220,9 @@ const ActiveRunSection = ({ onAddRooms, onCancel }: ActiveRunSectionProps) => {
           }}
         >
           <SortableContext items={pendingStepIds} strategy={verticalListSortingStrategy}>
-            <div
+            <ul
               aria-label={t('Active cleaning queue')}
               className="ha-vacuum-scheduler-timeline-list"
-              role="list"
             >
               {steps.map((step, index) => (
                 <SortableRunStepRow
@@ -278,15 +236,15 @@ const ActiveRunSection = ({ onAddRooms, onCancel }: ActiveRunSectionProps) => {
                   onSkip={() => void actions.skipCurrentStep(step.step_id)}
                 />
               ))}
-            </div>
+            </ul>
           </SortableContext>
-        </DndContext>
+        </SortableList>
       </details>
       <div className="ha-vacuum-scheduler-footer-actions ha-vacuum-scheduler-flow-actions ha-vacuum-scheduler-run-actions">
         <button
           aria-haspopup="dialog"
           className="ha-vacuum-scheduler-action-button ha-vacuum-scheduler-danger-action"
-          disabled={loading || runMutationPending}
+          disabled={loading || !allowed.includes('cancel')}
           type="button"
           onClick={onCancel}
         >
@@ -295,7 +253,7 @@ const ActiveRunSection = ({ onAddRooms, onCancel }: ActiveRunSectionProps) => {
         </button>
         <button
           className="ha-vacuum-scheduler-action-button"
-          disabled={loading || runMutationPending || homeActionUnavailable}
+          disabled={loading || !allowed.includes('home')}
           type="button"
           onClick={() => void actions.sendVacuumHome()}
         >

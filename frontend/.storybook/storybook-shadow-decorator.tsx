@@ -1,9 +1,9 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { StoryContext } from 'storybook/preview-api';
+import type { Decorator } from '@storybook/preact-vite';
+import type { ReactNode } from 'react';
 import cardStyles from '../src/styles.css?raw';
 import storyShellStyles from '../stories/support/story-shell.css?raw';
-import uxCompositionStyles from '../stories/support/ux-compositions.css?raw';
 
 const shadowScopeClass = 'story-scope';
 
@@ -21,15 +21,14 @@ const shadowStyles = `${storyShellStyles
     /\[data-story-hide-header='true'\]\s*\[data-story-shell\]/g,
     `[data-story-hide-header='true'][data-story-shell]`,
   )}
-${cardStyles}
-${uxCompositionStyles}`;
+${cardStyles}`;
 
 interface StoryShadowHostProps {
-  context: StoryContext<unknown>;
-  children: JSX.Element;
+  context: { globals: Record<string, unknown> };
+  children: ReactNode;
 }
 
-function readStoryTheme(context: StoryContext<unknown>): 'dark' | 'light' {
+function readStoryTheme(context: { globals: Record<string, unknown> }): 'dark' | 'light' {
   return context.globals?.theme === 'dark' ? 'dark' : 'light';
 }
 
@@ -77,8 +76,6 @@ const StoryShadowHost = ({ context, children }: StoryShadowHostProps) => {
   return <div ref={hostRef}>{portalHost ? createPortal(children, portalHost) : null}</div>;
 };
 
-export const withVacuumStoryDecorator: DecoratorFunction = (Story, context) => (
-  <StoryShadowHost context={context}>
-    <Story />
-  </StoryShadowHost>
+export const withVacuumStoryDecorator: Decorator = (Story, context) => (
+  <StoryShadowHost context={context}>{Story() as ReactNode}</StoryShadowHost>
 );

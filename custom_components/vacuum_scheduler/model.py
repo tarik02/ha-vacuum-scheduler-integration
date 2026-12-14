@@ -3,6 +3,8 @@ from __future__ import annotations
 from datetime import date, datetime, time, timedelta
 from typing import Any
 
+import voluptuous as vol
+
 from .const import (
     CLEANING_MODES,
     CONF_ENABLED,
@@ -24,6 +26,7 @@ from .const import (
     MOP_AFTER_VACUUM_STRATEGIES,
     WEEKDAYS,
 )
+from .errors import SchedulerError
 
 VALETUDO_MODE_PRESETS = {"vacuum": "vacuum", "mop": "mop"}
 
@@ -41,6 +44,32 @@ VALETUDO_WATER_PRESETS = {
     4: "high",
     5: "max",
 }
+
+
+ROOM_PATCH = vol.Schema(
+    {
+        vol.Optional("name"): vol.All(str, str.strip, vol.Length(min=1)),
+        vol.Optional("enabled"): bool,
+        vol.Optional("frequency_days"): vol.All(int, vol.Range(min=1, max=3650)),
+        vol.Optional("cleaning_mode"): vol.In(CLEANING_MODES),
+        vol.Optional("repeats"): vol.All(int, vol.Range(min=1, max=4)),
+        vol.Optional("suction_level"): vol.All(int, vol.Range(min=0, max=3)),
+        vol.Optional("water_volume"): vol.All(int, vol.Range(min=1, max=5)),
+        vol.Optional("mop_passes"): vol.In([1, 2]),
+    }
+)
+
+GLOBAL_PATCH = vol.Schema(
+    {
+        vol.Optional(CONF_ENABLED): bool,
+        vol.Optional(CONF_MISSED_RUN_GRACE_MINUTES): vol.All(int, vol.Range(min=0)),
+        vol.Optional(CONF_MOP_AFTER_VACUUM_STRATEGY): vol.In(
+            MOP_AFTER_VACUUM_STRATEGIES
+        ),
+        vol.Optional(CONF_ROOM_ORDER): [str],
+        vol.Optional(CONF_SCHEDULE): [dict],
+    }
+)
 
 
 def default_room_config(room_id: str, name: str, segment_id: int) -> dict[str, Any]:
@@ -259,9 +288,7 @@ def schedule_datetime(day: date, schedule_item: dict[str, Any], tzinfo) -> datet
 
 def next_schedule_after(options: dict[str, Any], after: datetime) -> datetime | None:
     enabled_items = [
-        item
-        for item in options.get(CONF_SCHEDULE, [])
-        if item.get("enabled", True)
+        item for item in options.get(CONF_SCHEDULE, []) if item.get("enabled", True)
     ]
     if not options.get(CONF_ENABLED, False) or not enabled_items:
         return None
@@ -278,6 +305,7 @@ def next_schedule_after(options: dict[str, Any], after: datetime) -> datetime | 
                 candidates.append(candidate)
 
     return min(candidates) if candidates else None
+
 
 def compile_plan_steps(
     options: dict[str, Any], room_ids: list[str] | tuple[str, ...]
@@ -330,68 +358,65 @@ def compile_plan_steps(
     return immediate_steps + deferred_mop_steps
 
 
-def validate_plan_steps(
-    steps: list[dict[str, Any]] | tuple[dict[str, Any], ...],
-    rooms: dict[str, dict[str, Any]],
-) -> list[dict[str, Any]]:
-    normalized_steps: list[dict[str, Any]] = []
-    step_counts: dict[str, dict[str, int]] = {}
+def strict_integer(value: Any) -> int:
+    if type(value) is not int:
+        raise vol.Invalid("Expected an integer")
+    return value
 
+
+VACUUM_PLAN_STEP_SCHEMA = vol.Schema(
+    {
+        vol.Required("room_id"): str,
+        vol.Required("kind"): "vacuum",
+        vol.Required("iterations"): vol.All(strict_integer, vol.Range(min=1, max=4)),
+        vol.Required("suction_level"): vol.All(strict_integer, vol.Range(min=0, max=3)),
+    },
+    extra=vol.PREVENT_EXTRA,
+)
+MOP_PLAN_STEP_SCHEMA = vol.Schema(
+    {
+        vol.Required("room_id"): str,
+        vol.Required("kind"): "mop",
+        vol.Required("water_volume"): vol.All(strict_integer, vol.Range(min=1, max=5)),
+    },
+    extra=vol.PREVENT_EXTRA,
+)
+PLAN_STEP_SCHEMA = vol.Any(VACUUM_PLAN_STEP_SCHEMA, MOP_PLAN_STEP_SCHEMA)
+
+
+def plan_input(step: dict[str, Any]) -> dict[str, Any]:
+    keys = (
+        VACUUM_PLAN_STEP_SCHEMA.schema
+        if step["kind"] == "vacuum"
+        else MOP_PLAN_STEP_SCHEMA.schema
+    )
+    return {str(key): step[str(key)] for key in keys}
+
+
+def validate_plan_steps(
+    steps: list[dict[str, Any]] | tuple[dict[str, Any], ...], rooms: dict[str, Any]
+) -> list[dict[str, Any]]:
+    normalized = []
+    counts = {}
     for step in steps:
         if not isinstance(step, dict):
-            raise ValueError("Plan steps must be objects")
+            raise SchedulerError("invalid_plan", "Invalid plan step")
         room_id = step.get("room_id")
-        kind = step.get("kind")
         if not isinstance(room_id, str) or room_id not in rooms:
-            raise ValueError(f"Unknown room_id: {room_id}")
-        if kind == "vacuum":
-            if set(step) != {"room_id", "kind", "iterations", "suction_level"}:
-                raise ValueError("Vacuum steps require room_id, kind, iterations, and suction_level")
-            iterations = step["iterations"]
-            suction_level = step["suction_level"]
-            if (
-                not isinstance(iterations, int)
-                or isinstance(iterations, bool)
-                or not 1 <= iterations <= 4
-            ):
-                raise ValueError("Vacuum iterations must be between 1 and 4")
-            if (
-                not isinstance(suction_level, int)
-                or isinstance(suction_level, bool)
-                or not 0 <= suction_level <= 3
-            ):
-                raise ValueError("Vacuum suction_level must be between 0 and 3")
-            normalized_step = {
-                "room_id": room_id,
-                "kind": kind,
-                "iterations": iterations,
-                "suction_level": suction_level,
-            }
-        elif kind == "mop":
-            if set(step) != {"room_id", "kind", "water_volume"}:
-                raise ValueError("Mop steps require room_id, kind, and water_volume")
-            water_volume = step["water_volume"]
-            if (
-                not isinstance(water_volume, int)
-                or isinstance(water_volume, bool)
-                or not 1 <= water_volume <= 5
-            ):
-                raise ValueError("Mop water_volume must be between 1 and 5")
-            normalized_step = {
-                "room_id": room_id,
-                "kind": kind,
-                "water_volume": water_volume,
-            }
-        else:
-            raise ValueError("Plan step kind must be vacuum or mop")
-
-        room_counts = step_counts.setdefault(room_id, {"vacuum": 0, "mop": 0})
-        room_counts[kind] += 1
-        if room_counts["vacuum"] > 1 or room_counts["mop"] > 2:
-            raise ValueError("A run allows at most one vacuum and two mop steps per room")
-        normalized_steps.append(normalized_step)
-
-    return normalized_steps
+            raise SchedulerError("unknown_room", f"Unknown room_id: {room_id}")
+        try:
+            item = PLAN_STEP_SCHEMA(step)
+        except vol.Invalid as err:
+            raise SchedulerError("invalid_plan", "Invalid plan step") from err
+        key = (room_id, item["kind"])
+        counts[key] = counts.get(key, 0) + 1
+        if counts[key] > (1 if item["kind"] == "vacuum" else 2):
+            raise SchedulerError(
+                "step_limit",
+                "A run allows at most one vacuum and two mop steps per room",
+            )
+        normalized.append(item)
+    return normalized
 
 
 def build_step_payload(step: dict[str, Any]) -> dict[str, Any]:

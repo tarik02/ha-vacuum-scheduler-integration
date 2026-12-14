@@ -5,7 +5,8 @@
         "title": "Vacuum Scheduler",
         "data": {
           "name": "Name",
-          "vacuum_entity": "Vacuum entity"
+          "vacuum_entity": "Vacuum entity",
+          "mqtt_prefix": "Valetudo MQTT prefix"
         }
       }
     },

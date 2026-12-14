@@ -46,11 +46,7 @@ const ConfirmationDialog = ({
               </AlertDialog.Description>
             </div>
             <div className="ha-vacuum-scheduler-confirmation-actions">
-              <AlertDialog.Close
-                autoFocus
-                className="ha-vacuum-scheduler-action-button"
-                disabled={busy}
-              >
+              <AlertDialog.Close className="ha-vacuum-scheduler-action-button" disabled={busy}>
                 {cancelLabel}
               </AlertDialog.Close>
               <button

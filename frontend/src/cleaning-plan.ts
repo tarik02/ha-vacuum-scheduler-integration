@@ -1,8 +1,4 @@
-import type {
-  VacuumSchedulerPlanStep,
-  VacuumSchedulerRoom,
-  VacuumSchedulerState,
-} from './domain';
+import type { VacuumSchedulerPlanStep, VacuumSchedulerRoom, VacuumSchedulerState } from './domain';
 
 export function orderVacuumSchedulerRooms(
   rooms: readonly VacuumSchedulerRoom[],
@@ -18,6 +14,15 @@ export function orderVacuumSchedulerRooms(
     return [room];
   });
   return [...orderedRooms, ...rooms.filter((room) => roomsById.has(room.id))];
+}
+
+export function roomStep(
+  room: VacuumSchedulerRoom,
+  kind: VacuumSchedulerPlanStep['kind'],
+): VacuumSchedulerPlanStep {
+  return kind === 'mop'
+    ? { room_id: room.id, kind, water_volume: room.water_volume }
+    : { room_id: room.id, kind, iterations: room.repeats, suction_level: room.suction_level };
 }
 
 export function createVacuumSchedulerPlan(
@@ -49,25 +54,10 @@ export function createVacuumSchedulerPlan(
       room.cleaning_mode === 'mop' ||
       room.cleaning_mode === 'vacuum_mop' ||
       room.cleaning_mode === 'mop_after_vacuum';
-    const roomVacuumSteps: VacuumSchedulerPlanStep[] = vacuumsRoom
-      ? [
-          {
-            room_id: room.id,
-            kind: 'vacuum',
-            iterations: room.repeats,
-            suction_level: room.suction_level,
-          },
-        ]
+    if (vacuumsRoom) immediateSteps.push(roomStep(room, 'vacuum'));
+    const roomMopSteps = mopsRoom
+      ? Array.from({ length: room.mop_passes }, () => roomStep(room, 'mop'))
       : [];
-    const roomMopSteps: VacuumSchedulerPlanStep[] = mopsRoom
-      ? Array.from({ length: room.mop_passes }, (): VacuumSchedulerPlanStep => ({
-          room_id: room.id,
-          kind: 'mop',
-          water_volume: room.water_volume,
-        }))
-      : [];
-
-    immediateSteps.push(...roomVacuumSteps);
     if (
       state.mop_after_vacuum_strategy === 'after_all' &&
       (room.cleaning_mode === 'vacuum_mop' || room.cleaning_mode === 'mop_after_vacuum')
