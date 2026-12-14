@@ -1,3 +1,4 @@
+import { useTranslate } from '../i18n';
 import { vacuumStatusEntries } from '../vacuum-scheduler-card-view-helpers';
 import { useVacuumSchedulerCardStoreSelector } from '../state/vacuum-scheduler-store';
 
@@ -18,6 +19,7 @@ interface VacuumStatusSectionProps {
 }
 
 const VacuumStatusSection = ({ showHeading = true }: VacuumStatusSectionProps) => {
+  const t = useTranslate();
   const schedulerState = useVacuumSchedulerCardStoreSelector((state) => state.schedulerState);
   const entries = vacuumStatusEntries(schedulerState);
 
@@ -25,7 +27,7 @@ const VacuumStatusSection = ({ showHeading = true }: VacuumStatusSectionProps) =
     <section>
       {showHeading ? (
         <div className="ha-vacuum-scheduler-section-head">
-          <h3>Vacuum status</h3>
+          <h3>{t('Vacuum status')}</h3>
         </div>
       ) : null}
       <div className="ha-vacuum-scheduler-vacuum-status-grid">
@@ -33,9 +35,9 @@ const VacuumStatusSection = ({ showHeading = true }: VacuumStatusSectionProps) =
           <div key={label} className="ha-vacuum-scheduler-status-chip">
             <div className="ha-vacuum-scheduler-status-chip-label">
               <ha-icon icon={statusIcons[label] ?? 'mdi:circle-small'}></ha-icon>
-              <strong>{label}</strong>
+              <strong>{t(label)}</strong>
             </div>
-            <span>{value}</span>
+            <span>{t(value)}</span>
           </div>
         ))}
       </div>

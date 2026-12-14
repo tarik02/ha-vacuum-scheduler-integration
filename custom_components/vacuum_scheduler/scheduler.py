@@ -20,6 +20,7 @@ from .const import (
     BAD_STATES,
     BUSY_STATES,
     CONF_ENABLED,
+    CONF_FAVORITES,
     CONF_MISSED_RUN_GRACE_MINUTES,
     CONF_MOP_AFTER_VACUUM_STRATEGY,
     CONF_ROOM_ORDER,
@@ -501,6 +502,39 @@ class VacuumScheduler:
         return True
 
     async def async_update_global(self, data: dict[str, Any]) -> None:
+        if "save_favorite" in data or "delete_favorite" in data:
+            if len(data) != 1:
+                raise ValueError("Update one favorite at a time")
+            favorites = self.options[CONF_FAVORITES]
+            if "save_favorite" in data:
+                favorite = data["save_favorite"]
+                if not isinstance(favorite, dict):
+                    raise ValueError("Invalid favorite")
+                name = favorite.get("name")
+                steps = favorite.get("steps")
+                if not isinstance(name, str) or not 1 <= len(name.strip()) <= 60:
+                    raise ValueError("Invalid favorite name")
+                name = name.strip()
+                if any(item["name"].casefold() == name.casefold() for item in favorites):
+                    raise ValueError("Favorite already exists")
+                if not isinstance(steps, list) or not steps:
+                    raise ValueError("A favorite needs at least one step")
+                favorites.append(
+                    {
+                        "name": name,
+                        "steps": validate_plan_steps(steps, self.options[CONF_ROOMS]),
+                    }
+                )
+            else:
+                name = data["delete_favorite"]
+                if not isinstance(name, str) or not name.strip():
+                    raise ValueError("Invalid favorite name")
+                self.options[CONF_FAVORITES] = [
+                    item for item in favorites if item["name"] != name
+                ]
+            await self._save_options()
+            return
+
         if CONF_ENABLED in data:
             self.options[CONF_ENABLED] = bool(data[CONF_ENABLED])
         if CONF_MISSED_RUN_GRACE_MINUTES in data:
@@ -1353,6 +1387,7 @@ class VacuumScheduler:
             "missed_run_grace_minutes": self.options[CONF_MISSED_RUN_GRACE_MINUTES],
             "mop_after_vacuum_strategy": self.options[CONF_MOP_AFTER_VACUUM_STRATEGY],
             "room_order": list(room_order),
+            "favorites": deepcopy(self.options[CONF_FAVORITES]),
             "next_scheduled": self.next_scheduled,
             "last_schedule_run": self.last_schedule_run,
             "rooms": rooms,

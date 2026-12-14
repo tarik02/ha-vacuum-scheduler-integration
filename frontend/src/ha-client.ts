@@ -1,6 +1,8 @@
 import type { VacuumSchedulerState, VacuumSchedulerSummary } from './domain';
 
 export interface HomeAssistantWithConnection {
+  language?: string;
+  locale?: { language?: string };
   callService?: (
     domain: string,
     service: string,

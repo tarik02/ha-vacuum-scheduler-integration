@@ -1,3 +1,4 @@
+import { useTranslate } from '../i18n';
 import * as React from 'react';
 import { useCallback } from 'preact/hooks';
 
@@ -21,14 +22,15 @@ const MOP_STRATEGY_OPTIONS: ReadonlyArray<SelectOption<MopStrategy>> =
   MOP_AFTER_VACUUM_STRATEGY_OPTIONS;
 
 const MopStrategySelect = (props: Readonly<MopStrategySelectProps>) => {
+  const t = useTranslate();
   const { disabled, onChange, value } = props;
 
   return (
     <Select
       className="ha-vacuum-scheduler-strategy-field"
       disabled={disabled}
-      label="Execution"
-      options={MOP_STRATEGY_OPTIONS}
+      label={t('Execution')}
+      options={MOP_STRATEGY_OPTIONS.map((option) => ({ ...option, label: t(option.label) }))}
       value={value}
       onChange={onChange}
     />
@@ -40,6 +42,7 @@ interface MopStrategySectionProps {
 }
 
 const MopStrategySection = ({ showHeading = true }: MopStrategySectionProps) => {
+  const t = useTranslate();
   const { actions } = useVacuumSchedulerCardStore();
   const loading = useVacuumSchedulerCardStoreSelector((state) => state.loading);
   const strategy = useVacuumSchedulerCardStoreSelector(
@@ -57,7 +60,7 @@ const MopStrategySection = ({ showHeading = true }: MopStrategySectionProps) => 
     <section data-layout-id="mop-strategy-section">
       {showHeading ? (
         <div className="ha-vacuum-scheduler-section-head">
-          <h3>Preferences</h3>
+          <h3>{t('Preferences')}</h3>
         </div>
       ) : null}
       <MopStrategySelect disabled={loading} value={strategy} onChange={onChange} />

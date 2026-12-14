@@ -23,3 +23,6 @@ export const IssuesVisible: Story = createVacuumSchedulerCardStory('issues-visib
 export const DenseManyRooms: Story = createVacuumSchedulerCardStory('dense-many-rooms');
 export const Settings: Story = createVacuumSchedulerCardStory('settings');
 export const Combined: Story = createVacuumSchedulerCardStory('combined');
+
+export const Ukrainian: Story = createVacuumSchedulerCardStory('ukrainian');
+export const Charging: Story = createVacuumSchedulerCardStory('charging');

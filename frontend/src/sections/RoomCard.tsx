@@ -1,9 +1,8 @@
+import { useTranslate } from '../i18n';
 import type { VacuumSchedulerMopPassCount, VacuumSchedulerRoom } from '../domain';
 import Collapsible from '../components/Collapsible';
 import NumberStepper from '../components/NumberStepper';
-import SegmentedControl, {
-  type SegmentedControlOption,
-} from '../components/SegmentedControl';
+import SegmentedControl, { type SegmentedControlOption } from '../components/SegmentedControl';
 import Switch from '../components/Switch';
 import Tooltip from '../components/Tooltip';
 import {
@@ -60,17 +59,14 @@ interface CleaningRoomCardProps extends RoomCardBaseProps {
 
 interface SettingsRoomCardProps extends RoomCardBaseProps {
   readonly kind: 'settings';
+  readonly onMarkRoomClean: () => void;
 }
 
 type RoomCardProps = CleaningRoomCardProps | SettingsRoomCardProps;
 
 const RoomCard = (props: Readonly<RoomCardProps>) => {
-  const {
-    room,
-    loading = false,
-    onUpdateRoom,
-    onUpdateRoomValue,
-  } = props;
+  const t = useTranslate();
+  const { room, loading = false, onUpdateRoom, onUpdateRoomValue } = props;
   const expanded = props.kind === 'settings' || (props.expanded ?? false);
   const controlsDisabled = loading || (props.kind === 'cleaning' && !room.enabled);
 
@@ -94,7 +90,7 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
         <div className="ha-vacuum-scheduler-checkbox-row ha-vacuum-scheduler-room-title">
           {props.kind === 'cleaning' ? (
             <input
-              aria-label={`${room.name} selected`}
+              aria-label={`${room.name} · ${t('selected')}`}
               checked={props.selected ?? false}
               className="ha-vacuum-scheduler-room-checkbox"
               type="checkbox"
@@ -111,42 +107,42 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
               <button
                 className="ha-vacuum-scheduler-room-mini-action"
                 disabled={loading}
-                title="Mark clean"
+                title={t('Mark clean')}
                 type="button"
                 onClick={() => {
                   void props.onMarkRoomClean(room);
                 }}
               >
-                Mark clean
+                {t('Mark clean')}
               </button>
               <button
                 className={`ha-vacuum-scheduler-room-mini-action${props.skippedToday ? ' ha-vacuum-scheduler-selected' : ''}`}
                 disabled={loading}
-                title={props.skippedToday ? 'Undo skip today' : 'Skip today'}
+                title={props.skippedToday ? t('Undo skip today') : t('Skip today')}
                 type="button"
                 onClick={() => {
                   void props.onSkipRoomToday(room);
                 }}
               >
-                {props.skippedToday ? 'Skipped' : 'Skip today'}
+                {props.skippedToday ? t('Skipped') : t('Skip today')}
               </button>
             </>
           ) : null}
           {props.kind === 'settings' ? (
             <div className="ha-vacuum-scheduler-room-settings-meta">
               <span>
-                <small>Next</small>
-                <strong>{formatDate(room.next_clean)}</strong>
+                <small>{t('Next')}</small>
+                <strong>{t(formatDate(room.next_clean))}</strong>
               </span>
               <span>
-                <small>Last</small>
-                <strong>{formatDate(room.last_cleaned)}</strong>
+                <small>{t('Last')}</small>
+                <strong>{t(formatDate(room.last_cleaned))}</strong>
               </span>
             </div>
           ) : null}
           {props.kind === 'cleaning' ? (
             <Switch
-              ariaLabel={`${room.name} automatic schedule`}
+              ariaLabel={`${room.name} · ${t('automatic schedule')}`}
               checked={room.enabled}
               className="ha-vacuum-scheduler-room-enabled-switch"
               onChange={(checked) => {
@@ -155,9 +151,9 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
             />
           ) : null}
           {props.kind === 'cleaning' ? (
-            <Tooltip content={expanded ? 'Collapse room' : 'Expand room'}>
+            <Tooltip content={expanded ? t('Collapse room') : t('Expand room')}>
               <Collapsible.Trigger
-                aria-label={expanded ? 'Collapse room' : 'Expand room'}
+                aria-label={expanded ? t('Collapse room') : t('Expand room')}
                 className="ha-vacuum-scheduler-room-expand"
                 type="button"
               >
@@ -168,13 +164,15 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
         </div>
       </div>
 
-      <Collapsible.Panel className={`ha-vacuum-scheduler-room-controls${props.kind === 'cleaning' && !room.enabled ? ' ha-vacuum-scheduler-disabled' : ''}`}>
+      <Collapsible.Panel
+        className={`ha-vacuum-scheduler-room-controls${props.kind === 'cleaning' && !room.enabled ? ' ha-vacuum-scheduler-disabled' : ''}`}
+      >
         {props.kind === 'settings' ? (
           <div className="ha-vacuum-scheduler-compact-field ha-vacuum-scheduler-room-schedule-field">
-            <span className="ha-vacuum-scheduler-control-label">Automation</span>
+            <span className="ha-vacuum-scheduler-control-label">{t('Automation')}</span>
             <div className="ha-vacuum-scheduler-room-schedule-control">
               <Switch
-                ariaLabel={`${room.name} automatic schedule`}
+                ariaLabel={`${room.name} · ${t('automatic schedule')}`}
                 checked={room.enabled}
                 className="ha-vacuum-scheduler-room-enabled-switch"
                 disabled={loading}
@@ -182,35 +180,35 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
                   void onUpdateRoom(room, { enabled: checked });
                 }}
               />
-              <span className="ha-vacuum-scheduler-control-label">Every</span>
+              <span className="ha-vacuum-scheduler-control-label">{t('Every')}</span>
               <NumberStepper
-                ariaLabel={`${room.name} frequency days`}
+                ariaLabel={`${room.name} · ${t('frequency days')}`}
                 className="ha-vacuum-scheduler-frequency-stepper"
-                decrementLabel="Decrease days"
+                decrementLabel={t('Decrease days')}
                 disabled={loading}
-                incrementLabel="Increase days"
+                incrementLabel={t('Increase days')}
                 min={1}
                 value={room.frequency_days}
                 onChange={(value) => {
                   void onUpdateRoom(room, { frequency_days: value });
                 }}
               />
-              <span className="ha-vacuum-scheduler-control-label">days</span>
+              <span className="ha-vacuum-scheduler-control-label">{t('days')}</span>
             </div>
           </div>
         ) : (
           <>
             <div className="ha-vacuum-scheduler-compact-field ha-vacuum-scheduler-readonly-field">
-              <span className="ha-vacuum-scheduler-control-label">Next</span>
+              <span className="ha-vacuum-scheduler-control-label">{t('Next')}</span>
               <span className="ha-vacuum-scheduler-readonly-value">
-                {formatDate(room.next_clean)}
+                {t(formatDate(room.next_clean))}
               </span>
             </div>
 
             <div className="ha-vacuum-scheduler-compact-field ha-vacuum-scheduler-readonly-field">
-              <span className="ha-vacuum-scheduler-control-label">Last</span>
+              <span className="ha-vacuum-scheduler-control-label">{t('Last')}</span>
               <span className="ha-vacuum-scheduler-readonly-value">
-                {formatDate(room.last_cleaned)}
+                {t(formatDate(room.last_cleaned))}
               </span>
             </div>
           </>
@@ -218,34 +216,34 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
 
         {props.kind === 'cleaning' ? (
           <div className="ha-vacuum-scheduler-compact-field ha-vacuum-scheduler-frequency-field">
-            <span className="ha-vacuum-scheduler-control-label">Every</span>
+            <span className="ha-vacuum-scheduler-control-label">{t('Every')}</span>
             <div className="ha-vacuum-scheduler-field-control ha-vacuum-scheduler-frequency-control">
               <NumberStepper
-                ariaLabel={`${room.name} frequency days`}
+                ariaLabel={`${room.name} · ${t('frequency days')}`}
                 className="ha-vacuum-scheduler-frequency-stepper"
-                decrementLabel="Decrease days"
+                decrementLabel={t('Decrease days')}
                 disabled={controlsDisabled}
-                incrementLabel="Increase days"
+                incrementLabel={t('Increase days')}
                 min={1}
                 value={room.frequency_days}
                 onChange={(value) => {
                   void onUpdateRoom(room, { frequency_days: value });
                 }}
               />
-              <span className="ha-vacuum-scheduler-control-label">days</span>
+              <span className="ha-vacuum-scheduler-control-label">{t('days')}</span>
             </div>
           </div>
         ) : null}
 
         <div className="ha-vacuum-scheduler-compact-field ha-vacuum-scheduler-mode-field">
-          <span className="ha-vacuum-scheduler-control-label">Mode</span>
+          <span className="ha-vacuum-scheduler-control-label">{t('Mode')}</span>
           <SegmentedControl
             className="ha-vacuum-scheduler-mode-segments"
-            ariaLabel={`${room.name} cleaning mode`}
+            ariaLabel={`${room.name} · ${t('cleaning mode')}`}
             disabled={controlsDisabled}
             options={MODE_OPTIONS.map((option) => ({
               content: <ha-icon icon={option.icon}></ha-icon>,
-              title: option.label,
+              title: t(option.label),
               value: option.value,
             }))}
             value={room.cleaning_mode}
@@ -258,13 +256,13 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
         </div>
 
         <div className="ha-vacuum-scheduler-compact-field">
-          <span className="ha-vacuum-scheduler-control-label">Repeat</span>
+          <span className="ha-vacuum-scheduler-control-label">{t('Repeat')}</span>
           <SegmentedControl
-            ariaLabel={`${room.name} repeat count`}
+            ariaLabel={`${room.name} · ${t('repeat count')}`}
             disabled={controlsDisabled}
             options={REPEAT_OPTIONS.map((value) => ({
               content: value,
-              title: `${value} repeat${value === 1 ? '' : 's'}`,
+              title: `${t('Repeat')} ×${value}`,
               value: String(value),
             }))}
             value={String(room.repeats)}
@@ -275,9 +273,9 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
         </div>
 
         <div className="ha-vacuum-scheduler-compact-field">
-          <span className="ha-vacuum-scheduler-control-label">Suction</span>
+          <span className="ha-vacuum-scheduler-control-label">{t('Suction')}</span>
           <SegmentedControl
-            ariaLabel={`${room.name} suction level`}
+            ariaLabel={`${room.name} · ${t('suction level')}`}
             disabled={controlsDisabled}
             options={SUCTION_OPTIONS.map((option) => ({
               content: (
@@ -286,7 +284,7 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
                   <span>{option.value}</span>
                 </>
               ),
-              title: option.label,
+              title: t(option.label),
               value: String(option.value),
             }))}
             value={String(room.suction_level)}
@@ -297,9 +295,9 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
         </div>
 
         <div className="ha-vacuum-scheduler-compact-field">
-          <span className="ha-vacuum-scheduler-control-label">Water</span>
+          <span className="ha-vacuum-scheduler-control-label">{t('Water')}</span>
           <SegmentedControl
-            ariaLabel={`${room.name} water level`}
+            ariaLabel={`${room.name} · ${t('water level')}`}
             disabled={controlsDisabled}
             options={WATER_OPTIONS.map((option) => ({
               content: (
@@ -308,7 +306,7 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
                   <span>{option.value}</span>
                 </>
               ),
-              title: option.label,
+              title: t(option.label),
               value: String(option.value),
             }))}
             value={String(room.water_volume)}
@@ -320,11 +318,14 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
 
         {props.kind === 'settings' ? (
           <div className="ha-vacuum-scheduler-compact-field">
-            <span className="ha-vacuum-scheduler-control-label">Mop passes</span>
+            <span className="ha-vacuum-scheduler-control-label">{t('Mop passes')}</span>
             <SegmentedControl<MopPassValue>
-              ariaLabel={`${room.name} mop passes`}
+              ariaLabel={`${room.name} · ${t('mop passes')}`}
               disabled={loading || room.cleaning_mode === 'vacuum'}
-              options={MOP_PASS_OPTIONS}
+              options={MOP_PASS_OPTIONS.map((option) => ({
+                ...option,
+                title: option.title && t(option.title),
+              }))}
               value={MOP_PASS_VALUES[room.mop_passes]}
               onChange={(value) => {
                 if (!Array.isArray(value)) {
@@ -334,37 +335,49 @@ const RoomCard = (props: Readonly<RoomCardProps>) => {
             />
           </div>
         ) : null}
+        {props.kind === 'settings' && (
+          <button
+            className="ha-vacuum-scheduler-action-button"
+            type="button"
+            disabled={loading}
+            onClick={props.onMarkRoomClean}
+          >
+            {t('Mark as cleaned manually')}
+          </button>
+        )}
       </Collapsible.Panel>
       {props.kind === 'cleaning' && !expanded ? (
-        <div className={`ha-vacuum-scheduler-room-summary${!room.enabled ? ' ha-vacuum-scheduler-disabled' : ''}`}>
-          <span title="Next clean">
+        <div
+          className={`ha-vacuum-scheduler-room-summary${!room.enabled ? ' ha-vacuum-scheduler-disabled' : ''}`}
+        >
+          <span title={t('Next clean')}>
             <ha-icon icon="mdi:calendar-clock"></ha-icon>
-            <strong>Next</strong>
-            {formatDate(room.next_clean)}
+            <strong>{t('Next')}</strong>
+            {t(formatDate(room.next_clean))}
           </span>
-          <span title="Frequency">
+          <span title={t('Frequency')}>
             <ha-icon icon="mdi:calendar-sync"></ha-icon>
-            <strong>Every</strong>
+            <strong>{t('Every')}</strong>
             {room.frequency_days}d
           </span>
           <span title={modeOption(room.cleaning_mode).label}>
             <ha-icon icon={modeOption(room.cleaning_mode).icon}></ha-icon>
-            <strong>Mode</strong>
+            <strong>{t('Mode')}</strong>
             {modeShortLabel(room.cleaning_mode)}
           </span>
-          <span title="Repeats">
+          <span title={t('Repeats')}>
             <ha-icon icon="mdi:repeat"></ha-icon>
-            <strong>Repeat</strong>
+            <strong>{t('Repeat')}</strong>
             {room.repeats}
           </span>
-          <span title="Suction">
+          <span title={t('Suction')}>
             <ha-icon icon="mdi:fan"></ha-icon>
-            <strong>Suction</strong>
+            <strong>{t('Suction')}</strong>
             {room.suction_level}
           </span>
-          <span title="Water">
+          <span title={t('Water')}>
             <ha-icon icon="mdi:water"></ha-icon>
-            <strong>Water</strong>
+            <strong>{t('Water')}</strong>
             {room.water_volume}
           </span>
         </div>

@@ -5,7 +5,7 @@ from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, Mock, patch
 
 from custom_components.vacuum_scheduler import scheduler as sc
-from custom_components.vacuum_scheduler.model import default_room_config
+from custom_components.vacuum_scheduler.model import default_room_config, normalize_options
 
 
 class SchedulerTest(IsolatedAsyncioTestCase):
@@ -34,6 +34,26 @@ class SchedulerTest(IsolatedAsyncioTestCase):
         self.start = self.scheduler._send_step_start = AsyncMock()
         await self.scheduler.async_clean_rooms(["6"])
         self.run_id = self.scheduler.active_run["run_id"]
+
+    async def test_shared_favorites_preserve_steps_and_schedule(self):
+        plan = await self.scheduler.async_preview_plan(["6"])
+        favorite = {"name": "Спальня", "steps": plan}
+        self.scheduler.next_scheduled = "2026-12-13T10:00:00+00:00"
+        await self.scheduler.async_update_global({"save_favorite": favorite})
+        saved = self.hass.config_entries.async_update_entry.call_args.kwargs["options"]
+        self.assertEqual(normalize_options(saved)["favorites"], [favorite])
+        self.assertEqual(self.scheduler.next_scheduled, "2026-12-13T10:00:00+00:00")
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            await self.scheduler.async_update_global(
+                {"save_favorite": {**favorite, "name": " спальня "}}
+            )
+        with self.assertRaisesRegex(ValueError, "Unknown room"):
+            await self.scheduler.async_update_global(
+                {"save_favorite": {"name": "Other", "steps": [*plan, {"room_id": "missing"}]}}
+            )
+        await self.scheduler.async_update_global({"delete_favorite": "Спальня"})
+        self.assertEqual(self.scheduler.options["favorites"], [])
+        self.start.assert_awaited_once()
 
     async def observe(self, state, seconds=15):
         self.states["vacuum.robot"] = state

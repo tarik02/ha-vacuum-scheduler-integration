@@ -262,7 +262,11 @@ def _register_websocket(hass: HomeAssistant) -> None:
             _get_scheduler_payload(msg),
             require_unique=True,
         )
-        await scheduler.async_update_global(msg["config"])
+        try:
+            await scheduler.async_update_global(msg["config"])
+        except ValueError as err:
+            connection.send_error(msg["id"], "invalid_config", str(err))
+            return
         connection.send_result(msg["id"], scheduler.serialize_state())
 
     @websocket_api.websocket_command({vol.Required("type"): "vacuum_scheduler/update_room", vol.Optional("scheduler_id"): str, vol.Required("room_id"): str, vol.Required("config"): dict})

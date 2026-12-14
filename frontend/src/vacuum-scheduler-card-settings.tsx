@@ -1,3 +1,4 @@
+import { useTranslate } from './i18n';
 import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
 import {
   DndContext,
@@ -84,8 +85,7 @@ const collectSchedulerSummaries = (
       continue;
     }
 
-    const schedulerId =
-      typeof attributes.scheduler_id === 'string' ? attributes.scheduler_id : '';
+    const schedulerId = typeof attributes.scheduler_id === 'string' ? attributes.scheduler_id : '';
     const vacuumEntity =
       typeof attributes.vacuum_entity === 'string' ? attributes.vacuum_entity : '';
     if (!schedulerId || !vacuumEntity || summariesById.has(schedulerId)) {
@@ -125,6 +125,7 @@ export const compactVacuumSchedulerCardConfig = (
 };
 
 const SortableFeatureItem = ({ feature, onToggle }: SortableFeatureItemProps) => {
+  const t = useTranslate();
   const { attributes, listeners, setActivatorNodeRef, setNodeRef, transform, transition } =
     useSortable({ id: feature.id });
   const style = {
@@ -133,9 +134,14 @@ const SortableFeatureItem = ({ feature, onToggle }: SortableFeatureItemProps) =>
   };
 
   return (
-    <li ref={setNodeRef} style={style} className="ha-vacuum-scheduler-card-editor-feature" role="listitem">
+    <li
+      ref={setNodeRef}
+      style={style}
+      className="ha-vacuum-scheduler-card-editor-feature"
+      role="listitem"
+    >
       <button
-        aria-label={`Reorder ${FEATURE_LABELS[feature.id]}`}
+        aria-label={`${t('Reorder')} ${t(FEATURE_LABELS[feature.id])}`}
         className="ha-vacuum-scheduler-drag-handle ha-vacuum-scheduler-card-editor-feature-handle"
         ref={setActivatorNodeRef}
         type="button"
@@ -145,10 +151,12 @@ const SortableFeatureItem = ({ feature, onToggle }: SortableFeatureItemProps) =>
         <span aria-hidden="true" className="ha-vacuum-scheduler-card-editor-drag-bars"></span>
       </button>
 
-      <span className="ha-vacuum-scheduler-card-editor-feature-title">{FEATURE_LABELS[feature.id]}</span>
+      <span className="ha-vacuum-scheduler-card-editor-feature-title">
+        {t(FEATURE_LABELS[feature.id])}
+      </span>
 
       <Switch
-        ariaLabel={`${FEATURE_LABELS[feature.id]} enabled`}
+        ariaLabel={`${t(FEATURE_LABELS[feature.id])} · ${t('enabled')}`}
         checked={feature.visible}
         className="ha-vacuum-scheduler-card-editor-feature-switch"
         onChange={(checked) => onToggle(feature, checked)}
@@ -162,18 +170,21 @@ export const VacuumSchedulerCardSettings = ({
   hass,
   onConfigChanged,
 }: VacuumSchedulerCardSettingsProps) => {
+  const t = useTranslate();
   const normalizedConfig = useMemo(() => normalizeVacuumSchedulerCardConfig(config), [config]);
   const schedulerSummaries = useMemo(() => collectSchedulerSummaries(hass), [hass]);
   const schedulerOptions = useMemo<ReadonlyArray<SelectOption<string>>>(() => {
     const options: SelectOption<string>[] = [
       {
-        label: 'Auto-select',
+        label: t('Auto-select'),
         value: '',
       },
     ];
     options.push(
       ...schedulerSummaries.map((summary) => ({
-        label: summary.vacuum_entity ? `${summary.title} (${summary.vacuum_entity})` : summary.title,
+        label: summary.vacuum_entity
+          ? `${summary.title} (${summary.vacuum_entity})`
+          : summary.title,
         value: summary.scheduler_id,
       })),
     );
@@ -189,7 +200,7 @@ export const VacuumSchedulerCardSettings = ({
       });
     }
     return options;
-  }, [normalizedConfig.selected_scheduler_id, schedulerSummaries]);
+  }, [normalizedConfig.selected_scheduler_id, schedulerSummaries, t]);
   const [localFeatureLayout, setLocalFeatureLayout] = useState(
     normalizedConfig.feature_layout.map((feature) => ({ ...feature })),
   );
@@ -278,34 +289,30 @@ export const VacuumSchedulerCardSettings = ({
   return (
     <div className="ha-vacuum-scheduler-card-editor">
       <label className="ha-vacuum-scheduler-card-editor-field">
-        <span className="ha-vacuum-scheduler-ui-text-label">Title</span>
+        <span className="ha-vacuum-scheduler-ui-text-label">{t('Title')}</span>
         <TextInput
           onChange={handleTitleChange}
-          placeholder="Vacuum Scheduler"
+          placeholder={t('Vacuum Scheduler')}
           value={normalizedConfig.title ?? ''}
         />
       </label>
 
       <Select
         className="ha-vacuum-scheduler-card-editor-field"
-        label="Integration"
+        label={t('Integration')}
         onChange={handleSchedulerChange}
         options={schedulerOptions}
         value={normalizedConfig.selected_scheduler_id ?? ''}
       />
 
       <section className="ha-vacuum-scheduler-card-editor-features">
-        <h3>Features</h3>
-        <DndContext
-          sensors={sensors}
-          collisionDetection={closestCenter}
-          onDragEnd={handleDragEnd}
-        >
+        <h3>{t('Features')}</h3>
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
           <SortableContext items={featureIds} strategy={verticalListSortingStrategy}>
             <ul
               className="ha-vacuum-scheduler-card-editor-feature-list"
               role="list"
-              aria-label="Card feature layout"
+              aria-label={t('Card feature layout')}
             >
               {localFeatureLayout.map((feature) => (
                 <SortableFeatureItem

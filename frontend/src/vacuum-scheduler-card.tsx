@@ -1,3 +1,4 @@
+import { Language, cardLanguage } from './i18n';
 import { createRoot } from 'preact/compat/client';
 import {
   createHomeAssistantCardElement,
@@ -75,11 +76,15 @@ const BaseVacuumSchedulerCard = createHomeAssistantCardElement<VacuumSchedulerCa
     }
 
     element.__reactRoot.render(
-      <ha-card data-layout-id="card-shell">
-        <VacuumSchedulerCardStoreProvider store={element.__vacuumSchedulerStore!}>
-          <VacuumSchedulerCardContent config={element.__vacuumSchedulerCardConfig!} />
-        </VacuumSchedulerCardStoreProvider>
-      </ha-card>,
+      <Language.Provider
+        value={cardLanguage(props.hass as HomeAssistantWithConnection | undefined)}
+      >
+        <ha-card data-layout-id="card-shell">
+          <VacuumSchedulerCardStoreProvider store={element.__vacuumSchedulerStore!}>
+            <VacuumSchedulerCardContent config={element.__vacuumSchedulerCardConfig!} />
+          </VacuumSchedulerCardStoreProvider>
+        </ha-card>
+      </Language.Provider>,
     );
   },
 });

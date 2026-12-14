@@ -1,3 +1,4 @@
+import { useTranslate } from '../i18n';
 import type { FocusEvent } from 'react';
 import { useCallback, useEffect, useState } from 'preact/hooks';
 import {
@@ -35,11 +36,7 @@ interface SortableScheduleItemProps {
   busy: boolean;
   onToggleDay: (id: string, day: string) => void;
   onToggleEnabled: (id: string, checked: boolean) => void;
-  onTimeChange: (
-    id: string,
-    part: 'hour' | 'minute',
-    value: string,
-  ) => void;
+  onTimeChange: (id: string, part: 'hour' | 'minute', value: string) => void;
   onRemove: (id: string) => void;
   onFocusSelect: (event: FocusEvent<HTMLInputElement>) => void;
 }
@@ -53,6 +50,7 @@ const SortableScheduleItem = ({
   onRemove,
   onFocusSelect,
 }: SortableScheduleItemProps) => {
+  const t = useTranslate();
   const { attributes, listeners, setActivatorNodeRef, setNodeRef, transform, transition } =
     useSortable({ id: item.id });
   const selectedDays = scheduleItemDays(item);
@@ -79,7 +77,7 @@ const SortableScheduleItem = ({
       style={style}
       {...attributes}
       className="ha-vacuum-scheduler-schedule-item"
-      aria-label={`Reorder schedule ${item.id}`}
+      aria-label={`${t('Reorder schedule')} ${item.id}`}
       role="listitem"
     >
       <button
@@ -87,13 +85,13 @@ const SortableScheduleItem = ({
         ref={setActivatorNodeRef}
         {...listeners}
         type="button"
-        aria-label="Reorder schedule"
+        aria-label={t('Reorder schedule')}
       >
         <ha-icon icon="mdi:drag"></ha-icon>
       </button>
 
       <Switch
-        ariaLabel="Schedule enabled"
+        ariaLabel={t('Schedule enabled')}
         className="ha-vacuum-scheduler-schedule-enabled"
         disabled={busy}
         checked={item.enabled}
@@ -101,21 +99,25 @@ const SortableScheduleItem = ({
       />
 
       <SegmentedControl
-        ariaLabel="Schedule days"
+        ariaLabel={t('Schedule days')}
         className="ha-vacuum-scheduler-schedule-days"
         disabled={busy}
         multiple
         options={WEEKDAYS.map(([value, label]) => ({
-          content: label,
+          content: t(label),
           value,
         }))}
         value={selectedDays}
         onChange={onDaysChange}
       />
 
-      <div className="ha-vacuum-scheduler-schedule-time" role="group" aria-label="Schedule time">
+      <div
+        className="ha-vacuum-scheduler-schedule-time"
+        role="group"
+        aria-label={t('Schedule time')}
+      >
         <input
-          aria-label="Schedule hour"
+          aria-label={t('Schedule hour')}
           disabled={busy}
           inputMode="numeric"
           maxLength={2}
@@ -127,7 +129,7 @@ const SortableScheduleItem = ({
         />
         <span>:</span>
         <input
-          aria-label="Schedule minute"
+          aria-label={t('Schedule minute')}
           disabled={busy}
           inputMode="numeric"
           maxLength={2}
@@ -139,11 +141,11 @@ const SortableScheduleItem = ({
         />
       </div>
 
-      <Tooltip content="Remove schedule">
+      <Tooltip content={t('Remove schedule')}>
         <button
           className="ha-vacuum-scheduler-delete-btn"
           disabled={busy}
-          aria-label="Remove schedule"
+          aria-label={t('Remove schedule')}
           type="button"
           onClick={() => onRemove(item.id)}
         >
@@ -159,6 +161,7 @@ interface ScheduleSectionProps {
 }
 
 const ScheduleSection = ({ showHeading = true }: ScheduleSectionProps) => {
+  const t = useTranslate();
   const { actions } = useVacuumSchedulerCardStore();
   const items = useVacuumSchedulerCardStoreSelector(
     (state) => state.schedulerState?.schedule ?? [],
@@ -234,12 +237,12 @@ const ScheduleSection = ({ showHeading = true }: ScheduleSectionProps) => {
     <section data-layout-id="schedule-section">
       {showHeading ? (
         <div className="ha-vacuum-scheduler-section-head">
-          <h3>Schedule</h3>
-          <Tooltip content="Add schedule">
+          <h3>{t('Schedule')}</h3>
+          <Tooltip content={t('Add schedule')}>
             <button
               className="ha-vacuum-scheduler-add-btn"
               disabled={busy}
-              aria-label="Add schedule"
+              aria-label={t('Add schedule')}
               type="button"
               onClick={() => void actions.schedule.addSchedule()}
             >
@@ -253,7 +256,7 @@ const ScheduleSection = ({ showHeading = true }: ScheduleSectionProps) => {
         {localItems.length === 0 ? (
           <div className="ha-vacuum-scheduler-empty ha-vacuum-scheduler-section-empty">
             <ha-icon icon="mdi:calendar-plus"></ha-icon>
-            <strong>No schedule yet</strong>
+            <strong>{t('No schedule yet')}</strong>
           </div>
         ) : (
           <DndContext
@@ -265,7 +268,11 @@ const ScheduleSection = ({ showHeading = true }: ScheduleSectionProps) => {
               items={localItems.map((item) => item.id)}
               strategy={verticalListSortingStrategy}
             >
-              <ul className="ha-vacuum-scheduler-schedule-rows" role="list" aria-label="Schedule entries">
+              <ul
+                className="ha-vacuum-scheduler-schedule-rows"
+                role="list"
+                aria-label={t('Schedule entries')}
+              >
                 {localItems.map((item) => (
                   <SortableScheduleItem
                     key={item.id}

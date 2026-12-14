@@ -187,6 +187,9 @@ export class MockSchedulerBackend implements SchedulerBackend {
       { type: 'vacuum_scheduler/update_global', config },
       (state) => ({
         ...state,
+        favorites: config.save_favorite
+          ? [...(state.favorites ?? []), config.save_favorite]
+          : state.favorites?.filter((item) => item.name !== config.delete_favorite),
         ...(config.enabled === undefined ? {} : { enabled: config.enabled }),
         ...(config.mop_after_vacuum_strategy === undefined
           ? {}
@@ -195,12 +198,10 @@ export class MockSchedulerBackend implements SchedulerBackend {
         ...(config.schedule === undefined
           ? {}
           : {
-              schedule: config.schedule.map(
-                (item): VacuumSchedulerScheduleItem => ({
-                  ...item,
-                  days: [...item.days],
-                }),
-              ),
+              schedule: config.schedule.map((item): VacuumSchedulerScheduleItem => ({
+                ...item,
+                days: [...item.days],
+              })),
             }),
       }),
     );
@@ -235,16 +236,12 @@ export class MockSchedulerBackend implements SchedulerBackend {
   }
 
   async dismissToday(_schedulerId: string): Promise<VacuumSchedulerState> {
-    return await this.applyAndNotify(
-      { type: 'vacuum_scheduler/dismiss_today' },
-      (state) => dismissToday(state),
+    return await this.applyAndNotify({ type: 'vacuum_scheduler/dismiss_today' }, (state) =>
+      dismissToday(state),
     );
   }
 
-  async previewPlan(
-    _schedulerId: string,
-    roomIds: string[],
-  ): Promise<VacuumSchedulerPlanStep[]> {
+  async previewPlan(_schedulerId: string, roomIds: string[]): Promise<VacuumSchedulerPlanStep[]> {
     await waitWithJitter(this.delayConfig.delayMs, this.delayConfig.jitterMs);
     const state = this.requireState();
     const snapshot = copySchedulerStateSnapshot(state);

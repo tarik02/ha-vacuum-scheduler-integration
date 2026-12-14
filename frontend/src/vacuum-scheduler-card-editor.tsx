@@ -1,3 +1,4 @@
+import { Language, cardLanguage } from './i18n';
 import { createRoot } from 'preact/compat/client';
 import {
   CARD_TYPE,
@@ -82,11 +83,13 @@ export class VacuumSchedulerCardEditorElement extends HTMLElement {
     }
 
     this.root.render(
-      <VacuumSchedulerCardSettings
-        config={this.config}
-        hass={this.hassValue}
-        onConfigChanged={this.handleConfigChanged}
-      />,
+      <Language.Provider value={cardLanguage(this.hassValue)}>
+        <VacuumSchedulerCardSettings
+          config={this.config}
+          hass={this.hassValue}
+          onConfigChanged={this.handleConfigChanged}
+        />
+      </Language.Provider>,
     );
   }
 }

@@ -1,3 +1,4 @@
+import { Language } from '../src/i18n';
 import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
 import VacuumSchedulerCardContent from '../src/sections/VacuumSchedulerCardContent';
 import {
@@ -35,8 +36,8 @@ const VacuumSchedulerCardVariant = ({ fixture }: VacuumSchedulerCardVariantProps
   const shellStyle = useMemo<StoryShellDimension>(() => {
     const width = `${Math.min(fixture.viewport.width, mode === 'combined' ? Math.floor(fixture.viewport.width / 2) : 500)}px`;
     return {
-      '--story-card-width': width,
-      '--story-settings-width': width,
+      '--story-card-width': `min(${width}, calc(100vw - 32px))`,
+      '--story-settings-width': `min(${width}, calc(100vw - 32px))`,
     };
   }, [fixture.viewport.width, mode]);
 
@@ -45,10 +46,7 @@ const VacuumSchedulerCardVariant = ({ fixture }: VacuumSchedulerCardVariantProps
   }, []);
 
   const settingsPanel = (
-    <VacuumSchedulerCardSettings
-      config={config}
-      onConfigChanged={handleSettingsConfigChange}
-    />
+    <VacuumSchedulerCardSettings config={config} onConfigChanged={handleSettingsConfigChange} />
   );
 
   const cardView = (
@@ -60,34 +58,48 @@ const VacuumSchedulerCardVariant = ({ fixture }: VacuumSchedulerCardVariantProps
   );
 
   return (
-    <section
-      className="ha-vacuum-scheduler-preview-stage"
-      data-story-shell
-      data-story-id={STORY_ID}
-      data-story-stage
-      data-story-hide-header={hideHeader ? 'true' : undefined}
-      data-variant-id={fixture.id}
-      style={shellStyle}
-    >
-      {mode === 'settings' ? (
-        <ha-card className="ha-vacuum-scheduler-story-shell ha-vacuum-scheduler-story-shell--settings" data-story-shell>
-          {settingsPanel}
-        </ha-card>
-      ) : mode === 'combined' ? (
-        <div className="ha-vacuum-scheduler-combined-stage">
-          <ha-card className="ha-vacuum-scheduler-story-shell ha-vacuum-scheduler-story-shell--settings" data-story-shell>
+    <Language.Provider value={fixture.language ?? 'en'}>
+      <section
+        className="ha-vacuum-scheduler-preview-stage"
+        data-story-shell
+        data-story-id={STORY_ID}
+        data-story-stage
+        data-story-hide-header={hideHeader ? 'true' : undefined}
+        data-variant-id={fixture.id}
+        style={shellStyle}
+      >
+        {mode === 'settings' ? (
+          <ha-card
+            className="ha-vacuum-scheduler-story-shell ha-vacuum-scheduler-story-shell--settings"
+            data-story-shell
+          >
             {settingsPanel}
           </ha-card>
-          <ha-card className="ha-vacuum-scheduler-story-shell ha-vacuum-scheduler-story-shell--card" data-story-shell>
+        ) : mode === 'combined' ? (
+          <div className="ha-vacuum-scheduler-combined-stage">
+            <ha-card
+              className="ha-vacuum-scheduler-story-shell ha-vacuum-scheduler-story-shell--settings"
+              data-story-shell
+            >
+              {settingsPanel}
+            </ha-card>
+            <ha-card
+              className="ha-vacuum-scheduler-story-shell ha-vacuum-scheduler-story-shell--card"
+              data-story-shell
+            >
+              {cardView}
+            </ha-card>
+          </div>
+        ) : (
+          <ha-card
+            className="ha-vacuum-scheduler-story-shell ha-vacuum-scheduler-story-shell--card"
+            data-story-shell
+          >
             {cardView}
           </ha-card>
-        </div>
-      ) : (
-        <ha-card className="ha-vacuum-scheduler-story-shell ha-vacuum-scheduler-story-shell--card" data-story-shell>
-          {cardView}
-        </ha-card>
-      )}
-    </section>
+        )}
+      </section>
+    </Language.Provider>
   );
 };
 

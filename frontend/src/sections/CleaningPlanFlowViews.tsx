@@ -1,3 +1,4 @@
+import { useTranslate } from '../i18n';
 import type { ReactNode } from 'react';
 import {
   DndContext,
@@ -39,31 +40,27 @@ interface SortableSelectedRoomRowProps {
   readonly room: VacuumSchedulerRoom;
 }
 
-const SortableSelectedRoomRow = ({
-  onRemove,
-  position,
-  room,
-}: SortableSelectedRoomRowProps) => {
+const SortableSelectedRoomRow = ({ onRemove, position, room }: SortableSelectedRoomRowProps) => {
+  const t = useTranslate();
   const { attributes, listeners, setActivatorNodeRef, setNodeRef, transform, transition } =
     useSortable({ id: room.id });
-  const cleaningLabel =
-    room.cleaning_mode === 'vacuum'
-      ? `Vacuum ×${room.repeats}`
-      : room.cleaning_mode === 'mop'
-        ? `${room.mop_passes} mop pass${room.mop_passes === 1 ? '' : 'es'}`
-        : `Vacuum + ${room.mop_passes} mop pass${room.mop_passes === 1 ? '' : 'es'}`;
-
+  const cleaningLabel = [
+    room.cleaning_mode !== 'mop' && `${t('Vacuum')} ×${room.repeats}`,
+    room.cleaning_mode !== 'vacuum' && `${t('Mop')} ×${room.mop_passes}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
   return (
     <div
       ref={setNodeRef}
-      aria-label={`${room.name}, cleaning position ${position}`}
+      aria-label={`${room.name} · ${t('Cleaning order')} ${position}`}
       className="ha-vacuum-scheduler-timeline-item ha-vacuum-scheduler-selected-room-row"
       role="listitem"
       style={{ transform: CSS.Transform.toString(transform), transition }}
     >
       <button
         ref={setActivatorNodeRef}
-        aria-label={`Reorder ${room.name}`}
+        aria-label={`${t('Reorder')} ${room.name}`}
         className="ha-vacuum-scheduler-drag-handle ha-vacuum-scheduler-sort-handle"
         type="button"
         {...attributes}
@@ -76,7 +73,7 @@ const SortableSelectedRoomRow = ({
         <span>{cleaningLabel}</span>
       </div>
       <button
-        aria-label={`Remove ${room.name} from cleaning order`}
+        aria-label={t('Remove {name} from cleaning order', { name: room.name })}
         className="ha-vacuum-scheduler-icon-button ha-vacuum-scheduler-touch-button"
         type="button"
         onClick={onRemove}
@@ -110,6 +107,7 @@ export const RoomPickerView = ({
   selectedRoomIds,
   title,
 }: RoomPickerViewProps) => {
+  const t = useTranslate();
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
@@ -139,7 +137,7 @@ export const RoomPickerView = ({
                 ])
               }
             >
-              Add all
+              {t('Add all')}
             </button>
           ) : selectedRooms.length > 0 ? (
             <button
@@ -148,7 +146,7 @@ export const RoomPickerView = ({
               type="button"
               onClick={() => onSelectedRoomIdsChange([])}
             >
-              Clear
+              {t('Clear')}
             </button>
           ) : undefined
         }
@@ -160,7 +158,7 @@ export const RoomPickerView = ({
         {selectedRooms.length > 0 ? (
           <section className="ha-vacuum-scheduler-picker-section">
             <div className="ha-vacuum-scheduler-section-head">
-              <h3>Cleaning order</h3>
+              <h3>{t('Cleaning order')}</h3>
             </div>
             <DndContext
               collisionDetection={closestCenter}
@@ -169,12 +167,8 @@ export const RoomPickerView = ({
                 if (!event.over || event.active.id === event.over.id) {
                   return;
                 }
-                const oldIndex = selectedRoomIds.findIndex(
-                  (roomId) => roomId === event.active.id,
-                );
-                const newIndex = selectedRoomIds.findIndex(
-                  (roomId) => roomId === event.over?.id,
-                );
+                const oldIndex = selectedRoomIds.findIndex((roomId) => roomId === event.active.id);
+                const newIndex = selectedRoomIds.findIndex((roomId) => roomId === event.over?.id);
                 if (oldIndex !== -1 && newIndex !== -1) {
                   onSelectedRoomIdsChange(arrayMove([...selectedRoomIds], oldIndex, newIndex));
                 }
@@ -182,7 +176,7 @@ export const RoomPickerView = ({
             >
               <SortableContext items={[...selectedRoomIds]} strategy={verticalListSortingStrategy}>
                 <div
-                  aria-label="Selected rooms in cleaning order"
+                  aria-label={t('Selected rooms in cleaning order')}
                   className="ha-vacuum-scheduler-timeline-list"
                   role="list"
                 >
@@ -206,7 +200,7 @@ export const RoomPickerView = ({
         {availableRooms.length > 0 ? (
           <section className="ha-vacuum-scheduler-picker-section">
             <div className="ha-vacuum-scheduler-section-head">
-              <h3>Available rooms</h3>
+              <h3>{t('Available rooms')}</h3>
             </div>
             <div className="ha-vacuum-scheduler-timeline-list">
               {availableRooms.map((room) => (
@@ -221,7 +215,7 @@ export const RoomPickerView = ({
                     ></ha-icon>
                     <div className="ha-vacuum-scheduler-timeline-copy">
                       <strong>{room.name}</strong>
-                      <span>{room.enabled ? 'Automated' : 'Automation off'}</span>
+                      <span>{room.enabled ? t('Automated') : t('Automation off')}</span>
                     </div>
                   </div>
                   <button
@@ -230,7 +224,7 @@ export const RoomPickerView = ({
                     onClick={() => onSelectedRoomIdsChange([...selectedRoomIds, room.id])}
                   >
                     <ha-icon icon="mdi:plus"></ha-icon>
-                    Add
+                    {t('Add')}
                   </button>
                 </div>
               ))}
@@ -245,7 +239,7 @@ export const RoomPickerView = ({
           type="button"
           onClick={onReview}
         >
-          Review plan
+          {t('Review plan')}
         </button>
       </div>
     </div>
@@ -271,10 +265,20 @@ const SortablePlanStepRow = ({
   passNumber,
   roomName,
 }: SortablePlanStepRowProps) => {
-  const { attributes, isDragging, listeners, setActivatorNodeRef, setNodeRef, transform, transition } =
-    useSortable({ id: entry.draftId });
+  const t = useTranslate();
+  const {
+    attributes,
+    isDragging,
+    listeners,
+    setActivatorNodeRef,
+    setNodeRef,
+    transform,
+    transition,
+  } = useSortable({ id: entry.draftId });
   const label =
-    entry.step.kind === 'mop' ? `${roomName} mop pass ${passNumber}` : `${roomName} vacuum`;
+    entry.step.kind === 'mop'
+      ? `${roomName} ${t('Mop pass')} ${passNumber}`
+      : `${roomName} ${t('Vacuum')}`;
 
   return (
     <div
@@ -287,7 +291,7 @@ const SortablePlanStepRow = ({
     >
       <button
         ref={setActivatorNodeRef}
-        aria-label={`Reorder ${label}`}
+        aria-label={`${t('Reorder')} ${label}`}
         className="ha-vacuum-scheduler-drag-handle ha-vacuum-scheduler-sort-handle"
         type="button"
         {...attributes}
@@ -302,7 +306,7 @@ const SortablePlanStepRow = ({
         ></ha-icon>
         <div className="ha-vacuum-scheduler-timeline-copy">
           <strong>{roomName}</strong>
-          <span>{cleaningStepSummary(entry.step, passNumber)}</span>
+          <span>{cleaningStepSummary(entry.step, passNumber, t)}</span>
         </div>
       </div>
       <div className="ha-vacuum-scheduler-timeline-side">
@@ -310,8 +314,8 @@ const SortablePlanStepRow = ({
           <button
             aria-label={
               entry.step.kind === 'vacuum'
-                ? `Add ${roomName} mop pass`
-                : `Add another ${roomName} mop pass`
+                ? t('Add mop pass for {name}', { name: roomName })
+                : t('Add another mop pass for {name}', { name: roomName })
             }
             className="ha-vacuum-scheduler-icon-button ha-vacuum-scheduler-touch-button"
             type="button"
@@ -321,7 +325,7 @@ const SortablePlanStepRow = ({
           </button>
         ) : null}
         <button
-          aria-label={`Edit ${label}`}
+          aria-label={`${t('Edit')} ${label}`}
           className="ha-vacuum-scheduler-icon-button ha-vacuum-scheduler-touch-button"
           type="button"
           onClick={onEdit}
@@ -329,7 +333,7 @@ const SortablePlanStepRow = ({
           <ha-icon icon="mdi:tune"></ha-icon>
         </button>
         <button
-          aria-label={`Remove ${label}`}
+          aria-label={`${t('Remove')} ${label}`}
           className="ha-vacuum-scheduler-icon-button ha-vacuum-scheduler-touch-button"
           type="button"
           onClick={onRemove}
@@ -372,6 +376,7 @@ export const PlanReviewView = ({
   submitLabel,
   title,
 }: PlanReviewViewProps) => {
+  const t = useTranslate();
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
@@ -386,7 +391,7 @@ export const PlanReviewView = ({
         {notice}
         {entries.length === 0 ? (
           <div className="ha-vacuum-scheduler-compact-empty">
-            Plan is empty. Add a room to continue.
+            {t('Plan is empty. Add a room to continue.')}
           </div>
         ) : (
           <DndContext
@@ -408,7 +413,11 @@ export const PlanReviewView = ({
               items={entries.map((entry) => entry.draftId)}
               strategy={verticalListSortingStrategy}
             >
-              <div aria-label="Cleaning steps" className="ha-vacuum-scheduler-timeline-list" role="list">
+              <div
+                aria-label={t('Cleaning steps')}
+                className="ha-vacuum-scheduler-timeline-list"
+                role="list"
+              >
                 {entries.map((entry, index) => {
                   const mopPassCount = entries.filter(
                     (candidate) =>
@@ -419,8 +428,7 @@ export const PlanReviewView = ({
                     <SortablePlanStepRow
                       key={entry.draftId}
                       canAddMopPass={
-                        mopPassCount < 2 &&
-                        (entry.step.kind === 'mop' || mopPassCount === 0)
+                        mopPassCount < 2 && (entry.step.kind === 'mop' || mopPassCount === 0)
                       }
                       entry={entry}
                       passNumber={
@@ -443,7 +451,7 @@ export const PlanReviewView = ({
       <div className="ha-vacuum-scheduler-footer-actions ha-vacuum-scheduler-flow-actions">
         <button className="ha-vacuum-scheduler-action-button" type="button" onClick={onAddRooms}>
           <ha-icon icon="mdi:plus"></ha-icon>
-          Add rooms
+          {t('Add rooms')}
         </button>
         <button
           className="ha-vacuum-scheduler-action-button ha-vacuum-scheduler-primary-action"
@@ -474,80 +482,86 @@ export const TaskSettingsView = ({
   onBack,
   onChange,
   roomName,
-}: TaskSettingsViewProps) => (
-  <div className="ha-vacuum-scheduler-view-frame">
-    <ViewHeader
-      onBack={onBack}
-      title={`${roomName} · ${draft.kind === 'vacuum' ? 'Vacuum' : 'Mop pass'}`}
-    />
-    <div className="ha-vacuum-scheduler-view-scroll">
-      {notice}
-      <div className="ha-vacuum-scheduler-plan-editor">
-        {draft.kind === 'vacuum' ? (
-          <>
+}: TaskSettingsViewProps) => {
+  const t = useTranslate();
+  return (
+    <div className="ha-vacuum-scheduler-view-frame">
+      <ViewHeader
+        onBack={onBack}
+        title={`${roomName} · ${draft.kind === 'vacuum' ? t('Vacuum') : t('Mop pass')}`}
+      />
+      <div className="ha-vacuum-scheduler-view-scroll">
+        {notice}
+        <div className="ha-vacuum-scheduler-plan-editor">
+          {draft.kind === 'vacuum' ? (
+            <>
+              <div className="ha-vacuum-scheduler-compact-field">
+                <span className="ha-vacuum-scheduler-control-label">{t('Repeat')}</span>
+                <SegmentedControl<string>
+                  ariaLabel={t('Vacuum repeat count')}
+                  className="ha-vacuum-scheduler-touch-segments"
+                  options={REPEAT_OPTIONS.map((value) => ({
+                    content: value,
+                    value: String(value),
+                  }))}
+                  value={String(draft.iterations)}
+                  onChange={(value) => {
+                    if (!Array.isArray(value)) {
+                      onChange({ ...draft, iterations: Number(value) });
+                    }
+                  }}
+                />
+              </div>
+              <div className="ha-vacuum-scheduler-compact-field">
+                <span className="ha-vacuum-scheduler-control-label">{t('Suction')}</span>
+                <SegmentedControl<string>
+                  ariaLabel={t('Vacuum suction')}
+                  className="ha-vacuum-scheduler-touch-segments"
+                  options={SUCTION_OPTIONS.map((option) => ({
+                    content: option.value,
+                    title: t(option.label),
+                    value: String(option.value),
+                  }))}
+                  value={String(draft.suction_level)}
+                  onChange={(value) => {
+                    if (!Array.isArray(value)) {
+                      onChange({ ...draft, suction_level: Number(value) });
+                    }
+                  }}
+                />
+              </div>
+            </>
+          ) : (
             <div className="ha-vacuum-scheduler-compact-field">
-              <span className="ha-vacuum-scheduler-control-label">Repeat</span>
+              <span className="ha-vacuum-scheduler-control-label">{t('Water')}</span>
               <SegmentedControl<string>
-                ariaLabel="Vacuum repeat count"
+                ariaLabel={t('Mop water')}
                 className="ha-vacuum-scheduler-touch-segments"
-                options={REPEAT_OPTIONS.map((value) => ({ content: value, value: String(value) }))}
-                value={String(draft.iterations)}
-                onChange={(value) => {
-                  if (!Array.isArray(value)) {
-                    onChange({ ...draft, iterations: Number(value) });
-                  }
-                }}
-              />
-            </div>
-            <div className="ha-vacuum-scheduler-compact-field">
-              <span className="ha-vacuum-scheduler-control-label">Suction</span>
-              <SegmentedControl<string>
-                ariaLabel="Vacuum suction"
-                className="ha-vacuum-scheduler-touch-segments"
-                options={SUCTION_OPTIONS.map((option) => ({
+                options={WATER_OPTIONS.map((option) => ({
                   content: option.value,
-                  title: option.label,
+                  title: t(option.label),
                   value: String(option.value),
                 }))}
-                value={String(draft.suction_level)}
+                value={String(draft.water_volume)}
                 onChange={(value) => {
                   if (!Array.isArray(value)) {
-                    onChange({ ...draft, suction_level: Number(value) });
+                    onChange({ ...draft, water_volume: Number(value) });
                   }
                 }}
               />
             </div>
-          </>
-        ) : (
-          <div className="ha-vacuum-scheduler-compact-field">
-            <span className="ha-vacuum-scheduler-control-label">Water</span>
-            <SegmentedControl<string>
-              ariaLabel="Mop water"
-              className="ha-vacuum-scheduler-touch-segments"
-              options={WATER_OPTIONS.map((option) => ({
-                content: option.value,
-                title: option.label,
-                value: String(option.value),
-              }))}
-              value={String(draft.water_volume)}
-              onChange={(value) => {
-                if (!Array.isArray(value)) {
-                  onChange({ ...draft, water_volume: Number(value) });
-                }
-              }}
-            />
-          </div>
-        )}
+          )}
+        </div>
+      </div>
+      <div className="ha-vacuum-scheduler-footer-actions ha-vacuum-scheduler-flow-actions">
+        <button
+          className="ha-vacuum-scheduler-action-button ha-vacuum-scheduler-primary-action"
+          type="button"
+          onClick={onApply}
+        >
+          {t('Apply')}
+        </button>
       </div>
     </div>
-    <div className="ha-vacuum-scheduler-footer-actions ha-vacuum-scheduler-flow-actions">
-      <button
-        className="ha-vacuum-scheduler-action-button ha-vacuum-scheduler-primary-action"
-        type="button"
-        onClick={onApply}
-      >
-        Apply
-      </button>
-    </div>
-  </div>
-);
+  );
+};

@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
+import { Language, useTranslate } from '../i18n';
+import QuickClean, { type QuickMode } from './QuickClean';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 
 import CardHeader from '../components/CardHeader';
@@ -10,7 +12,7 @@ import {
   type NormalizedVacuumSchedulerCardConfig,
 } from '../card-config';
 import { orderVacuumSchedulerRooms } from '../cleaning-plan';
-import type { VacuumSchedulerPlanStep, VacuumSchedulerRunSource } from '../domain';
+import type { VacuumSchedulerPlanStep, VacuumSchedulerActiveRun } from '../domain';
 import {
   useVacuumSchedulerCardStore,
   useVacuumSchedulerCardStoreSelector,
@@ -25,8 +27,8 @@ import {
 import CleaningPlanSettingsView from './CleaningPlanSettingsView';
 import VacuumStatusSection from './VacuumStatusSection';
 
-type PlanKind = 'append' | Exclude<VacuumSchedulerRunSource, 'scheduled'>;
-type RoomPickerIntent = PlanKind | 'plan-add';
+type PlanKind = 'append' | 'custom';
+type RoomPickerIntent = 'append' | 'plan-add';
 
 type CleaningPlanView =
   | { readonly kind: 'main' }
@@ -46,7 +48,36 @@ interface VacuumSchedulerCardContentProps {
   readonly previewSelectedRoomIds?: string[];
 }
 
+function visibleIssue(message?: string | null) {
+  const value = message?.trim();
+  return value && !['unknown', 'none', 'no error'].includes(value.toLowerCase())
+    ? value
+    : undefined;
+}
+
+function runLabel(run: VacuumSchedulerActiveRun) {
+  switch (run.status) {
+    case 'waiting_for_charge':
+      return 'Waiting for full charge';
+    case 'paused':
+    case 'paused_at_home':
+      return 'Paused';
+    case 'pause_requested':
+      return 'Pausing';
+    case 'home_requested':
+      return 'Returning home';
+    case 'resume_requested':
+      return 'Resuming';
+    case 'cancel_requested':
+      return 'Cancelling';
+    case 'running':
+      if (run.current_step_id) return 'Cleaning';
+      return run.steps.some((step) => step.status === 'pending') ? 'Preparing next' : 'Finishing';
+  }
+}
+
 const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps) => {
+  const t = useTranslate();
   const { actions } = useVacuumSchedulerCardStore();
   const storeConfig = useVacuumSchedulerCardStoreSelector((state) => state.config);
   const selectedSchedulerId = useVacuumSchedulerCardStoreSelector(
@@ -62,10 +93,12 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
   const cardRef = useRef<HTMLDivElement>(null);
   const draftIdRef = useRef(0);
   const [view, setView] = useState<CleaningPlanView>({ kind: 'main' });
-  const [planKind, setPlanKind] = useState<PlanKind>('due');
+  const [planKind, setPlanKind] = useState<PlanKind>('custom');
   const [planEntries, setPlanEntries] = useState<CleaningPlanDraftEntry[]>([]);
+  const language = useContext(Language);
+  const [mode, setMode] = useState<QuickMode>('default');
+  const [quickRooms, setQuickRooms] = useState<string[]>([]);
   const [selectedRoomIds, setSelectedRoomIds] = useState<string[]>([]);
-  const [mainCardMinHeight, setMainCardMinHeight] = useState<number | null>(null);
   const [cancelConfirmationOpen, setCancelConfirmationOpen] = useState(false);
   const [dismissedToday, setDismissedToday] = useState(false);
   const [dismissedError, setDismissedError] = useState<string | undefined>();
@@ -75,37 +108,15 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
     normalizedConfig.selected_scheduler_id ??
     'default';
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setView({ kind: 'main' });
-    setPlanKind('due');
+    setPlanKind('custom');
     setPlanEntries([]);
     setSelectedRoomIds([]);
-    setMainCardMinHeight(null);
     setCancelConfirmationOpen(false);
     setDismissedToday(false);
     setDismissedError(undefined);
   }, [schedulerKey]);
-
-  useEffect(() => {
-    if (!errorMessage && !schedulerState?.last_error && !schedulerState?.vacuum_status?.error) {
-      setDismissedError(undefined);
-    }
-  }, [errorMessage, schedulerState?.last_error, schedulerState?.vacuum_status?.error]);
-
-  useLayoutEffect(() => {
-    if (view.kind !== 'main') {
-      return;
-    }
-    const card = cardRef.current;
-    if (!card) {
-      return;
-    }
-    const measure = () => setMainCardMinHeight(card.getBoundingClientRect().height);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(card);
-    return () => observer.disconnect();
-  }, [view.kind]);
 
   const orderedRooms = orderVacuumSchedulerRooms(
     schedulerState?.rooms ?? [],
@@ -114,41 +125,19 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
   const dueIds = new Set(schedulerState?.due_room_ids ?? []);
   const dueRooms = orderedRooms.filter((room) => room.due || dueIds.has(room.id));
   const activeRun = schedulerState?.active_run ?? null;
-  const currentStep = activeRun?.steps.find((step) => step.step_id === activeRun.current_step_id);
-  const pendingCount = activeRun?.steps.filter((step) => step.status === 'pending').length ?? 0;
-  const batteryLabel = schedulerState?.vacuum_status?.battery_level
-    ? `${schedulerState.vacuum_status.battery_level}% battery`
-    : 'battery unknown';
-  const normalizedErrorMessage = errorMessage?.trim().toLowerCase();
-  const visibleErrorMessage =
-    normalizedErrorMessage &&
-    normalizedErrorMessage !== 'unknown' &&
-    normalizedErrorMessage !== 'none' &&
-    normalizedErrorMessage !== 'no error'
-      ? errorMessage
-      : undefined;
-  const rawVacuumError = schedulerState?.vacuum_status?.error;
-  const normalizedVacuumError = rawVacuumError?.trim().toLowerCase();
-  const visibleVacuumError =
-    normalizedVacuumError &&
-    normalizedVacuumError !== 'unknown' &&
-    normalizedVacuumError !== 'none' &&
-    normalizedVacuumError !== 'no error'
-      ? rawVacuumError
-      : undefined;
-  const rawSchedulerError = schedulerState?.last_error ?? undefined;
-  const normalizedSchedulerError = rawSchedulerError?.trim().toLowerCase();
-  const visibleSchedulerError =
-    normalizedSchedulerError &&
-    normalizedSchedulerError !== 'unknown' &&
-    normalizedSchedulerError !== 'none' &&
-    normalizedSchedulerError !== 'no error'
-      ? rawSchedulerError
-      : undefined;
-  const activeError = visibleVacuumError ?? visibleSchedulerError;
-  const visibleError = visibleErrorMessage ?? activeError;
-  const errorVisible = visibleError !== undefined && dismissedError !== visibleError;
   const waitingForCharge = activeRun?.status === 'waiting_for_charge';
+  const batteryLabel = schedulerState?.vacuum_status?.battery_level
+    ? `${schedulerState.vacuum_status.battery_level}%`
+    : t('battery unknown');
+  const vacuumError = visibleIssue(schedulerState?.vacuum_status?.error);
+  const retryingLowBattery = waitingForCharge && vacuumError?.toLowerCase() === 'low battery';
+  const activeError =
+    (retryingLowBattery ? undefined : vacuumError) ?? visibleIssue(schedulerState?.last_error);
+  const visibleError = visibleIssue(errorMessage) ?? activeError;
+  const errorVisible = visibleError !== undefined && dismissedError !== visibleError;
+  useEffect(() => {
+    if (!visibleError) setDismissedError(undefined);
+  }, [visibleError]);
   const paused = activeRun?.status === 'paused' || activeRun?.status === 'paused_at_home';
   const vacuumState = schedulerState?.vacuum_status?.state;
   const homeRecoveryAvailable =
@@ -165,57 +154,43 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
     vacuumState === 'paused' ||
     vacuumState === 'error' ||
     vacuumState === 'errored';
-  const statusLabel = waitingForCharge
-    ? 'Waiting for full charge'
-    : errorVisible
-      ? 'Needs attention'
-      : activeRun
-        ? paused
-          ? 'Paused'
-          : activeRun.status === 'pause_requested'
-            ? 'Pausing'
-            : activeRun.status === 'home_requested'
-              ? 'Returning home'
-              : activeRun.status === 'resume_requested'
-                ? 'Resuming'
-                : activeRun.status === 'cancel_requested'
-                  ? 'Cancelling'
-                  : currentStep
-                    ? 'Cleaning'
-                    : pendingCount > 0
-                      ? 'Preparing next'
-                      : 'Finishing'
-        : 'Ready';
-  const subtitle = activeRun
-    ? `${statusLabel}${currentStep ? ` in ${currentStep.room_name}` : ''} · ${batteryLabel}`
-    : undefined;
+  const statusLabel = errorVisible
+    ? 'Needs attention'
+    : activeRun
+      ? runLabel(activeRun)
+      : (vacuumState ?? 'Ready');
+  const subtitle = [t(statusLabel), batteryLabel].join(' · ');
   const nextCleanupLabel = schedulerState?.enabled
     ? schedulerState.next_scheduled
-      ? new Intl.DateTimeFormat(undefined, {
+      ? new Intl.DateTimeFormat(language, {
           day: 'numeric',
           hour: '2-digit',
           minute: '2-digit',
           month: 'short',
         }).format(new Date(schedulerState.next_scheduled))
-      : 'Not scheduled'
-    : 'Automation off';
+      : t('Not scheduled')
+    : t('Automation off');
   const scheduleSkippedToday = schedulerState?.dismissed_today || dismissedToday;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setCancelConfirmationOpen(false);
-  }, [activeRun?.run_id]);
+    setQuickRooms([]);
+    setMode('default');
+  }, [activeRun?.run_id, schedulerKey]);
   const notice: ReactNode = errorVisible ? (
     <InlineErrorNotice
       active={activeRun !== null}
       message={
         activeRun && activeError === visibleError
-          ? `${visibleError}. The queue remains unchanged.`
-          : visibleError
+          ? `${t(visibleError)}. ${t('The queue remains unchanged.')}`
+          : t(visibleError)
       }
       title={
-        activeRun && activeError === visibleError
-          ? 'Vacuum needs attention'
-          : 'Scheduler unavailable'
+        activeError === visibleError
+          ? t('Vacuum needs attention')
+          : schedulerState
+            ? t('Action failed')
+            : t('Scheduler unavailable')
       }
       onDismiss={() => {
         if (errorMessage) {
@@ -245,13 +220,6 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
       draftIdRef.current += 1;
       return { draftId: `plan-step-${draftIdRef.current}`, step };
     });
-
-  const beginRoomPicker = (kind: Exclude<PlanKind, 'append'>) => {
-    setPlanKind(kind);
-    setPlanEntries([]);
-    setSelectedRoomIds(kind === 'due' ? dueRooms.map((room) => room.id) : []);
-    setView({ intent: kind, kind: 'room-picker' });
-  };
 
   const reviewSelectedRooms = async (intent: RoomPickerIntent) => {
     const steps = await actions.previewPlan([...selectedRoomIds]);
@@ -318,7 +286,7 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
     if (view.kind === 'status') {
       return (
         <div className="ha-vacuum-scheduler-view-frame">
-          <ViewHeader onBack={() => setView({ kind: 'main' })} title="Vacuum status" />
+          <ViewHeader onBack={() => setView({ kind: 'main' })} title={t('Vacuum status')} />
           <div className="ha-vacuum-scheduler-view-scroll">
             {notice}
             <VacuumStatusSection showHeading={false} />
@@ -344,9 +312,7 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
       const excludedRoomIds =
         view.intent === 'plan-add'
           ? [...new Set([...currentPlanRoomIds, ...(planKind === 'append' ? activeRoomIds : [])])]
-          : view.intent === 'append'
-            ? activeRoomIds
-            : [];
+          : activeRoomIds;
       return (
         <RoomPickerView
           busy={loading}
@@ -354,15 +320,7 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
           notice={notice}
           rooms={orderedRooms}
           selectedRoomIds={selectedRoomIds}
-          title={
-            view.intent === 'append'
-              ? 'Add rooms to queue'
-              : view.intent === 'plan-add'
-                ? 'Add rooms to plan'
-                : view.intent === 'due'
-                  ? 'Clean due rooms'
-                  : 'Custom clean'
-          }
+          title={view.intent === 'append' ? t('Add rooms to queue') : t('Add rooms to plan')}
           onBack={() => {
             setSelectedRoomIds([]);
             setView(view.intent === 'plan-add' ? { kind: 'plan' } : { kind: 'main' });
@@ -400,20 +358,18 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
           entries={planEntries}
           notice={notice}
           rooms={orderedRooms}
-          submitLabel={planKind === 'append' ? 'Add to queue' : 'Start cleaning'}
-          title={
-            planKind === 'append'
-              ? 'Add to queue'
-              : planKind === 'due'
-                ? 'Due cleaning plan'
-                : 'Custom cleaning plan'
-          }
+          submitLabel={planKind === 'append' ? t('Add to queue') : t('Start cleaning')}
+          title={planKind === 'append' ? t('Add to queue') : t('Cleaning plan')}
           onAddMopPass={addMopPass}
           onAddRooms={() => {
             setSelectedRoomIds([]);
             setView({ intent: 'plan-add', kind: 'room-picker' });
           }}
           onBack={() => {
+            if (planKind === 'custom') {
+              setView({ kind: 'main' });
+              return;
+            }
             setSelectedRoomIds(
               planEntries.reduce<string[]>(
                 (roomIds, entry) =>
@@ -449,13 +405,9 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
     <div
       ref={cardRef}
       className="ha-vacuum-scheduler-card ha-vacuum-scheduler-cleaning-plan-card"
+      lang={language}
       data-layout-id="card-root"
       data-secondary-view={view.kind === 'main' ? undefined : 'true'}
-      style={
-        view.kind === 'main' || mainCardMinHeight === null
-          ? undefined
-          : { minHeight: `${mainCardMinHeight}px` }
-      }
     >
       {view.kind === 'main' ? (
         schedulerState ? (
@@ -464,43 +416,41 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
               onOpenSettings={() => setView({ kind: 'settings' })}
               onOpenStatus={() => setView({ kind: 'status' })}
               subtitle={subtitle}
-              title={normalizedConfig.title ?? 'Vacuum Scheduler'}
+              title={normalizedConfig.title ?? t('Vacuum Scheduler')}
             />
             {notice}
-            <div className="ha-vacuum-scheduler-plan-summary">
-              <span>
-                <ha-icon
-                  icon={
-                    errorVisible
-                      ? 'mdi:alert-circle-outline'
-                      : activeRun
-                        ? 'mdi:robot-vacuum'
-                        : 'mdi:check-circle-outline'
-                  }
-                ></ha-icon>
-                <strong>{statusLabel}</strong>
-              </span>
-              <span>
-                {activeRun
-                  ? `${pendingCount} queued`
-                  : `${schedulerState.vacuum_status?.state ?? 'Idle'} · ${batteryLabel}`}
-              </span>
-            </div>
-            <ActiveRunSection
-              onAddRooms={() => {
-                setPlanKind('append');
-                setPlanEntries([]);
-                setSelectedRoomIds([]);
-                setView({ intent: 'append', kind: 'room-picker' });
-              }}
-              onCancel={() => setCancelConfirmationOpen(true)}
-              onCleanCustom={() => beginRoomPicker('custom')}
-              onCleanDue={() => beginRoomPicker('due')}
-            />
+            {activeRun ? (
+              <ActiveRunSection
+                onAddRooms={() => {
+                  setPlanKind('append');
+                  setPlanEntries([]);
+                  setSelectedRoomIds([]);
+                  setView({ intent: 'append', kind: 'room-picker' });
+                }}
+                onCancel={() => setCancelConfirmationOpen(true)}
+              />
+            ) : (
+              <QuickClean
+                key={schedulerKey}
+                state={schedulerState}
+                rooms={orderedRooms}
+                dueRooms={dueRooms}
+                selected={quickRooms}
+                mode={mode}
+                busy={loading}
+                onSelect={setQuickRooms}
+                onMode={setMode}
+                onEdit={(steps) => {
+                  setPlanEntries(createDraftEntries(steps));
+                  setPlanKind('custom');
+                  setView({ kind: 'plan' });
+                }}
+              />
+            )}
             {activeRun === null ? (
               <div className="ha-vacuum-scheduler-next-cleanup">
                 <div>
-                  <span>Next cleanup</span>
+                  <span>{t('Next cleanup')}</span>
                   <strong>{nextCleanupLabel}</strong>
                 </div>
                 {schedulerState.enabled && schedulerState.next_scheduled && dueRooms.length > 0 ? (
@@ -516,7 +466,7 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
                       });
                     }}
                   >
-                    {scheduleSkippedToday ? 'Skipped today' : 'Skip today'}
+                    {scheduleSkippedToday ? t('Skipped today') : t('Skip today')}
                   </button>
                 ) : null}
               </div>
@@ -527,12 +477,12 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
             <CardHeader
               onOpenSettings={() => setView({ kind: 'settings' })}
               onOpenStatus={() => setView({ kind: 'status' })}
-              subtitle="Scheduler unavailable"
-              title={normalizedConfig.title ?? 'Vacuum Scheduler'}
+              subtitle={t('Scheduler unavailable')}
+              title={normalizedConfig.title ?? t('Vacuum Scheduler')}
             />
             {notice}
             <div className="ha-vacuum-scheduler-empty">
-              {loading ? 'Loading' : 'Vacuum Scheduler is not configured.'}
+              {loading ? t('Loading') : t('Vacuum Scheduler is not configured.')}
             </div>
           </>
         )
@@ -541,11 +491,11 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
       )}
       <ConfirmationDialog
         busy={loading}
-        confirmLabel="Cancel cleaning"
+        confirmLabel={t('Cancel cleaning')}
         container={cardRef.current}
-        description="The current run will stop and pending queue steps will not be cleaned."
+        description={t('The current run will stop and pending queue steps will not be cleaned.')}
         open={cancelConfirmationOpen}
-        title="Cancel cleaning?"
+        title={t('Cancel cleaning?')}
         onConfirm={async () => {
           const nextState = await actions.cancelActiveRun();
           if (nextState) {

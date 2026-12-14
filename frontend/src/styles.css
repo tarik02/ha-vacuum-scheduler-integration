@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  min-height: 500px;
+  container-type: inline-size;
   min-width: 0;
   padding: 16px;
 }
@@ -1441,40 +1441,203 @@ article.ha-vacuum-scheduler-due {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.ha-vacuum-scheduler-plan-summary {
-  align-items: center;
-  background: var(--ha-color-fill-neutral-quiet-resting, var(--secondary-background-color));
-  border: 1px solid transparent;
-  border-radius: var(--ha-border-radius-md, 8px);
-  color: var(--ha-color-text-secondary, var(--secondary-text-color));
-  display: flex;
-  font-size: 12px;
-  gap: var(--ha-space-2, 8px);
-  justify-content: space-between;
-  min-height: 42px;
-  padding: 0 10px;
+@container (max-width: 360px) {
+  .ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button ha-icon {
+    display: none;
+  }
+
+  .ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button {
+    font-size: 11px;
+  }
 }
 
-.ha-vacuum-scheduler-plan-summary > span {
-  align-items: center;
+/* Quick cleaning */
+.ha-vacuum-scheduler-quick {
+  --accent: var(--ha-color-on-primary-normal, var(--primary-color));
+  --line: var(--ha-color-border-neutral-quiet, var(--divider-color));
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ha-vacuum-scheduler-quick button:not(.ha-vacuum-scheduler-action-button) {
   display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  min-height: 40px;
   min-width: 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
 }
 
-.ha-vacuum-scheduler-plan-summary > span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.ha-vacuum-scheduler-quick button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
-.ha-vacuum-scheduler-plan-summary strong {
-  color: var(--ha-color-text-primary, var(--primary-text-color));
+.ha-vacuum-scheduler-quick small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 3px;
+  color: var(--secondary-text-color);
 }
 
-.ha-vacuum-scheduler-plan-summary ha-icon {
-  --mdc-icon-size: 18px;
-  color: var(--ha-color-on-primary-normal, var(--primary-color));
+.ha-vacuum-scheduler-quick ha-icon {
+  --mdc-icon-size: 20px;
+  flex: none;
+}
+
+.ha-vacuum-scheduler-quick :is(.quick-heading, .quick-tools, .quick-favorites, form) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ha-vacuum-scheduler-quick .quick-heading {
+  min-height: 40px;
+  margin: -8px 0 2px;
+}
+
+.ha-vacuum-scheduler-quick .quick-heading h3 {
+  margin: 0;
+}
+
+.ha-vacuum-scheduler-quick .quick-favorites {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.ha-vacuum-scheduler-quick .quick-favorites button {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  padding: 6px 12px;
+  border-radius: 22px;
+  max-width: 100%;
+  text-align: left;
+}
+
+.ha-vacuum-scheduler-quick .quick-rooms,
+.ha-vacuum-scheduler-quick .quick-modes {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ha-vacuum-scheduler-quick .quick-modes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.ha-vacuum-scheduler-quick .quick-rooms button,
+.ha-vacuum-scheduler-quick .quick-modes button {
+  color: inherit;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.ha-vacuum-scheduler-quick .quick-rooms button {
+  text-align: left;
+  justify-content: space-between;
+  padding: 10px;
+  font-size: 15px;
+  min-height: 64px;
+}
+
+.ha-vacuum-scheduler-quick .quick-rooms ha-icon {
+  color: var(--secondary-text-color);
+}
+
+.ha-vacuum-scheduler-quick .quick-modes button {
+  padding: 8px 2px;
+  font-size: 12px;
+  flex-direction: column;
+  hyphens: auto;
+}
+
+.ha-vacuum-scheduler-quick button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.ha-vacuum-scheduler-quick button[aria-pressed='true'] ha-icon {
+  color: var(--accent);
+}
+
+.ha-vacuum-scheduler-quick .ha-vacuum-scheduler-primary-action {
+  height: 48px;
+  width: 100%;
+  font-size: 16px;
+  border-radius: 12px;
+}
+
+.ha-vacuum-scheduler-quick .ha-vacuum-scheduler-primary-action:disabled {
+  color: var(--secondary-text-color);
+  background: var(--secondary-background-color);
+  border-color: transparent;
+  opacity: 1;
+}
+
+.ha-vacuum-scheduler-quick input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  padding: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ha-vacuum-scheduler-queue .ha-vacuum-scheduler-section-head-actions {
+  margin-bottom: 8px;
+}
+
+.ha-vacuum-scheduler-queue summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-size: 14px;
+  color: var(--primary-color);
+}
+
+.ha-vacuum-scheduler-progress {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--ha-color-fill-neutral-quiet-resting, var(--secondary-background-color));
+  border-radius: 12px;
+}
+
+.ha-vacuum-scheduler-progress div {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.ha-vacuum-scheduler-progress span {
+  color: var(--secondary-text-color);
+  font-size: 12px;
+}
+
+.ha-vacuum-scheduler-progress progress {
+  accent-color: var(--primary-color);
+  height: 8px;
+  width: 100%;
+}
+
+.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button {
+  min-width: 0;
+  white-space: normal;
+  padding: 0 4px;
+  overflow-wrap: anywhere;
 }
 
 .ha-vacuum-scheduler-next-cleanup {
@@ -1485,6 +1648,12 @@ article.ha-vacuum-scheduler-due {
   justify-content: space-between;
   min-height: 44px;
   padding-top: var(--ha-space-2, 8px);
+}
+
+.ha-vacuum-scheduler-next-cleanup .ha-vacuum-scheduler-action-button {
+  flex-shrink: 0;
+  max-width: 46%;
+  white-space: normal;
 }
 
 .ha-vacuum-scheduler-next-cleanup > div {
@@ -1537,8 +1706,10 @@ article.ha-vacuum-scheduler-due {
   padding: var(--ha-space-2, 8px);
 }
 
-.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-running,
-.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-queued {
+.ha-vacuum-scheduler-cleaning-plan-card
+  .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-running,
+.ha-vacuum-scheduler-cleaning-plan-card
+  .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-queued {
   border-color: var(--ha-color-border-primary-normal, var(--primary-color));
 }
 
@@ -1783,7 +1954,9 @@ article.ha-vacuum-scheduler-due {
 }
 
 .ha-vacuum-scheduler-confirmation-actions .ha-vacuum-scheduler-action-button {
-  height: 44px;
+  white-space: normal;
+  min-height: 44px;
+  height: auto;
   width: 100%;
 }
 
@@ -1813,9 +1986,7 @@ article.ha-vacuum-scheduler-due {
 .ha-vacuum-scheduler-cleaning-plan-card
   .ha-vacuum-scheduler-segment-group
   button.ha-vacuum-scheduler-selected,
-.ha-vacuum-scheduler-cleaning-plan-card
-  .ha-vacuum-scheduler-segment-group
-  button[data-pressed] {
+.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button[data-pressed] {
   background: var(--ha-color-fill-primary-normal-resting, var(--secondary-background-color));
   color: var(--ha-color-on-primary-normal, var(--primary-color));
 }
@@ -1826,8 +1997,7 @@ article.ha-vacuum-scheduler-due {
     var(--card-background-color, var(--ha-color-surface-default, #ffffff))
   );
   border: 0;
-  border-bottom: 1px solid
-    var(--ha-color-border-neutral-quiet, var(--divider-color));
+  border-bottom: 1px solid var(--ha-color-border-neutral-quiet, var(--divider-color));
   border-radius: 0;
   min-height: 48px;
 }
@@ -1843,9 +2013,7 @@ article.ha-vacuum-scheduler-due {
   padding: 0 var(--ha-space-3, 12px);
 }
 
-.ha-vacuum-scheduler-cleaning-plan-card
-  .ha-vacuum-scheduler-settings-tabs
-  button[data-pressed] {
+.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs button[data-pressed] {
   background: transparent;
   border-bottom-color: var(--ha-color-border-primary-normal, var(--primary-color));
   color: var(--ha-color-on-primary-normal, var(--primary-color));
@@ -1964,8 +2132,7 @@ article.ha-vacuum-scheduler-due {
   grid-template-columns: 74px minmax(0, 1fr);
 }
 
-.ha-vacuum-scheduler-room-schedule-control
-  .ha-vacuum-scheduler-room-enabled-switch {
+.ha-vacuum-scheduler-room-schedule-control .ha-vacuum-scheduler-room-enabled-switch {
   margin-inline: 0;
 }
 
@@ -2059,7 +2226,9 @@ article.ha-vacuum-scheduler-due {
 
 .ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-add-btn,
 .ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-delete-btn,
-.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-item > .ha-vacuum-scheduler-drag-handle {
+.ha-vacuum-scheduler-cleaning-plan-card
+  .ha-vacuum-scheduler-schedule-item
+  > .ha-vacuum-scheduler-drag-handle {
   align-items: center;
   height: 40px;
   min-width: 40px;
@@ -2118,8 +2287,7 @@ article.ha-vacuum-scheduler-due {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .ha-vacuum-scheduler-queue-step.ha-vacuum-scheduler-running
-    .ha-vacuum-scheduler-timeline-side {
+  .ha-vacuum-scheduler-queue-step.ha-vacuum-scheduler-running .ha-vacuum-scheduler-timeline-side {
     justify-self: stretch;
   }
 

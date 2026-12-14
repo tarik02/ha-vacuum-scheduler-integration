@@ -1,3 +1,4 @@
+import type { Translate } from './i18n';
 import type {
   VacuumSchedulerPlanStep,
   VacuumSchedulerRoom,
@@ -129,10 +130,11 @@ export function mopPassNumber(
 export function cleaningStepSummary(
   step: VacuumSchedulerPlanStep | VacuumSchedulerRunStep,
   passNumber: number,
+  t: Translate,
 ): string {
   return step.kind === 'vacuum'
-    ? `Vacuum ×${step.iterations} · suction ${step.suction_level}`
-    : `Mop pass ${passNumber} · water ${step.water_volume}`;
+    ? `${t('Vacuum')} ×${step.iterations} · ${t('Suction')} ${step.suction_level}`
+    : `${t('Mop pass')} ${passNumber} · ${t('Water')} ${step.water_volume}`;
 }
 
 export function runStepStatusLabel(status: VacuumSchedulerRunStepStatus): string {

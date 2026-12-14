@@ -1,5 +1,6 @@
 import type { NormalizedVacuumSchedulerCardConfig } from '../../card-config';
 import type {
+  CleaningFavorite,
   VacuumSchedulerPlanStep,
   VacuumSchedulerRoom,
   VacuumSchedulerRunSource,
@@ -8,11 +9,8 @@ import type {
 } from '../../domain';
 
 export type VacuumSchedulerGlobalPatch = Partial<
-  Pick<
-    VacuumSchedulerState,
-    'enabled' | 'mop_after_vacuum_strategy' | 'room_order' | 'schedule'
-  >
->;
+  Pick<VacuumSchedulerState, 'enabled' | 'mop_after_vacuum_strategy' | 'room_order' | 'schedule'>
+> & { save_favorite?: CleaningFavorite; delete_favorite?: string };
 
 export interface SchedulerBackendSeedState {
   config: NormalizedVacuumSchedulerCardConfig;

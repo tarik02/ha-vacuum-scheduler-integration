@@ -6,6 +6,7 @@ from typing import Any
 from .const import (
     CLEANING_MODES,
     CONF_ENABLED,
+    CONF_FAVORITES,
     CONF_MISSED_RUN_GRACE_MINUTES,
     CONF_MOP_AFTER_VACUUM_STRATEGY,
     CONF_ROOM_ORDER,
@@ -67,6 +68,7 @@ def default_options() -> dict[str, Any]:
         CONF_MOP_AFTER_VACUUM_STRATEGY: DEFAULT_MOP_AFTER_VACUUM_STRATEGY,
         CONF_ROOMS: {},
         CONF_ROOM_ORDER: [],
+        CONF_FAVORITES: [],
         "dismissed_dates": [],
     }
 
@@ -113,6 +115,10 @@ def normalize_options(options: dict[str, Any] | None) -> dict[str, Any]:
         options.get(CONF_ROOM_ORDER),
         normalized[CONF_ROOMS],
     )
+
+    # Preserve complete plans across temporary map changes. Starting a plan
+    # always revalidates the room IDs against the current map.
+    normalized[CONF_FAVORITES] = list(options.get(CONF_FAVORITES, []))
 
     dismissed_dates = options.get("dismissed_dates")
     if isinstance(dismissed_dates, list):

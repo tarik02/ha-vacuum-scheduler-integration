@@ -2,6 +2,7 @@ import { DEFAULT_FEATURE_LAYOUT, type VacuumSchedulerCardConfig } from '../../sr
 import type { VacuumSchedulerState } from '../../src/domain';
 
 export interface StoryFixture {
+  language?: string;
   config: VacuumSchedulerCardConfig;
   id: string;
   preview?: {
@@ -192,14 +193,7 @@ function denseState(): VacuumSchedulerState {
       water_volume: 5,
     },
   ];
-  state.room_order = [
-    'living-room',
-    'kitchen',
-    'bedroom',
-    'hallway',
-    'office',
-    'bathroom',
-  ];
+  state.room_order = ['living-room', 'kitchen', 'bedroom', 'hallway', 'office', 'bathroom'];
   state.schedule.push({
     days: ['tuesday', 'thursday', 'sunday'],
     enabled: true,
@@ -279,7 +273,55 @@ const issuesState = (() => {
   return state;
 })();
 
+const ukrainianState = cloneState(baseState);
+ukrainianState.rooms.forEach((room, i) => {
+  room.name = ['Вітальня', 'Кухня', 'Спальня'][i];
+});
+ukrainianState.favorites = [
+  {
+    name: 'Після вечері',
+    steps: [{ room_id: 'kitchen', kind: 'vacuum', iterations: 1, suction_level: 2 }],
+  },
+  { name: 'Помити кухню', steps: [{ room_id: 'kitchen', kind: 'mop', water_volume: 2 }] },
+];
+ukrainianState.next_scheduled = '2026-12-15T08:30:00Z';
+const ukrainianCard: StoryFixture = {
+  id: 'ukrainian',
+  title: 'ukrainian',
+  language: 'uk',
+  viewport: { height: 850, width: 360 },
+  config: { ...baseConfig, title: undefined },
+  state: ukrainianState,
+};
 export const vacuumSchedulerStoryFixtures: StoryFixture[] = [
+  ukrainianCard,
+  {
+    ...ukrainianCard,
+    id: 'charging',
+    title: 'charging',
+    state: {
+      ...ukrainianState,
+      vacuum_status: { state: 'docked', battery_level: '18', error: 'Low battery' },
+      active_run: {
+        run_id: 'charging-1',
+        source: 'custom',
+        started_at: '2026-12-11T14:15:07Z',
+        status: 'waiting_for_charge',
+        current_step_id: null,
+        steps: [
+          {
+            step_id: 'pass-1',
+            room_id: 'bedroom',
+            room_name: 'Спальня',
+            segment_id: 13,
+            status: 'pending',
+            kind: 'mop',
+            water_volume: 3,
+          },
+        ],
+      },
+    },
+  },
   {
     config: baseConfig,
     id: 'loading',

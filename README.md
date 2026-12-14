@@ -21,6 +21,19 @@ and reload the page to avoid loading two versions. Existing cards keep the same 
 type: custom:vacuum-scheduler-card
 ```
 
+## Quick cleaning
+
+Select rooms, choose a mode and tap **Start cleaning**. **Default** uses each room’s
+settings. **Dry**, **Wet** and **Both** override the mode for this run only. **Advanced**
+opens the step editor for reordering, suction, water and passes.
+
+**Save favorite** stores a named copy of the selected steps for everyone using this
+scheduler. Tap a favorite to start it immediately. Remove it in **Settings → Preferences**.
+If a room disappears from the map, the favorite stays disabled until that room returns.
+Use **Settings → Rooms → Mark as cleaned manually** to record work done by hand.
+
+The card follows your Home Assistant language, with Ukrainian and English available.
+
 ## Interrupted cleaning
 
 - A step must reach `cleaning` before an automatic return or docking can complete it.

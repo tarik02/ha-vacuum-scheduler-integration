@@ -67,14 +67,6 @@ it('shows the interrupted pass as pending and allows pausing automatic retry', a
       ],
     },
   };
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    },
-  );
   const card = document.createElement('vacuum-scheduler-card');
   const sendMessagePromise = vi.fn().mockResolvedValue(charging);
   card.setConfig({ type: 'custom:vacuum-scheduler-card' });
@@ -85,6 +77,8 @@ it('shows the interrupted pass as pending and allows pausing automatic retry', a
   document.body.append(card);
   try {
     expect(card.textContent).toContain('Waiting for full charge');
+    expect(card.textContent).toContain('Bedroom · Mop');
+    expect(card.textContent).toContain('At the dock');
     expect(card.textContent).toContain('0/1 steps done');
     const pause = Array.from(card.querySelectorAll('button')).find(
       (button) => button.textContent.trim() === 'Pause',
@@ -99,6 +93,112 @@ it('shows the interrupted pass as pending and allows pausing automatic retry', a
     );
   } finally {
     card.remove();
-    vi.unstubAllGlobals();
+  }
+});
+
+it('saves a one-off wet clean and starts the shared favorite with both passes', async () => {
+  const room = { ...mockState.rooms[0], name: 'Кухня', water_volume: 3, mop_passes: 2 };
+  const state = { ...mockState, rooms: [room] };
+  const step = { room_id: room.id, kind: 'mop', water_volume: 3 };
+  const favorite = { name: 'Ввечері', steps: [step, step] };
+  const sendMessagePromise = vi.fn().mockResolvedValue({ ...state, favorites: [favorite] });
+  const card = document.createElement('vacuum-scheduler-card');
+  card.setConfig({ type: 'custom:vacuum-scheduler-card' });
+  card.hass = {
+    locale: { language: 'uk' },
+    states: { 'sensor.vacuum_scheduler': { attributes: state } },
+    connection: { sendMessagePromise },
+  };
+  document.body.append(card);
+  const click = async (text) => {
+    const button = await vi.waitFor(() => {
+      const match = [...card.querySelectorAll('button')].find((item) =>
+        item.textContent.trim().startsWith(text),
+      );
+      expect(match?.disabled, text).toBe(false);
+      return match;
+    });
+    button.click();
+  };
+  try {
+    await click('Кухня');
+    await click('Вологе');
+    await click('В улюблені');
+    const input = await vi.waitFor(() => {
+      const field = card.querySelector('input');
+      expect(field).toBeTruthy();
+      return field;
+    });
+    input.value = favorite.name;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await click('Зберегти');
+    await click('Ввечері');
+    expect(sendMessagePromise.mock.calls).toEqual([
+      [
+        {
+          type: 'vacuum_scheduler/update_global',
+          scheduler_id: 'scheduler-1',
+          config: { save_favorite: favorite },
+        },
+      ],
+      [
+        {
+          type: 'vacuum_scheduler/start_plan',
+          scheduler_id: 'scheduler-1',
+          source: 'custom',
+          steps: favorite.steps,
+        },
+      ],
+    ]);
+  } finally {
+    card.remove();
+  }
+});
+
+it('starts selected rooms in scheduler order and defers mopping until all vacuum passes finish', async () => {
+  const kitchen = { ...mockState.rooms[0], water_volume: 2 };
+  const hall = { ...kitchen, id: 'hall', name: 'Hall', repeats: 2, water_volume: 3 };
+  const state = {
+    ...mockState,
+    rooms: [kitchen, hall],
+    room_order: ['hall', kitchen.id],
+    mop_after_vacuum_strategy: 'after_all',
+    favorites: [
+      { name: 'Whole home', steps: [{ room_id: 'missing', kind: 'mop', water_volume: 2 }] },
+    ],
+  };
+  const sendMessagePromise = vi.fn().mockResolvedValue(state);
+  const card = document.createElement('vacuum-scheduler-card');
+  card.setConfig({ type: 'custom:vacuum-scheduler-card' });
+  card.hass = {
+    language: 'en',
+    states: { 'sensor.vacuum_scheduler': { attributes: state } },
+    connection: { sendMessagePromise },
+  };
+  document.body.append(card);
+  try {
+    const button = (text) =>
+      [...card.querySelectorAll('button')].find((item) => item.textContent.trim().startsWith(text));
+    expect(button('Whole home').disabled).toBe(true);
+    button('Kitchen').click();
+    await vi.waitFor(() => expect(button('Start cleaning (1)')).toBeDefined());
+    button('Hall').click();
+    await vi.waitFor(() => expect(button('Start cleaning (2)')).toBeDefined());
+    button('Both').click();
+    await vi.waitFor(() => expect(button('Both').getAttribute('aria-pressed')).toBe('true'));
+    button('Start cleaning').click();
+    expect(sendMessagePromise).toHaveBeenCalledWith({
+      type: 'vacuum_scheduler/start_plan',
+      scheduler_id: 'scheduler-1',
+      source: 'custom',
+      steps: [
+        { room_id: 'hall', kind: 'vacuum', iterations: 2, suction_level: 2 },
+        { room_id: kitchen.id, kind: 'vacuum', iterations: 1, suction_level: 2 },
+        { room_id: 'hall', kind: 'mop', water_volume: 3 },
+        { room_id: kitchen.id, kind: 'mop', water_volume: 2 },
+      ],
+    });
+  } finally {
+    card.remove();
   }
 });

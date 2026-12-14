@@ -1,8 +1,4 @@
-export type VacuumSchedulerCleaningMode =
-  | 'vacuum'
-  | 'mop'
-  | 'vacuum_mop'
-  | 'mop_after_vacuum';
+export type VacuumSchedulerCleaningMode = 'vacuum' | 'mop' | 'vacuum_mop' | 'mop_after_vacuum';
 
 export type VacuumSchedulerStepKind = 'vacuum' | 'mop';
 
@@ -65,9 +61,7 @@ export interface VacuumSchedulerMopPlanStep {
   water_volume: number;
 }
 
-export type VacuumSchedulerPlanStep =
-  | VacuumSchedulerVacuumPlanStep
-  | VacuumSchedulerMopPlanStep;
+export type VacuumSchedulerPlanStep = VacuumSchedulerVacuumPlanStep | VacuumSchedulerMopPlanStep;
 
 interface VacuumSchedulerRunStepBase {
   step_id: string;
@@ -120,7 +114,13 @@ export interface VacuumSchedulerSummary {
   vacuum_entity: string;
 }
 
+export interface CleaningFavorite {
+  name: string;
+  steps: VacuumSchedulerPlanStep[];
+}
+
 export interface VacuumSchedulerState {
+  favorites?: CleaningFavorite[];
   active_run: VacuumSchedulerActiveRun | null;
   dismissed_today?: boolean;
   scheduler_id?: string;
