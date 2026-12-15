@@ -26,7 +26,6 @@ from .const import (
     CONF_ENABLED,
     CONF_FAVORITES,
     CONF_MISSED_RUN_GRACE_MINUTES,
-    CONF_MOP_AFTER_VACUUM_STRATEGY,
     CONF_ROOM_ORDER,
     CONF_ROOMS,
     CONF_SCHEDULE,
@@ -40,20 +39,29 @@ from .favorites import REFERENCE, find_favorite, save_favorite
 from .model import (
     GLOBAL_PATCH,
     ROOM_PATCH,
+    ActiveRun,
+    RunStep,
+    SchedulerOptions,
     build_step_payload,
     compile_plan_steps,
-    default_room_config,
     due_room_ids,
     next_schedule_after,
     normalize_options,
     normalize_room_order,
     parse_datetime,
     plan_input,
-    room_due_date,
     room_is_fully_completed,
     validate_plan_steps,
 )
 from .run_machine import RECOVERABLE, Effect, Observation, available_actions, reconcile
+from .run_state import (
+    ACTIVE_RUN_SOURCES,
+    build_run_step,
+    normalize_active_run,
+    parse_map_segments,
+    serialize_scheduler_state,
+    sync_rooms_from_segments,
+)
 from .schedule import ScheduleDecision, schedule_decision, validate_schedule
 from .valetudo import STATUS_FIELDS, discover_entities, send_step
 
@@ -65,18 +73,22 @@ STEP_READY_GRACE = timedelta(seconds=15)
 NEXT_STEP_START_DELAY = timedelta(seconds=5)
 
 
+def scheduler_store(hass: HomeAssistant, entry: ConfigEntry) -> Store:
+    return Store(
+        hass,
+        1,
+        f"{DOMAIN}.{entry.entry_id}",
+        minor_version=2,
+    )
+
+
 class VacuumScheduler:
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         self.hass = hass
         self.entry = entry
-        self.options = normalize_options(dict(entry.options))
-        self.store = Store(
-            hass,
-            1,
-            f"{DOMAIN}.{entry.entry_id}",
-            minor_version=2,
-        )
-        self.active_run: dict[str, Any] | None = None
+        self.options: SchedulerOptions = normalize_options(dict(entry.options))
+        self.store = scheduler_store(hass, entry)
+        self.active_run: ActiveRun | None = None
         self.last_error: str | None = None
         self.last_skip_reason: str | None = None
         self.last_started: str | None = None
@@ -299,7 +311,7 @@ class VacuumScheduler:
         dry_run: bool = False,
         source: str = "custom",
     ) -> dict[str, Any]:
-        if source not in {"scheduled", "due", "custom"}:
+        if source not in ACTIVE_RUN_SOURCES:
             raise SchedulerError(
                 "invalid_plan", "Plan source must be scheduled, due, or custom"
             )
@@ -326,7 +338,7 @@ class VacuumScheduler:
     async def async_start_plan(
         self, source: str, steps: list[dict[str, Any]] | tuple[dict[str, Any], ...]
     ) -> dict[str, Any]:
-        if source not in {"scheduled", "due", "custom"}:
+        if source not in ACTIVE_RUN_SOURCES:
             raise SchedulerError(
                 "invalid_plan", "Plan source must be scheduled, due, or custom"
             )
@@ -368,17 +380,8 @@ class VacuumScheduler:
         await self._reconcile_active_run()
         return {"started": True}
 
-    def _build_run_step(self, step: dict[str, Any]) -> dict[str, Any]:
-        room = self.options[CONF_ROOMS][str(step["room_id"])]
-        return {
-            "step_id": str(uuid4()),
-            **step,
-            "room_name": room["name"],
-            "segment_id": room["segment_id"],
-            "status": "pending",
-            "started_at": None,
-            "finished_at": None,
-        }
+    def _build_run_step(self, step: dict[str, Any]) -> RunStep:
+        return build_run_step(step, self.options[CONF_ROOMS][str(step["room_id"])])
 
     def _has_live_run(self) -> bool:
         return self.active_run is not None and str(
@@ -452,7 +455,7 @@ class VacuumScheduler:
             skip_reason="schedule_dismissed",
         )
 
-    async def async_mark_rooms_clean(
+    def _mark_rooms_clean_in_memory(
         self, room_ids: list[str] | tuple[str, ...]
     ) -> None:
         cleaned = dt_util.now().isoformat()
@@ -461,6 +464,11 @@ class VacuumScheduler:
             if room:
                 room["last_cleaned"] = cleaned
                 room["skipped_date"] = None
+
+    async def async_mark_rooms_clean(
+        self, room_ids: list[str] | tuple[str, ...]
+    ) -> None:
+        self._mark_rooms_clean_in_memory(room_ids)
         await self._save_runtime()
 
     async def async_skip_rooms_today(
@@ -573,7 +581,7 @@ class VacuumScheduler:
                 if candidate.get("step_id") != step_id
             ]
             if room_is_fully_completed(self._steps(), str(step["room_id"])):
-                await self.async_mark_rooms_clean([str(step["room_id"])])
+                self._mark_rooms_clean_in_memory([str(step["room_id"])])
             await self._save_runtime()
 
         await self._reconcile_active_run()
@@ -667,7 +675,7 @@ class VacuumScheduler:
             ):
                 await self._restart_current_step(current_step)
                 return
-            elif active_run.get("status") in {
+            if active_run.get("status") in {
                 "paused",
                 "pause_requested",
                 "paused_at_home",
@@ -871,7 +879,7 @@ class VacuumScheduler:
 
         room_id = str(current_step["room_id"])
         if room_is_fully_completed(self._steps(), room_id):
-            await self.async_mark_rooms_clean([room_id])
+            self._mark_rooms_clean_in_memory([room_id])
 
         await self._save_runtime()
 
@@ -884,46 +892,8 @@ class VacuumScheduler:
         self.last_error = None
         await self._save_runtime()
 
-    def _normalize_active_run(self, value: Any) -> dict[str, Any] | None:
-        if not isinstance(value, dict):
-            return None
-        run_id = value.get("run_id")
-        source = value.get("source")
-        started_at = value.get("started_at")
-        status = value.get("status")
-        steps = value.get("steps")
-        if (
-            not isinstance(run_id, str)
-            or source not in {"scheduled", "due", "custom"}
-            or not isinstance(started_at, str)
-            or status
-            not in {
-                "waiting_for_charge",
-                "running",
-                "pause_requested",
-                "paused",
-                "resume_requested",
-                "home_requested",
-                "paused_at_home",
-            }
-            or not isinstance(steps, list)
-        ):
-            return None
-        return {
-            "run_id": run_id,
-            "source": source,
-            "started_at": started_at,
-            "status": status,
-            "current_step_id": (
-                str(value["current_step_id"])
-                if isinstance(value.get("current_step_id"), str)
-                else None
-            ),
-            "steps": [step for step in steps if isinstance(step, dict)],
-            "pause_requested_at": value.get("pause_requested_at"),
-            "next_step_not_before": value.get("next_step_not_before"),
-            "waiting_for_dock": bool(value.get("waiting_for_dock", False)),
-        }
+    def _normalize_active_run(self, value: Any) -> ActiveRun | None:
+        return normalize_active_run(value)
 
     @callback
     def _handle_map_segments_change(self, event: Event) -> None:
@@ -936,39 +906,12 @@ class VacuumScheduler:
     async def _sync_rooms_from_map_segments(self, state: State | None) -> None:
         if state is None:
             return
-
-        segments: dict[str, str] = {}
-        for raw_segment_id, raw_name in state.attributes.items():
-            try:
-                segment_id = int(raw_segment_id)
-            except (TypeError, ValueError):
-                continue
-            if isinstance(raw_name, str) and raw_name:
-                segments[str(segment_id)] = raw_name
-        if not segments:
+        updated = sync_rooms_from_segments(
+            self.options, parse_map_segments(state.attributes)
+        )
+        if updated is None:
             return
-
-        current_rooms = self.options[CONF_ROOMS]
-        rooms: dict[str, dict[str, Any]] = {}
-        for room_id, name in segments.items():
-            room = current_rooms.get(room_id)
-            if room is None:
-                room = default_room_config(room_id, name, int(room_id))
-            else:
-                room = deepcopy(room)
-                room["name"] = name
-                room["segment_id"] = int(room_id)
-            rooms[room_id] = room
-
-        room_order = [
-            room_id for room_id in self.options[CONF_ROOM_ORDER] if room_id in rooms
-        ]
-        room_order.extend(room_id for room_id in rooms if room_id not in room_order)
-        if rooms == current_rooms and room_order == self.options[CONF_ROOM_ORDER]:
-            return
-
-        self.options[CONF_ROOMS] = rooms
-        self.options[CONF_ROOM_ORDER] = room_order
+        self.options[CONF_ROOMS], self.options[CONF_ROOM_ORDER] = updated
         await self._save_runtime()
 
     def _runtime_vacuum_state(self) -> State | None:
@@ -988,72 +931,17 @@ class VacuumScheduler:
         return snapshot
 
     def serialize_state(self) -> dict[str, Any]:
-        now = dt_util.now()
-        today = now.date()
-        vacuum = self._vacuum_snapshot()
-        rooms = []
-        room_order = normalize_room_order(
-            self.options.get(CONF_ROOM_ORDER), self.options[CONF_ROOMS]
+        return serialize_scheduler_state(
+            scheduler_id=self.entry.entry_id,
+            scheduler_name=self.entry.title,
+            options=self.options,
+            active_run=self.active_run,
+            now=dt_util.now(),
+            next_scheduled=self.next_scheduled,
+            last_schedule_run=self.last_schedule_run,
+            last_error=self.last_error,
+            last_skip_reason=self.last_skip_reason,
+            last_dry_run=self.last_dry_run,
+            vacuum_entity=self.vacuum_entity,
+            vacuum_status=self._vacuum_snapshot(),
         )
-        due_room_order = due_room_ids(self.options, now)
-        due_ids = set(due_room_order)
-        for room_id in room_order:
-            room = self.options[CONF_ROOMS][room_id]
-            next_clean = room_due_date(room, today).isoformat()
-            rooms.append(
-                {
-                    **room,
-                    "id": room_id,
-                    "due": room_id in due_ids,
-                    "next_clean": next_clean,
-                }
-            )
-        return {
-            "scheduler_id": self.entry.entry_id,
-            "scheduler_name": self.entry.title,
-            "enabled": self.options.get(CONF_ENABLED, False),
-            "dismissed_today": today.isoformat()
-            in self.options.get("dismissed_dates", []),
-            "schedule": deepcopy(self.options[CONF_SCHEDULE]),
-            "missed_run_grace_minutes": self.options[CONF_MISSED_RUN_GRACE_MINUTES],
-            "mop_after_vacuum_strategy": self.options[CONF_MOP_AFTER_VACUUM_STRATEGY],
-            "room_order": list(room_order),
-            "favorites": deepcopy(self.options[CONF_FAVORITES]),
-            "next_scheduled": self.next_scheduled,
-            "last_schedule_run": self.last_schedule_run,
-            "rooms": rooms,
-            "due_room_ids": due_room_order,
-            "active_run": self._serialize_active_run(vacuum["state"]),
-            "last_error": self.last_error,
-            "last_skip_reason": self.last_skip_reason,
-            "last_dry_run": deepcopy(self.last_dry_run),
-            "vacuum_entity": self.vacuum_entity,
-            "vacuum_status": vacuum,
-        }
-
-    def _serialize_active_run(self, state: str) -> dict[str, Any] | None:
-        if self.active_run is None:
-            return None
-
-        steps = []
-        for step in self._steps():
-            serialized_step = {
-                "step_id": str(step["step_id"]),
-                **plan_input(step),
-                "room_name": step["room_name"],
-                "segment_id": step["segment_id"],
-                "status": str(step["status"]),
-                "started_at": step.get("started_at"),
-                "finished_at": step.get("finished_at"),
-            }
-            steps.append(serialized_step)
-
-        return {
-            "run_id": str(self.active_run["run_id"]),
-            "available_actions": available_actions(self.active_run["status"], state),
-            "source": str(self.active_run["source"]),
-            "started_at": str(self.active_run["started_at"]),
-            "status": str(self.active_run["status"]),
-            "current_step_id": self.active_run.get("current_step_id"),
-            "steps": steps,
-        }

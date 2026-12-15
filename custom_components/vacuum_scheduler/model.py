@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
-from typing import Any
+from typing import Any, Literal, NotRequired, TypedDict
 
 import voluptuous as vol
 
@@ -23,10 +23,123 @@ from .const import (
     DEFAULT_SCHEDULE,
     DEFAULT_SUCTION_LEVEL,
     DEFAULT_WATER_VOLUME,
+    MAX_FREQUENCY_DAYS,
+    MAX_MOP_PASSES,
+    MAX_REPEATS,
+    MAX_SUCTION_LEVEL,
+    MAX_WATER_VOLUME,
+    MIN_FREQUENCY_DAYS,
+    MIN_MOP_PASSES,
+    MIN_REPEATS,
+    MIN_SUCTION_LEVEL,
+    MIN_WATER_VOLUME,
     MOP_AFTER_VACUUM_STRATEGIES,
     WEEKDAYS,
 )
 from .errors import SchedulerError
+
+CleaningMode = Literal["vacuum", "mop", "vacuum_mop", "mop_after_vacuum"]
+MopAfterVacuumStrategy = Literal["per_room", "after_all"]
+RunSource = Literal["scheduled", "due", "custom"]
+RunStatus = Literal[
+    "waiting_for_charge",
+    "running",
+    "pause_requested",
+    "paused",
+    "resume_requested",
+    "home_requested",
+    "paused_at_home",
+]
+StepStatus = Literal["pending", "running", "done", "skipped", "cancelled", "failed"]
+
+
+class RoomConfig(TypedDict):
+    id: str
+    name: str
+    segment_id: int
+    enabled: bool
+    frequency_days: int
+    cleaning_mode: str
+    repeats: int
+    suction_level: int
+    water_volume: int
+    mop_passes: int
+    last_cleaned: str | None
+    skipped_date: str | None
+
+
+class ScheduleItem(TypedDict):
+    id: str
+    enabled: bool
+    days: list[str]
+    time: str
+
+
+class VacuumPlanStep(TypedDict):
+    room_id: str
+    kind: Literal["vacuum"]
+    iterations: int
+    suction_level: int
+
+
+class MopPlanStep(TypedDict):
+    room_id: str
+    kind: Literal["mop"]
+    water_volume: int
+
+
+PlanStep = VacuumPlanStep | MopPlanStep
+
+
+class RunStep(TypedDict, total=False):
+    step_id: str
+    room_id: str
+    kind: Literal["vacuum", "mop"]
+    iterations: int
+    suction_level: int
+    water_volume: int
+    room_name: str
+    segment_id: int
+    status: str
+    started_at: str | None
+    finished_at: str | None
+    cleaning_confirmed: bool
+
+
+class ActiveRun(TypedDict):
+    run_id: str
+    source: str
+    started_at: str
+    status: str
+    current_step_id: str | None
+    steps: list[RunStep]
+    next_step_not_before: str | None
+    pause_requested_at: NotRequired[str | None]
+    waiting_for_dock: NotRequired[bool]
+
+
+class FavoriteReference(TypedDict):
+    id: str
+    revision: int
+
+
+class Favorite(TypedDict):
+    id: str
+    revision: int
+    name: str
+    steps: list[PlanStep]
+
+
+class SchedulerOptions(TypedDict):
+    enabled: bool
+    schedule: list[ScheduleItem]
+    missed_run_grace_minutes: int
+    mop_after_vacuum_strategy: str
+    rooms: dict[str, RoomConfig]
+    room_order: list[str]
+    favorites: list[Favorite]
+    dismissed_dates: list[str]
+
 
 VALETUDO_MODE_PRESETS = {"vacuum": "vacuum", "mop": "mop"}
 
@@ -50,12 +163,22 @@ ROOM_PATCH = vol.Schema(
     {
         vol.Optional("name"): vol.All(str, str.strip, vol.Length(min=1)),
         vol.Optional("enabled"): bool,
-        vol.Optional("frequency_days"): vol.All(int, vol.Range(min=1, max=3650)),
+        vol.Optional("frequency_days"): vol.All(
+            int, vol.Range(min=MIN_FREQUENCY_DAYS, max=MAX_FREQUENCY_DAYS)
+        ),
         vol.Optional("cleaning_mode"): vol.In(CLEANING_MODES),
-        vol.Optional("repeats"): vol.All(int, vol.Range(min=1, max=4)),
-        vol.Optional("suction_level"): vol.All(int, vol.Range(min=0, max=3)),
-        vol.Optional("water_volume"): vol.All(int, vol.Range(min=1, max=5)),
-        vol.Optional("mop_passes"): vol.In([1, 2]),
+        vol.Optional("repeats"): vol.All(
+            int, vol.Range(min=MIN_REPEATS, max=MAX_REPEATS)
+        ),
+        vol.Optional("suction_level"): vol.All(
+            int, vol.Range(min=MIN_SUCTION_LEVEL, max=MAX_SUCTION_LEVEL)
+        ),
+        vol.Optional("water_volume"): vol.All(
+            int, vol.Range(min=MIN_WATER_VOLUME, max=MAX_WATER_VOLUME)
+        ),
+        vol.Optional("mop_passes"): vol.All(
+            int, vol.Range(min=MIN_MOP_PASSES, max=MAX_MOP_PASSES)
+        ),
     }
 )
 
@@ -72,7 +195,7 @@ GLOBAL_PATCH = vol.Schema(
 )
 
 
-def default_room_config(room_id: str, name: str, segment_id: int) -> dict[str, Any]:
+def default_room_config(room_id: str, name: str, segment_id: int) -> RoomConfig:
     return {
         "id": room_id,
         "name": name,
@@ -89,7 +212,7 @@ def default_room_config(room_id: str, name: str, segment_id: int) -> dict[str, A
     }
 
 
-def default_options() -> dict[str, Any]:
+def default_options() -> SchedulerOptions:
     return {
         CONF_ENABLED: False,
         CONF_SCHEDULE: list(DEFAULT_SCHEDULE),
@@ -102,7 +225,7 @@ def default_options() -> dict[str, Any]:
     }
 
 
-def normalize_options(options: dict[str, Any] | None) -> dict[str, Any]:
+def normalize_options(options: dict[str, Any] | None) -> SchedulerOptions:
     normalized = default_options()
     if not options:
         return normalized
@@ -158,11 +281,11 @@ def normalize_options(options: dict[str, Any] | None) -> dict[str, Any]:
     return normalized
 
 
-def normalize_schedule(value: Any) -> list[dict[str, Any]]:
+def normalize_schedule(value: Any) -> list[ScheduleItem]:
     if not isinstance(value, list):
         return []
 
-    schedule: list[dict[str, Any]] = []
+    schedule: list[ScheduleItem] = []
     used_ids: set[str] = set()
     for index, item in enumerate(value):
         normalized = normalize_schedule_item(item, index)
@@ -173,7 +296,7 @@ def normalize_schedule(value: Any) -> list[dict[str, Any]]:
     return schedule
 
 
-def normalize_schedule_item(value: Any, index: int) -> dict[str, Any]:
+def normalize_schedule_item(value: Any, index: int) -> ScheduleItem:
     item = value if isinstance(value, dict) else {}
     days = item.get("days")
     if not isinstance(days, list):
@@ -194,6 +317,10 @@ def normalize_schedule_item(value: Any, index: int) -> dict[str, Any]:
     }
 
 
+def _clamp(value: Any, low: int, high: int) -> int:
+    return min(high, max(low, int(value)))
+
+
 def normalize_room_patch(data: dict[str, Any]) -> dict[str, Any]:
     patch: dict[str, Any] = {}
     if "name" in data and isinstance(data["name"], str) and data["name"].strip():
@@ -201,17 +328,23 @@ def normalize_room_patch(data: dict[str, Any]) -> dict[str, Any]:
     if "enabled" in data:
         patch["enabled"] = bool(data["enabled"])
     if "frequency_days" in data:
-        patch["frequency_days"] = max(1, int(data["frequency_days"]))
+        patch["frequency_days"] = _clamp(
+            data["frequency_days"], MIN_FREQUENCY_DAYS, MAX_FREQUENCY_DAYS
+        )
     if "cleaning_mode" in data and data["cleaning_mode"] in CLEANING_MODES:
         patch["cleaning_mode"] = data["cleaning_mode"]
     if "repeats" in data:
-        patch["repeats"] = min(4, max(1, int(data["repeats"])))
+        patch["repeats"] = _clamp(data["repeats"], MIN_REPEATS, MAX_REPEATS)
     if "suction_level" in data:
-        patch["suction_level"] = min(3, max(0, int(data["suction_level"])))
+        patch["suction_level"] = _clamp(
+            data["suction_level"], MIN_SUCTION_LEVEL, MAX_SUCTION_LEVEL
+        )
     if "water_volume" in data:
-        patch["water_volume"] = min(5, max(1, int(data["water_volume"])))
+        patch["water_volume"] = _clamp(
+            data["water_volume"], MIN_WATER_VOLUME, MAX_WATER_VOLUME
+        )
     if "mop_passes" in data:
-        patch["mop_passes"] = min(2, max(1, int(data["mop_passes"])))
+        patch["mop_passes"] = _clamp(data["mop_passes"], MIN_MOP_PASSES, MAX_MOP_PASSES)
     if "last_cleaned" in data:
         patch["last_cleaned"] = data["last_cleaned"] if data["last_cleaned"] else None
     if "skipped_date" in data:
@@ -368,8 +501,12 @@ VACUUM_PLAN_STEP_SCHEMA = vol.Schema(
     {
         vol.Required("room_id"): str,
         vol.Required("kind"): "vacuum",
-        vol.Required("iterations"): vol.All(strict_integer, vol.Range(min=1, max=4)),
-        vol.Required("suction_level"): vol.All(strict_integer, vol.Range(min=0, max=3)),
+        vol.Required("iterations"): vol.All(
+            strict_integer, vol.Range(min=MIN_REPEATS, max=MAX_REPEATS)
+        ),
+        vol.Required("suction_level"): vol.All(
+            strict_integer, vol.Range(min=MIN_SUCTION_LEVEL, max=MAX_SUCTION_LEVEL)
+        ),
     },
     extra=vol.PREVENT_EXTRA,
 )
@@ -377,7 +514,9 @@ MOP_PLAN_STEP_SCHEMA = vol.Schema(
     {
         vol.Required("room_id"): str,
         vol.Required("kind"): "mop",
-        vol.Required("water_volume"): vol.All(strict_integer, vol.Range(min=1, max=5)),
+        vol.Required("water_volume"): vol.All(
+            strict_integer, vol.Range(min=MIN_WATER_VOLUME, max=MAX_WATER_VOLUME)
+        ),
     },
     extra=vol.PREVENT_EXTRA,
 )

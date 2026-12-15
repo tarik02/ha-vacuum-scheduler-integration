@@ -27,7 +27,7 @@ from .const import (
 )
 from .errors import SchedulerError
 from .model import ROOM_PATCH
-from .scheduler import SIGNAL_CHANGED, VacuumScheduler
+from .scheduler import SIGNAL_CHANGED, VacuumScheduler, scheduler_store
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 PLATFORMS = ["sensor"]
@@ -66,7 +66,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    await VacuumScheduler(hass, entry).store.async_remove()
+    await scheduler_store(hass, entry).async_remove()
 
 
 def _get_scheduler(

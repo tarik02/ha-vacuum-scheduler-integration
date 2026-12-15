@@ -6,7 +6,7 @@ from uuid import uuid4
 import voluptuous as vol
 
 from .errors import SchedulerError
-from .model import validate_plan_steps
+from .model import Favorite, FavoriteReference, RoomConfig, validate_plan_steps
 
 REFERENCE = vol.Schema(
     {vol.Required("id"): str, vol.Required("revision"): vol.All(int, vol.Range(min=1))}
@@ -20,7 +20,7 @@ FAVORITE = vol.Schema(
 )
 
 
-def find_favorite(favorites: list[dict[str, Any]], reference: dict[str, Any]) -> int:
+def find_favorite(favorites: list[Favorite], reference: FavoriteReference) -> int:
     for index, item in enumerate(favorites):
         if item["id"] == reference["id"] and item["revision"] == reference["revision"]:
             return index
@@ -28,7 +28,7 @@ def find_favorite(favorites: list[dict[str, Any]], reference: dict[str, Any]) ->
 
 
 def save_favorite(
-    favorites: list[dict[str, Any]], draft: dict[str, Any], rooms: dict[str, Any]
+    favorites: list[Favorite], draft: dict[str, Any], rooms: dict[str, RoomConfig]
 ) -> None:
     draft = FAVORITE(draft)
     ref = draft.get("previous")

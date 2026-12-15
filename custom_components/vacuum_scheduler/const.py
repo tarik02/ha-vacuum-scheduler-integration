@@ -23,12 +23,25 @@ DEFAULT_MOP_PASSES: Final = 1
 DEFAULT_MISSED_RUN_GRACE_MINUTES: Final = 180
 DEFAULT_MOP_AFTER_VACUUM_STRATEGY: Final = "per_room"
 
-CLEANING_MODES: Final = {
-    "vacuum": 0,
-    "mop": 1,
-    "vacuum_mop": 2,
-    "mop_after_vacuum": 3,
-}
+MIN_FREQUENCY_DAYS: Final = 1
+MAX_FREQUENCY_DAYS: Final = 3650
+MIN_REPEATS: Final = 1
+MAX_REPEATS: Final = 4
+MIN_SUCTION_LEVEL: Final = 0
+MAX_SUCTION_LEVEL: Final = 3
+MIN_WATER_VOLUME: Final = 1
+MAX_WATER_VOLUME: Final = 5
+MIN_MOP_PASSES: Final = 1
+MAX_MOP_PASSES: Final = 2
+
+CLEANING_MODES: Final = frozenset(
+    {
+        "vacuum",
+        "mop",
+        "vacuum_mop",
+        "mop_after_vacuum",
+    }
+)
 MOP_AFTER_VACUUM_STRATEGIES: Final = {
     "per_room",
     "after_all",
