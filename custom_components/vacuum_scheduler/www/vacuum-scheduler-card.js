@@ -1829,7 +1829,7 @@ function Kn(e) {
 	};
 }
 // src/styles.css?inline
-var qn = ".ha-vacuum-scheduler-card{flex-direction:column;gap:16px;min-width:0;padding:16px;display:flex;container-type:inline-size}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) section,:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) header,.ha-vacuum-scheduler-rooms{min-width:0}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) header{justify-content:space-between;align-items:center;gap:12px;display:flex}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) h2,:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) h3,:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) p{margin:0}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) h2{font-size:20px;font-weight:600}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) h3{margin-bottom:10px;font-size:15px;font-weight:600}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) p{color:var(--secondary-text-color);font-size:13px}.ha-vacuum-scheduler-card :where(ul,fieldset){border:0;min-width:0;margin:0;padding:0;list-style:none}.ha-vacuum-scheduler-header-switch{flex:none;align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-header-switch span{color:var(--secondary-text-color);font-size:12px;font-weight:600}.ha-vacuum-scheduler-toggle-switch{appearance:none;cursor:pointer;background:#5b6f7957;border:0;border-radius:999px;width:42px;height:24px;margin:0;transition:background .15s;display:inline-block;position:relative}.ha-vacuum-scheduler-toggle-switch:after{content:\"\";background:#fff;border-radius:50%;width:18px;height:18px;transition:transform .15s;position:absolute;top:3px;left:3px;box-shadow:0 1px 2px #0f172a3d}.ha-vacuum-scheduler-toggle-switch:checked,.ha-vacuum-scheduler-toggle-switch[data-checked]{background:var(--primary-color,#0f766e)}.ha-vacuum-scheduler-toggle-switch:checked:after,.ha-vacuum-scheduler-toggle-switch[data-checked]:after{transform:translate(18px)}.ha-vacuum-scheduler-toggle-switch:disabled,.ha-vacuum-scheduler-toggle-switch[data-disabled]{cursor:default;opacity:.5}.ha-vacuum-scheduler-room-checkbox{accent-color:var(--primary-color,#0f766e);flex:none;width:18px;height:18px;margin:0;display:inline-block}.ha-vacuum-scheduler-room-checkbox:disabled{cursor:default;opacity:.5}.ha-vacuum-scheduler-scheduler-picker{align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-scheduler-picker span{color:var(--secondary-text-color);font-size:12px;font-weight:600}.ha-vacuum-scheduler-scheduler-picker select{background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);font:inherit;border-radius:6px;min-width:240px;padding:8px 10px}.ha-vacuum-scheduler-card-editor{gap:16px;min-width:0;padding:4px 0;display:grid}.ha-vacuum-scheduler-card-editor-field,.ha-vacuum-scheduler-card-editor-features{gap:8px;min-width:0;display:grid}.ha-vacuum-scheduler-card-editor-features h3{color:var(--secondary-text-color);margin:0;font-size:12px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-ui-text-input{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;border-radius:6px;width:100%;min-width:0;min-height:40px;padding:8px 10px}.ha-vacuum-scheduler-ui-text-input:focus{border-color:var(--primary-color);outline:0}.ha-vacuum-scheduler-ui-text-input:disabled{cursor:default;opacity:.6}.ha-vacuum-scheduler-card-editor-feature-list{gap:8px;min-width:0;margin:0;padding:0;list-style:none;display:grid}.ha-vacuum-scheduler-card-editor-feature{background:var(--secondary-background-color);border:1px solid var(--divider-color);border-radius:6px;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;min-height:44px;padding:7px 10px;display:grid}.ha-vacuum-scheduler-card-editor-feature-title{color:var(--primary-text-color);text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:13px;font-weight:600;overflow:hidden}.ha-vacuum-scheduler-card-editor-feature-handle{justify-self:start;align-items:center}.ha-vacuum-scheduler-card-editor-drag-bars{background:linear-gradient(currentColor,currentColor) 50% 3px/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 50% 8px/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 50% 13px/14px 2px no-repeat;width:18px;height:18px;display:block}.ha-vacuum-scheduler-card-editor-feature-switch{justify-self:end}.ha-vacuum-scheduler-notice{background:var(--secondary-background-color);border-radius:8px;gap:3px;padding:9px 10px;display:grid}.ha-vacuum-scheduler-notice.ha-vacuum-scheduler-issue{background:color-mix(in srgb, var(--error-color) 14%, var(--secondary-background-color))}.ha-vacuum-scheduler-rooms{gap:8px;display:grid}.ha-vacuum-scheduler-strategy-field{justify-content:space-between;align-items:center;gap:12px;display:flex}.ha-vacuum-scheduler-ui-text-label,.ha-vacuum-scheduler-ui-select-label{color:var(--secondary-text-color);font-size:12px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-ui-select{min-width:170px;position:relative}.ha-vacuum-scheduler-ui-select-trigger{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);cursor:pointer;font:inherit;border-radius:6px;justify-content:space-between;align-items:center;width:100%;min-height:38px;padding:8px 10px;display:flex}.ha-vacuum-scheduler-ui-select-trigger:disabled,.ha-vacuum-scheduler-ui-select-trigger[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-ui-select-icon{flex:none;align-items:center;display:flex}.ha-vacuum-scheduler-ui-select-chevron{border-bottom:2px solid var(--secondary-text-color);border-right:2px solid var(--secondary-text-color);width:7px;height:7px;display:block;transform:translateY(-2px)rotate(45deg)}.ha-vacuum-scheduler-ui-select-positioner{z-index:30}.ha-vacuum-scheduler-ui-select-menu{background:var(--card-background-color);border:1px solid var(--divider-color);min-width:max(170px, var(--anchor-width));border-radius:6px;overflow:hidden;box-shadow:0 8px 18px #00000029}.ha-vacuum-scheduler-ui-select-list{display:grid}.ha-vacuum-scheduler-ui-select-item{color:var(--primary-text-color);cursor:pointer;font:inherit;text-align:start;-webkit-user-select:none;user-select:none;outline:none;padding:9px 10px}.ha-vacuum-scheduler-ui-select-item[data-highlighted],.ha-vacuum-scheduler-ui-select-item[data-selected]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-ui-select-item[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-section-head{justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;display:flex}.ha-vacuum-scheduler-section-head h3{margin-bottom:0;font-size:15px;font-weight:600}.ha-vacuum-scheduler-section-head-actions{flex:none;justify-content:flex-end;align-items:center;gap:6px;margin-left:auto;display:flex}.ha-vacuum-scheduler-rooms{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.ha-vacuum-scheduler-action-button{appearance:none;background:var(--secondary-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);cursor:pointer;font:inherit;white-space:nowrap;border-radius:6px;min-width:0;height:30px;padding:0 10px;font-size:12px;font-weight:700;line-height:1}.ha-vacuum-scheduler-action-button:hover{border-color:var(--primary-color)}.ha-vacuum-scheduler-action-button:disabled{color:var(--disabled-text-color);cursor:default;opacity:.55}.ha-vacuum-scheduler-error{background:var(--error-color);color:var(--text-primary-color);border-radius:8px;padding:10px}.ha-vacuum-scheduler-empty{color:var(--secondary-text-color);padding:12px 0}.ha-vacuum-scheduler-vacuum-status-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.ha-vacuum-scheduler-status-chip{background:var(--secondary-background-color);border-radius:6px;justify-content:space-between;align-items:start;gap:4px;min-height:48px;padding:8px 10px 7px;display:grid}.ha-vacuum-scheduler-status-chip-label{align-items:center;gap:6px;min-width:0;display:flex}.ha-vacuum-scheduler-status-chip-label ha-icon{--mdc-icon-size:17px;color:var(--secondary-text-color);flex:none}.ha-vacuum-scheduler-status-chip strong{color:var(--secondary-text-color);text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500;line-height:1;overflow:hidden}.ha-vacuum-scheduler-status-chip span{color:var(--primary-text-color);text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:13px;font-weight:600;line-height:1;overflow:hidden}.ha-vacuum-scheduler-timeline-actions,.ha-vacuum-scheduler-timeline-main,.ha-vacuum-scheduler-timeline-side,.ha-vacuum-scheduler-run-meta{align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-timeline-actions{flex-wrap:wrap;justify-content:flex-end}.ha-vacuum-scheduler-run-meta{color:var(--secondary-text-color);justify-content:space-between;margin-bottom:10px;font-size:12px}.ha-vacuum-scheduler-timeline-list{gap:8px;display:grid}.ha-vacuum-scheduler-timeline-item{background:var(--secondary-background-color);border-radius:8px;justify-content:space-between;align-items:center;gap:10px;padding:10px;display:flex}.ha-vacuum-scheduler-timeline-main{min-width:0}.ha-vacuum-scheduler-timeline-copy{gap:2px;min-width:0;display:grid}.ha-vacuum-scheduler-timeline-copy strong{color:var(--secondary-text-color);font-size:12px;font-weight:500}.ha-vacuum-scheduler-timeline-copy span,.ha-vacuum-scheduler-timeline-badge{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-timeline-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-running{border:1px solid color-mix(in srgb, var(--primary-color) 40%, transparent)}.ha-vacuum-scheduler-timeline-badge{background:color-mix(in srgb, var(--primary-color) 14%, transparent);border-radius:999px;padding:3px 8px}.ha-vacuum-scheduler-timeline-detail{color:var(--secondary-text-color);white-space:nowrap;font-size:12px}.ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-queued{border:1px solid color-mix(in srgb, var(--primary-color) 24%, transparent)}.ha-vacuum-scheduler-clean-state,.ha-vacuum-scheduler-section-empty{background:var(--secondary-background-color);text-align:center;border-radius:8px;place-items:center;gap:4px;padding:12px;display:grid}.ha-vacuum-scheduler-clean-state{box-sizing:border-box;flex:auto;align-content:center}.ha-vacuum-scheduler-rooms-empty{grid-column:1/-1}.ha-vacuum-scheduler-clean-state ha-icon,.ha-vacuum-scheduler-section-empty ha-icon{--mdc-icon-size:28px;color:var(--primary-color)}.ha-vacuum-scheduler-clean-state strong,.ha-vacuum-scheduler-section-empty strong{color:var(--primary-text-color);font-size:13px}.ha-vacuum-scheduler-clean-state span,.ha-vacuum-scheduler-section-empty span{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-room-mini-action,.ha-vacuum-scheduler-action-button{appearance:none;cursor:pointer;font:inherit;white-space:nowrap;border-radius:6px;min-width:0;font-size:11px;font-weight:700;line-height:1}.ha-vacuum-scheduler-room-mini-action{background:var(--secondary-background-color);border:1px solid var(--divider-color);color:var(--secondary-text-color);height:26px;padding:0 7px}.ha-vacuum-scheduler-room-mini-action:hover{color:var(--primary-text-color)}.ha-vacuum-scheduler-room-mini-action:disabled{cursor:default;opacity:.45}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) article{border:1px solid var(--divider-color);border-radius:8px;min-width:0;padding:10px}article.ha-vacuum-scheduler-due{border-color:var(--primary-color)}.ha-vacuum-scheduler-checkbox-row{color:var(--secondary-text-color);align-items:center;gap:6px;font-size:12px;font-weight:500;display:flex}.ha-vacuum-scheduler-room-head{justify-content:space-between;align-items:center;gap:12px;display:flex}.ha-vacuum-scheduler-room-head-actions{flex:none;align-items:center;gap:4px;min-width:0;display:flex}.ha-vacuum-scheduler-room-enabled-switch{margin-inline-start:6px}.ha-vacuum-scheduler-room-mini-action.ha-vacuum-scheduler-selected{background:color-mix(in srgb, var(--primary-color) 16%, transparent);border-color:color-mix(in srgb, var(--primary-color) 42%, var(--divider-color));color:var(--primary-color)}.ha-vacuum-scheduler-room-expand{appearance:none;color:var(--secondary-text-color);cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;align-items:center;width:36px;min-width:0;height:36px;padding:0;display:flex}.ha-vacuum-scheduler-room-expand:hover{background:var(--secondary-background-color)}.ha-vacuum-scheduler-room-expand ha-icon{--mdc-icon-size:20px}.ha-vacuum-scheduler-room-title span{color:var(--primary-text-color);font-size:15px;font-weight:600}.ha-vacuum-scheduler-room-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0;display:grid}.ha-vacuum-scheduler-room-controls.ha-vacuum-scheduler-disabled{opacity:.48}.ha-vacuum-scheduler-room-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0;margin-top:8px;display:grid}.ha-vacuum-scheduler-room-summary.ha-vacuum-scheduler-disabled{opacity:.52}.ha-vacuum-scheduler-room-summary span{background:var(--secondary-background-color);color:var(--primary-text-color);text-overflow:ellipsis;white-space:nowrap;border-radius:6px;align-items:center;gap:4px;min-width:0;min-height:26px;padding:0 7px;font-size:12px;display:flex;overflow:hidden}.ha-vacuum-scheduler-room-summary ha-icon{--mdc-icon-size:15px;color:var(--secondary-text-color);flex:none}.ha-vacuum-scheduler-room-summary strong{color:var(--secondary-text-color);flex:none;font-size:10px;font-weight:700}.ha-vacuum-scheduler-compact-field{background:var(--secondary-background-color);border-radius:7px;grid-template-columns:52px minmax(0,1fr);align-items:center;column-gap:8px;min-width:0;min-height:32px;padding:3px 6px;display:grid}.ha-vacuum-scheduler-field-control{min-width:0}.ha-vacuum-scheduler-readonly-value{color:var(--primary-text-color);text-align:right;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:12px;overflow:hidden}.ha-vacuum-scheduler-frequency-field{min-width:0}.ha-vacuum-scheduler-frequency-control{justify-content:space-between;align-items:center;gap:6px;display:flex}.ha-vacuum-scheduler-frequency-stepper{grid-template-columns:24px 42px 24px;min-width:0;display:grid}.ha-vacuum-scheduler-number-stepper-root{display:contents}.ha-vacuum-scheduler-frequency-field button,.ha-vacuum-scheduler-room-schedule-field button{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;border-radius:0;justify-content:center;align-items:center;width:24px;min-width:0;height:24px;padding:0;display:flex}.ha-vacuum-scheduler-frequency-stepper button:first-child{border-radius:6px 0 0 6px}.ha-vacuum-scheduler-frequency-stepper button:last-child{border-inline-start:0;border-radius:0 6px 6px 0}.ha-vacuum-scheduler-frequency-field button:disabled,.ha-vacuum-scheduler-frequency-field button[data-disabled],.ha-vacuum-scheduler-room-schedule-field button:disabled,.ha-vacuum-scheduler-room-schedule-field button[data-disabled]{cursor:default;opacity:.45}.ha-vacuum-scheduler-frequency-field button ha-icon,.ha-vacuum-scheduler-room-schedule-field button ha-icon{--mdc-icon-size:16px}.ha-vacuum-scheduler-frequency-field input,.ha-vacuum-scheduler-room-schedule-field input{appearance:textfield;background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;text-align:center;border-inline-start:0;border-radius:0;width:42px;min-width:0;height:24px;padding:0 4px;font-size:13px}.ha-vacuum-scheduler-frequency-field input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-frequency-field input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-room-schedule-field input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-room-schedule-field input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-control-label{color:var(--secondary-text-color);white-space:nowrap;font-size:11px;font-weight:600;line-height:1}.ha-vacuum-scheduler-segment-group{background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:7px;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;min-width:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-segment-group button{appearance:none;border:0;border-inline-end:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;font:inherit;background:0 0;justify-content:center;align-items:center;gap:3px;min-width:0;min-height:24px;padding:0 5px;font-size:12px;font-weight:600;display:flex}.ha-vacuum-scheduler-segment-group button:last-child{border-inline-end:0}.ha-vacuum-scheduler-segment-group button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-segment-group button[data-pressed]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-segment-group button:disabled,.ha-vacuum-scheduler-segment-group button[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-segment-group ha-icon{--mdc-icon-size:16px;flex:none}.ha-vacuum-scheduler-mode-segments ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-add-btn{appearance:none;color:var(--secondary-text-color);cursor:pointer;background:0 0;border:0;border-radius:50%;flex:none;justify-content:center;align-items:center;width:32px;min-width:0;height:32px;padding:0;display:flex}.ha-vacuum-scheduler-add-btn:hover{background:var(--secondary-background-color)}.ha-vacuum-scheduler-add-btn:disabled{cursor:default;opacity:.45}.ha-vacuum-scheduler-add-btn ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-schedule-list{gap:8px;display:grid}.ha-vacuum-scheduler-schedule-rows{gap:8px;width:100%;min-height:48px;margin:0;padding:0;list-style:none;display:grid}.ha-vacuum-scheduler-schedule-item{border:1px solid var(--divider-color);border-radius:8px;grid-template-columns:20px 48px minmax(0,1fr) minmax(88px,108px) 32px;align-items:center;gap:6px;min-width:0;min-height:42px;padding:5px 7px;list-style:none;display:grid}.ha-vacuum-scheduler-schedule-days,.ha-vacuum-scheduler-schedule-time{background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;border-radius:6px;width:100%;min-width:0;min-height:30px;font-size:13px}.ha-vacuum-scheduler-schedule-days{grid-template-columns:repeat(7,minmax(0,1fr));padding:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-schedule-days button{appearance:none;border:0;border-right:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;font:inherit;background:0 0;justify-content:center;align-items:center;min-width:0;min-height:28px;padding:0;font-size:11px;font-weight:700;line-height:1;display:flex}.ha-vacuum-scheduler-schedule-days button:last-child{border-right:0}.ha-vacuum-scheduler-schedule-days button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-schedule-days button[data-pressed]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-schedule-days button:disabled,.ha-vacuum-scheduler-schedule-days button[data-disabled]{cursor:default}.ha-vacuum-scheduler-ui-tooltip-positioner{z-index:20}.ha-vacuum-scheduler-ui-tooltip{background:var(--primary-text-color,#1c1c1c);color:var(--card-background-color,#fff);font:inherit;pointer-events:none;border-radius:5px;max-width:220px;padding:5px 7px;font-size:11px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-schedule-time{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2px;height:30px;padding:0 5px;display:grid}.ha-vacuum-scheduler-schedule-time input{appearance:textfield;color:var(--primary-text-color);font:inherit;text-align:center;background:0 0;border:0;min-width:0;height:100%;padding:0;font-size:13px;font-weight:700}.ha-vacuum-scheduler-schedule-time input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-schedule-time input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-schedule-time input:focus{outline:0}.ha-vacuum-scheduler-schedule-time:focus-within{border-color:var(--primary-color)}.ha-vacuum-scheduler-schedule-time span{color:var(--secondary-text-color);font-size:13px;font-weight:700;line-height:1}.ha-vacuum-scheduler-drag-handle{color:var(--secondary-text-color);cursor:grab;background:0 0;border:0;justify-content:center;min-width:20px;padding:0;display:inline-flex}.ha-vacuum-scheduler-drag-handle ha-icon{--mdc-icon-size:18px;pointer-events:none}.ha-vacuum-scheduler-drag-handle:hover,.ha-vacuum-scheduler-drag-handle:focus-visible{color:var(--primary-text-color)}.ha-vacuum-scheduler-drag-handle:active{cursor:grabbing}.ha-vacuum-scheduler-schedule-enabled{justify-self:center;min-width:0;max-width:48px}.ha-vacuum-scheduler-delete-btn{appearance:none;color:var(--error-color);cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;justify-self:center;align-items:center;width:32px;min-width:0;height:32px;padding:0;display:flex}.ha-vacuum-scheduler-delete-btn:hover{background:color-mix(in srgb, var(--error-color) 10%, transparent)}.ha-vacuum-scheduler-delete-btn:disabled{cursor:default;opacity:.45}.ha-vacuum-scheduler-delete-btn ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-schedule-error{color:var(--error-color);margin:0;font-size:12px}@media (width<=760px){.ha-vacuum-scheduler-section-head{flex-direction:column;align-items:stretch}[data-layout-id=schedule-section]>.ha-vacuum-scheduler-section-head,[data-layout-id=current-run]>.ha-vacuum-scheduler-section-head,[data-layout-id=rooms-section]>.ha-vacuum-scheduler-section-head{flex-direction:row;align-items:center}[data-layout-id=schedule-section] .ha-vacuum-scheduler-add-btn{margin-left:auto}.ha-vacuum-scheduler-rooms{grid-template-columns:1fr}.ha-vacuum-scheduler-room-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ha-vacuum-scheduler-schedule-item{grid-template-columns:20px 48px minmax(0,1fr) 32px}.ha-vacuum-scheduler-schedule-days{grid-area:2/1/auto/-1}.ha-vacuum-scheduler-schedule-time{grid-area:1/3}.ha-vacuum-scheduler-delete-btn,.ha-vacuum-scheduler-drag-handle,.ha-vacuum-scheduler-schedule-enabled{grid-row:1}}@media (width<=420px){.ha-vacuum-scheduler-room-controls{grid-template-columns:1fr}.ha-vacuum-scheduler-compact-field{grid-template-columns:58px minmax(0,1fr)}.ha-vacuum-scheduler-frequency-stepper{grid-template-columns:28px 64px 28px}.ha-vacuum-scheduler-frequency-field button{width:28px}.ha-vacuum-scheduler-frequency-field input{width:64px}}.ha-vacuum-scheduler-cleaning-plan-card{color:var(--ha-color-text-primary,var(--primary-text-color));font-family:var(--ha-font-family-body,Roboto, \"Noto Sans\", sans-serif);gap:var(--ha-space-3,12px);padding:var(--ha-space-4,16px);position:relative}.ha-vacuum-scheduler-cleaning-plan-card,.ha-vacuum-scheduler-cleaning-plan-card *{box-sizing:border-box}.ha-vacuum-scheduler-cleaning-plan-card [data-layout-id=current-run],.ha-vacuum-scheduler-cleaning-plan-card>.ha-vacuum-scheduler-view-frame{flex-direction:column;flex:auto;min-height:0;display:flex}.ha-vacuum-scheduler-card-header{align-items:center;gap:var(--ha-space-2,8px);grid-template-columns:minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-card-header-copy{min-width:0}.ha-vacuum-scheduler-card-header-copy h2,.ha-vacuum-scheduler-card-header-copy p{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.ha-vacuum-scheduler-card-header-copy p,.ha-vacuum-scheduler-view-head-copy p{color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-card-header-actions,.ha-vacuum-scheduler-view-head-actions,.ha-vacuum-scheduler-timeline-main,.ha-vacuum-scheduler-timeline-side,.ha-vacuum-scheduler-footer-actions,.ha-vacuum-scheduler-inline-error-actions{align-items:center;gap:var(--ha-space-2,8px);display:flex}.ha-vacuum-scheduler-card-header-actions,.ha-vacuum-scheduler-view-head-actions{flex:none;justify-content:flex-end}.ha-vacuum-scheduler-icon-button{appearance:none;color:var(--ha-color-text-secondary,var(--secondary-text-color));cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;align-items:center;min-width:0;padding:0;display:inline-flex}.ha-vacuum-scheduler-icon-button:hover{background:var(--ha-color-fill-neutral-normal-hover,var(--secondary-background-color));color:var(--ha-color-text-primary,var(--primary-text-color))}.ha-vacuum-scheduler-touch-button{width:40px;height:40px}.ha-vacuum-scheduler-touch-button ha-icon{--mdc-icon-size:21px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);color:var(--ha-color-text-primary,var(--primary-text-color));height:40px;padding:0 var(--ha-space-3,12px);justify-content:center;align-items:center;gap:5px;font-size:12px;display:inline-flex}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button:hover{background:var(--ha-color-fill-neutral-normal-hover,var(--secondary-background-color));border-color:var(--ha-color-border-neutral-normal,var(--divider-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button:disabled{color:var(--ha-color-text-disabled,var(--disabled-text-color));opacity:.55}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-primary-action{background:var(--ha-color-fill-primary-loud-resting,var(--primary-color));border-color:var(--ha-color-border-primary-loud,var(--primary-color));color:var(--ha-color-on-primary-loud,var(--text-primary-color,#fff))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-primary-action:hover{background:var(--ha-color-fill-primary-loud-hover,var(--primary-color));border-color:var(--ha-color-border-primary-loud,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-danger-action{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));border-color:var(--ha-color-border-danger-normal,var(--error-color));color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-view-frame{align-self:stretch;gap:var(--ha-space-3,12px);flex-direction:column;min-width:0;min-height:100%;display:flex}.ha-vacuum-scheduler-view-head{align-items:center;gap:var(--ha-space-2,8px);grid-template-columns:40px minmax(0,1fr) auto;min-height:44px;display:grid}.ha-vacuum-scheduler-view-head-copy{min-width:0}.ha-vacuum-scheduler-view-head-copy h3,.ha-vacuum-scheduler-view-head-copy p{margin:0}.ha-vacuum-scheduler-view-head-copy h3{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px}.ha-vacuum-scheduler-view-head-copy p{font-size:12px}.ha-vacuum-scheduler-view-scroll{align-content:start;gap:var(--ha-space-3,12px);flex:auto;min-width:0;min-height:0;display:grid}.ha-vacuum-scheduler-footer-actions{padding-top:var(--ha-space-2,8px);flex-wrap:wrap;justify-content:flex-end;margin-top:auto}.ha-vacuum-scheduler-flow-actions{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));width:100%;display:grid}.ha-vacuum-scheduler-flow-actions .ha-vacuum-scheduler-action-button{width:100%;height:44px}.ha-vacuum-scheduler-run-actions{grid-template-columns:repeat(3,minmax(0,1fr))}@container (width<=310px){.ha-vacuum-scheduler-flow-actions .ha-vacuum-scheduler-action-button ha-icon{display:none}}@container (width<=360px){.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button ha-icon{display:none}.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button{font-size:11px}}.ha-vacuum-scheduler-quick{--accent:var(--ha-color-on-primary-normal,var(--primary-color));--line:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:minmax(0,1fr);gap:16px;display:grid}.ha-vacuum-scheduler-quick button:not(.ha-vacuum-scheduler-action-button){font:inherit;color:var(--accent);cursor:pointer;overflow-wrap:anywhere;background:0 0;border:0;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:40px;padding:4px;font-size:13px;font-weight:500;display:flex}.ha-vacuum-scheduler-quick button:disabled{opacity:.6;cursor:default}.ha-vacuum-scheduler-quick small{color:var(--secondary-text-color);margin-top:3px;font-size:12px;font-weight:400;display:block}.ha-vacuum-scheduler-quick ha-icon{--mdc-icon-size:20px;flex:none}.ha-vacuum-scheduler-quick :is(.quick-heading,.quick-tools,.quick-favorites){justify-content:space-between;align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-quick .quick-heading{min-height:40px;margin:-8px 0 2px}.ha-vacuum-scheduler-quick .quick-heading h3{margin:0}.ha-vacuum-scheduler-quick .quick-favorites{flex-wrap:wrap;justify-content:flex-start}.ha-vacuum-scheduler-quick .quick-favorites button{background:color-mix(in srgb, var(--accent) 10%, transparent);text-align:left;border-radius:22px;max-width:100%;padding:6px 12px}.ha-vacuum-scheduler-quick .quick-rooms,.ha-vacuum-scheduler-quick .quick-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;display:grid}.ha-vacuum-scheduler-quick .quick-modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.ha-vacuum-scheduler-quick .quick-rooms button,.ha-vacuum-scheduler-quick .quick-modes button{color:inherit;border:1px solid var(--line);border-radius:12px}.ha-vacuum-scheduler-quick .quick-rooms button{text-align:left;justify-content:space-between;min-height:64px;padding:10px;font-size:15px}.ha-vacuum-scheduler-quick .quick-rooms ha-icon{color:var(--secondary-text-color)}.ha-vacuum-scheduler-quick .quick-modes button{-webkit-hyphens:auto;hyphens:auto;flex-direction:column;padding:8px 2px;font-size:12px}.ha-vacuum-scheduler-quick button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)}.ha-vacuum-scheduler-quick button[aria-pressed=true] ha-icon{color:var(--accent)}.ha-vacuum-scheduler-quick .ha-vacuum-scheduler-primary-action{border-radius:12px;width:100%;height:48px;font-size:16px}.ha-vacuum-scheduler-quick .ha-vacuum-scheduler-primary-action:disabled{color:var(--secondary-text-color);background:var(--secondary-background-color);opacity:1;border-color:#0000}.ha-vacuum-scheduler-favorite label{gap:6px;font-size:13px;font-weight:500;display:grid}.ha-vacuum-scheduler-favorite p{margin-top:6px}.ha-vacuum-scheduler-favorite [role=alert]{color:var(--error-color)}.ha-vacuum-scheduler-favorite input{font:inherit;color:inherit;border:1px solid var(--ha-color-border-neutral-normal,var(--divider-color));background:0 0;border-radius:8px;flex:1;min-width:0;padding:10px;font-size:16px}.ha-vacuum-scheduler-queue .ha-vacuum-scheduler-section-head-actions{margin-bottom:8px}.ha-vacuum-scheduler-queue summary{cursor:pointer;color:var(--primary-color);padding:14px 0;font-size:14px}.ha-vacuum-scheduler-progress{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border-radius:12px;gap:12px;padding:16px;display:grid}.ha-vacuum-scheduler-progress div{overflow-wrap:anywhere;gap:4px;display:grid}.ha-vacuum-scheduler-progress span{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-progress progress{accent-color:var(--primary-color);width:100%;height:8px}.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button{white-space:normal;overflow-wrap:anywhere;min-width:0;padding:0 4px}.ha-vacuum-scheduler-next-cleanup{border-top:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));align-items:center;gap:var(--ha-space-3,12px);min-height:44px;padding-top:var(--ha-space-2,8px);justify-content:space-between;display:flex}.ha-vacuum-scheduler-next-cleanup .ha-vacuum-scheduler-action-button{white-space:normal;flex-shrink:0;max-width:46%}.ha-vacuum-scheduler-next-cleanup>div{align-items:baseline;gap:var(--ha-space-1,4px) var(--ha-space-2,8px);flex-wrap:wrap;min-width:0;display:flex}.ha-vacuum-scheduler-next-cleanup span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-next-cleanup strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px;font-weight:500}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head{margin-bottom:var(--ha-space-2,8px);flex-direction:row;align-items:center}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head>div{min-width:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head-actions-only{justify-content:flex-end}.ha-vacuum-scheduler-active-queue-head p{font-size:12px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-list{gap:6px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border-radius:var(--ha-border-radius-md,8px);gap:var(--ha-space-2,8px);min-height:52px;padding:var(--ha-space-2,8px);border:1px solid #0000}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-running,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-queued{border-color:var(--ha-color-border-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-main{min-width:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-copy strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px;font-weight:600}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-copy span{color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-badge{background:var(--ha-color-fill-primary-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-status-failed{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-queue-step-editable{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr) 40px;display:grid}.ha-vacuum-scheduler-queue-step:not(.ha-vacuum-scheduler-queue-step-editable){grid-template-columns:minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-active-step-actions{gap:var(--ha-space-1,4px);display:flex}.ha-vacuum-scheduler-active-step-actions .ha-vacuum-scheduler-action-button{height:36px;padding-inline:var(--ha-space-2,8px)}.ha-vacuum-scheduler-queue-step[data-dragging=true],.ha-vacuum-scheduler-plan-step[data-dragging=true]{box-shadow:var(--ha-card-box-shadow,0 4px 12px #0000002e);opacity:.82;z-index:2}.ha-vacuum-scheduler-plan-step{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-icon{--mdc-icon-size:25px}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-side{flex-wrap:nowrap;gap:0}.ha-vacuum-scheduler-sort-handle{touch-action:none;border-radius:50%;justify-content:center;align-items:center;width:40px;height:40px}.ha-vacuum-scheduler-sort-handle ha-icon{--mdc-icon-size:22px}.ha-vacuum-scheduler-selected-room-row{border-color:var(--ha-color-border-primary-normal,var(--primary-color));grid-template-columns:40px minmax(0,1fr) 40px;display:grid}.ha-vacuum-scheduler-settings-order-row{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr);display:grid}.ha-vacuum-scheduler-available-room-row{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color))}.ha-vacuum-scheduler-picker-section{gap:6px;display:grid}.ha-vacuum-scheduler-picker-section .ha-vacuum-scheduler-section-head{margin-bottom:0}.ha-vacuum-scheduler-compact-empty{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px dashed var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);color:var(--ha-color-text-secondary,var(--secondary-text-color));min-height:44px;padding:var(--ha-space-2,8px) 10px;align-items:center;font-size:12px;display:flex}.ha-vacuum-scheduler-plan-editor{gap:var(--ha-space-2,8px);display:grid}.ha-vacuum-scheduler-plan-editor .ha-vacuum-scheduler-compact-field{grid-template-columns:74px minmax(0,1fr);min-height:52px}.ha-vacuum-scheduler-touch-segments button{min-height:40px}.ha-vacuum-scheduler-inline-error{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-danger-normal,var(--error-color));border-radius:var(--ha-border-radius-md,8px);gap:var(--ha-space-2,8px);padding:10px;display:grid}.ha-vacuum-scheduler-inline-error-copy{align-items:flex-start;gap:var(--ha-space-2,8px);display:flex}.ha-vacuum-scheduler-inline-error-copy>ha-icon{--mdc-icon-size:22px;color:var(--ha-color-on-danger-normal,var(--error-color));flex:none}.ha-vacuum-scheduler-inline-error-copy>div{gap:2px;display:grid}.ha-vacuum-scheduler-inline-error-copy strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px}.ha-vacuum-scheduler-inline-error-copy span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-inline-error-actions{flex-wrap:wrap;justify-content:flex-end}.ha-vacuum-scheduler-confirmation-backdrop,.ha-vacuum-scheduler-confirmation-viewport{position:absolute;inset:0}.ha-vacuum-scheduler-confirmation-backdrop{background:var(--ha-color-overlay-backdrop,#00000070);border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));z-index:30}.ha-vacuum-scheduler-confirmation-viewport{padding:var(--ha-space-4,16px);z-index:31;justify-content:center;align-items:center;display:flex}.ha-vacuum-scheduler-confirmation-dialog{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border:1px solid var(--ha-color-border-neutral-normal,var(--divider-color));border-radius:var(--ha-border-radius-lg,12px);box-shadow:var(--ha-card-box-shadow,0 8px 24px #0000003d);gap:var(--ha-space-3,12px);max-width:320px;padding:var(--ha-space-4,16px);width:100%;display:grid}.ha-vacuum-scheduler-confirmation-dialog>ha-icon{--mdc-icon-size:28px;color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-confirmation-copy{gap:var(--ha-space-1,4px);display:grid}.ha-vacuum-scheduler-confirmation-title,.ha-vacuum-scheduler-confirmation-description{margin:0}.ha-vacuum-scheduler-confirmation-title{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px;font-weight:600}.ha-vacuum-scheduler-confirmation-description{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:13px;line-height:1.4}.ha-vacuum-scheduler-confirmation-actions{gap:var(--ha-space-2,8px);grid-template-columns:repeat(2,minmax(0,1fr));display:grid}.ha-vacuum-scheduler-confirmation-actions .ha-vacuum-scheduler-action-button{white-space:normal;width:100%;height:auto;min-height:44px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-confirm-action{background:var(--ha-color-fill-danger-loud-resting,var(--error-color));border-color:var(--ha-color-border-danger-loud,var(--error-color));color:var(--ha-color-on-danger-loud,#fff)}.ha-vacuum-scheduler-settings-tabs{z-index:2;position:sticky;top:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group{background:var(--ha-color-form-background,var(--secondary-background-color));border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button[data-pressed]{background:var(--ha-color-fill-primary-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border:0;border-bottom:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:0;min-height:48px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs button{color:var(--ha-color-text-secondary,var(--secondary-text-color));min-height:48px;padding:0 var(--ha-space-3,12px);background:0 0;border:0;border-bottom:3px solid #0000;border-radius:0;font-size:14px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs button[data-pressed]{border-bottom-color:var(--ha-color-border-primary-normal,var(--primary-color));color:var(--ha-color-on-primary-normal,var(--primary-color));background:0 0}.ha-vacuum-scheduler-settings-rooms,.ha-vacuum-scheduler-settings-rooms .ha-vacuum-scheduler-rooms{gap:var(--ha-space-2,8px);display:grid}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border-color:var(--ha-card-border-color,var(--ha-color-border-neutral-quiet,var(--divider-color)));border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));gap:0;padding:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-head{min-height:52px;padding:0 var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-title span{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px}.ha-vacuum-scheduler-room-settings-meta{gap:var(--ha-space-2,8px);grid-template-columns:repeat(2,auto);display:grid}.ha-vacuum-scheduler-room-settings-meta>span{justify-items:end;line-height:1.2;display:grid}.ha-vacuum-scheduler-room-settings-meta small{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:10px}.ha-vacuum-scheduler-room-settings-meta strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:11px;font-weight:500}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-controls{padding-bottom:var(--ha-space-1,4px);grid-template-columns:minmax(0,1fr);gap:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-compact-field{min-height:52px;padding:6px var(--ha-space-3,12px);background:0 0;border-radius:0;grid-template-columns:82px minmax(0,1fr)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-segment-group button{min-height:40px;padding-inline:var(--ha-space-1,4px);font-size:13px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-stepper{grid-template-columns:40px 56px 40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-control{justify-content:flex-end}.ha-vacuum-scheduler-room-schedule-control{align-items:center;gap:var(--ha-space-1,4px);justify-content:flex-end;min-width:0;display:flex}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field{grid-template-columns:74px minmax(0,1fr)}.ha-vacuum-scheduler-room-schedule-control .ha-vacuum-scheduler-room-enabled-switch{margin-inline:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field .ha-vacuum-scheduler-frequency-stepper{grid-template-columns:30px 40px 30px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field button{width:30px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field input,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-field button{width:40px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-field input{width:56px;height:40px}.ha-vacuum-scheduler-settings-preferences{gap:var(--ha-space-3,12px);display:grid}.ha-vacuum-scheduler-preference-row{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);align-items:center;gap:var(--ha-space-3,12px);min-height:56px;padding:var(--ha-space-2,8px) var(--ha-space-3,12px);justify-content:space-between;display:flex}.ha-vacuum-scheduler-preference-row>div{gap:2px;display:grid}.ha-vacuum-scheduler-preference-row strong{font-size:13px}.ha-vacuum-scheduler-preference-row span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-strategy-field{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);min-height:56px;padding:var(--ha-space-2,8px) var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-rows{gap:var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-item{gap:var(--ha-space-2,8px);grid-template-columns:40px 48px minmax(0,1fr) 40px;padding:10px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-add-btn,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-delete-btn,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-item>.ha-vacuum-scheduler-drag-handle{align-items:center;width:40px;min-width:40px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-days button,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-time{min-height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-time{grid-area:1/3;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-days{grid-area:2/1/auto/-1}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch{background:var(--ha-color-fill-neutral-loud-resting,var(--switch-unchecked-track-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch:checked,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch[data-checked]{background:var(--ha-color-fill-primary-loud-resting,var(--switch-checked-track-color))}@media (width<=520px){.ha-vacuum-scheduler-cleaning-plan-card{gap:var(--ha-space-3,12px);padding:var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button{padding-inline:var(--ha-space-2,8px)}.ha-vacuum-scheduler-card-header-actions{gap:var(--ha-space-1,4px)}.ha-vacuum-scheduler-plan-step{grid-template-columns:40px minmax(0,1fr)}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-side{grid-column:2;justify-self:end}.ha-vacuum-scheduler-queue-step.ha-vacuum-scheduler-running{grid-template-columns:minmax(0,1fr)}.ha-vacuum-scheduler-queue-step.ha-vacuum-scheduler-running .ha-vacuum-scheduler-timeline-side{justify-self:stretch}.ha-vacuum-scheduler-active-step-actions,.ha-vacuum-scheduler-active-step-actions .ha-vacuum-scheduler-action-button{flex:1 1 0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-head{padding-block:var(--ha-space-2,8px);align-items:flex-start}.ha-vacuum-scheduler-room-settings-meta{gap:var(--ha-space-1,4px)}}", Jn = /* @__PURE__ */ ie(/* @__PURE__ */ z(), /* @__PURE__ */ D()), Yn = (e, t) => /* @__PURE__ */ ie(/* @__PURE__ */ ee(), /* @__PURE__ */ w(), /* @__PURE__ */ E(e), /* @__PURE__ */ T(t)), Xn = /* @__PURE__ */ R([
+var qn = ".ha-vacuum-scheduler-card{flex-direction:column;gap:16px;min-width:0;padding:16px;display:flex;container-type:inline-size}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) section,:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) header,.ha-vacuum-scheduler-rooms{min-width:0}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) header{justify-content:space-between;align-items:center;gap:12px;display:flex}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) h2,:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) h3,:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) p{margin:0}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) h2{font-size:20px;font-weight:600}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) h3{margin-bottom:10px;font-size:15px;font-weight:600}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) p{color:var(--secondary-text-color);font-size:13px}.ha-vacuum-scheduler-card :where(ul,fieldset){border:0;min-width:0;margin:0;padding:0;list-style:none}.ha-vacuum-scheduler-toggle-switch{appearance:none;cursor:pointer;background:#5b6f7957;border:0;border-radius:999px;width:42px;height:24px;margin:0;transition:background .15s;display:inline-block;position:relative}.ha-vacuum-scheduler-toggle-switch:after{content:\"\";background:#fff;border-radius:50%;width:18px;height:18px;transition:transform .15s;position:absolute;top:3px;left:3px;box-shadow:0 1px 2px #0f172a3d}.ha-vacuum-scheduler-toggle-switch:checked,.ha-vacuum-scheduler-toggle-switch[data-checked]{background:var(--primary-color,#0f766e)}.ha-vacuum-scheduler-toggle-switch:checked:after,.ha-vacuum-scheduler-toggle-switch[data-checked]:after{transform:translate(18px)}.ha-vacuum-scheduler-toggle-switch:disabled,.ha-vacuum-scheduler-toggle-switch[data-disabled]{cursor:default;opacity:.5}.ha-vacuum-scheduler-card-editor{gap:16px;min-width:0;padding:4px 0;display:grid}.ha-vacuum-scheduler-card-editor-field{gap:8px;min-width:0;display:grid}.ha-vacuum-scheduler-ui-text-input{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;border-radius:6px;width:100%;min-width:0;min-height:40px;padding:8px 10px}.ha-vacuum-scheduler-ui-text-input:focus{border-color:var(--primary-color);outline:0}.ha-vacuum-scheduler-ui-text-input:disabled{cursor:default;opacity:.6}.ha-vacuum-scheduler-strategy-field{justify-content:space-between;align-items:center;gap:12px;display:flex}.ha-vacuum-scheduler-ui-text-label,.ha-vacuum-scheduler-ui-select-label{color:var(--secondary-text-color);font-size:12px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-ui-select{min-width:170px;position:relative}.ha-vacuum-scheduler-ui-select-trigger{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);cursor:pointer;font:inherit;border-radius:6px;justify-content:space-between;align-items:center;width:100%;min-height:38px;padding:8px 10px;display:flex}.ha-vacuum-scheduler-ui-select-trigger:disabled,.ha-vacuum-scheduler-ui-select-trigger[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-ui-select-icon{flex:none;align-items:center;display:flex}.ha-vacuum-scheduler-ui-select-chevron{border-bottom:2px solid var(--secondary-text-color);border-right:2px solid var(--secondary-text-color);width:7px;height:7px;display:block;transform:translateY(-2px)rotate(45deg)}.ha-vacuum-scheduler-ui-select-positioner{z-index:30}.ha-vacuum-scheduler-ui-select-menu{background:var(--card-background-color);border:1px solid var(--divider-color);min-width:max(170px, var(--anchor-width));border-radius:6px;overflow:hidden;box-shadow:0 8px 18px #00000029}.ha-vacuum-scheduler-ui-select-list{display:grid}.ha-vacuum-scheduler-ui-select-item{color:var(--primary-text-color);cursor:pointer;font:inherit;text-align:start;-webkit-user-select:none;user-select:none;outline:none;padding:9px 10px}.ha-vacuum-scheduler-ui-select-item[data-highlighted],.ha-vacuum-scheduler-ui-select-item[data-selected]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-ui-select-item[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-section-head{justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;display:flex}.ha-vacuum-scheduler-section-head h3{margin-bottom:0;font-size:15px;font-weight:600}.ha-vacuum-scheduler-section-head-actions{flex:none;justify-content:flex-end;align-items:center;gap:6px;margin-left:auto;display:flex}.ha-vacuum-scheduler-action-button{appearance:none;background:var(--secondary-background-color);border:1px solid var(--divider-color);color:var(--primary-text-color);cursor:pointer;font:inherit;white-space:nowrap;border-radius:6px;min-width:0;height:30px;padding:0 10px;font-size:11px;font-weight:700;line-height:1}.ha-vacuum-scheduler-action-button:hover{border-color:var(--primary-color)}.ha-vacuum-scheduler-action-button:disabled{color:var(--disabled-text-color);cursor:default;opacity:.55}.ha-vacuum-scheduler-empty{color:var(--secondary-text-color);padding:12px 0}.ha-vacuum-scheduler-section-empty{background:var(--secondary-background-color);text-align:center;border-radius:8px;place-items:center;gap:4px;padding:12px;display:grid}.ha-vacuum-scheduler-section-empty ha-icon{--mdc-icon-size:28px;color:var(--primary-color)}.ha-vacuum-scheduler-section-empty strong{color:var(--primary-text-color);font-size:13px}.ha-vacuum-scheduler-section-empty span{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-ui-tooltip-positioner{z-index:20}.ha-vacuum-scheduler-ui-tooltip{background:var(--primary-text-color,#1c1c1c);color:var(--card-background-color,#fff);font:inherit;pointer-events:none;border-radius:5px;max-width:220px;padding:5px 7px;font-size:11px;font-weight:600;line-height:1.2}.ha-vacuum-scheduler-drag-handle{color:var(--secondary-text-color);cursor:grab;background:0 0;border:0;justify-content:center;min-width:20px;padding:0;display:inline-flex}.ha-vacuum-scheduler-drag-handle ha-icon{--mdc-icon-size:18px;pointer-events:none}.ha-vacuum-scheduler-drag-handle:hover,.ha-vacuum-scheduler-drag-handle:focus-visible{color:var(--primary-text-color)}.ha-vacuum-scheduler-drag-handle:active{cursor:grabbing}.ha-vacuum-scheduler-vacuum-status-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.ha-vacuum-scheduler-status-chip{background:var(--secondary-background-color);border-radius:6px;justify-content:space-between;align-items:start;gap:4px;min-height:48px;padding:8px 10px 7px;display:grid}.ha-vacuum-scheduler-status-chip-label{align-items:center;gap:6px;min-width:0;display:flex}.ha-vacuum-scheduler-status-chip-label ha-icon{--mdc-icon-size:17px;color:var(--secondary-text-color);flex:none}.ha-vacuum-scheduler-status-chip strong{color:var(--secondary-text-color);text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500;line-height:1;overflow:hidden}.ha-vacuum-scheduler-status-chip span{color:var(--primary-text-color);text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:13px;font-weight:600;line-height:1;overflow:hidden}.ha-vacuum-scheduler-timeline-main,.ha-vacuum-scheduler-timeline-side{align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-timeline-list{gap:8px;display:grid}.ha-vacuum-scheduler-timeline-item{background:var(--secondary-background-color);border-radius:8px;justify-content:space-between;align-items:center;gap:10px;padding:10px;display:flex}.ha-vacuum-scheduler-timeline-main{min-width:0}.ha-vacuum-scheduler-timeline-copy{gap:2px;min-width:0;display:grid}.ha-vacuum-scheduler-timeline-copy strong{color:var(--secondary-text-color);font-size:12px;font-weight:500}.ha-vacuum-scheduler-timeline-copy span,.ha-vacuum-scheduler-timeline-badge{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-timeline-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-running{border:1px solid color-mix(in srgb, var(--primary-color) 40%, transparent)}.ha-vacuum-scheduler-timeline-badge{background:color-mix(in srgb, var(--primary-color) 14%, transparent);border-radius:999px;padding:3px 8px}.ha-vacuum-scheduler-rooms{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;display:grid}:where(.ha-vacuum-scheduler-card,.ha-vacuum-scheduler-card-editor) article{border:1px solid var(--divider-color);border-radius:8px;min-width:0;padding:10px}.ha-vacuum-scheduler-checkbox-row{color:var(--secondary-text-color);align-items:center;gap:6px;font-size:12px;font-weight:500;display:flex}.ha-vacuum-scheduler-room-head{justify-content:space-between;align-items:center;gap:12px;display:flex}.ha-vacuum-scheduler-room-head-actions{flex:none;align-items:center;gap:4px;min-width:0;display:flex}.ha-vacuum-scheduler-room-enabled-switch{margin-inline-start:6px}.ha-vacuum-scheduler-room-title span{color:var(--primary-text-color);font-size:15px;font-weight:600}.ha-vacuum-scheduler-room-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0;display:grid}.ha-vacuum-scheduler-compact-field{background:var(--secondary-background-color);border-radius:7px;grid-template-columns:52px minmax(0,1fr);align-items:center;column-gap:8px;min-width:0;min-height:32px;padding:3px 6px;display:grid}.ha-vacuum-scheduler-frequency-stepper{grid-template-columns:24px 42px 24px;min-width:0;display:grid}.ha-vacuum-scheduler-number-stepper-root{display:contents}.ha-vacuum-scheduler-room-schedule-field button{appearance:none;background:var(--card-background-color);border:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;border-radius:0;justify-content:center;align-items:center;width:24px;min-width:0;height:24px;padding:0;display:flex}.ha-vacuum-scheduler-frequency-stepper button:first-child{border-radius:6px 0 0 6px}.ha-vacuum-scheduler-frequency-stepper button:last-child{border-inline-start:0;border-radius:0 6px 6px 0}.ha-vacuum-scheduler-room-schedule-field button:disabled,.ha-vacuum-scheduler-room-schedule-field button[data-disabled]{cursor:default;opacity:.45}.ha-vacuum-scheduler-room-schedule-field button ha-icon{--mdc-icon-size:16px}.ha-vacuum-scheduler-room-schedule-field input{appearance:textfield;background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;text-align:center;border-inline-start:0;border-radius:0;width:42px;min-width:0;height:24px;padding:0 4px;font-size:13px}.ha-vacuum-scheduler-room-schedule-field input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-room-schedule-field input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-control-label{color:var(--secondary-text-color);white-space:nowrap;font-size:11px;font-weight:600;line-height:1}.ha-vacuum-scheduler-segment-group{background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:7px;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;min-width:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-segment-group button{appearance:none;border:0;border-inline-end:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;font:inherit;background:0 0;justify-content:center;align-items:center;gap:3px;min-width:0;min-height:24px;padding:0 5px;font-size:12px;font-weight:600;display:flex}.ha-vacuum-scheduler-segment-group button:last-child{border-inline-end:0}.ha-vacuum-scheduler-segment-group button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-segment-group button[data-pressed]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-segment-group button:disabled,.ha-vacuum-scheduler-segment-group button[data-disabled]{cursor:default;opacity:.6}.ha-vacuum-scheduler-segment-group ha-icon{--mdc-icon-size:16px;flex:none}.ha-vacuum-scheduler-mode-segments ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-add-btn{appearance:none;color:var(--secondary-text-color);cursor:pointer;background:0 0;border:0;border-radius:50%;flex:none;justify-content:center;align-items:center;width:32px;min-width:0;height:32px;padding:0;display:flex}.ha-vacuum-scheduler-add-btn:hover{background:var(--secondary-background-color)}.ha-vacuum-scheduler-add-btn:disabled{cursor:default;opacity:.45}.ha-vacuum-scheduler-add-btn ha-icon{--mdc-icon-size:18px}.ha-vacuum-scheduler-schedule-list{gap:8px;display:grid}.ha-vacuum-scheduler-schedule-rows{gap:8px;width:100%;min-height:48px;margin:0;padding:0;list-style:none;display:grid}.ha-vacuum-scheduler-schedule-item{border:1px solid var(--divider-color);border-radius:8px;grid-template-columns:20px 48px minmax(0,1fr) minmax(88px,108px) 32px;align-items:center;gap:6px;min-width:0;min-height:42px;padding:5px 7px;list-style:none;display:grid}.ha-vacuum-scheduler-schedule-days,.ha-vacuum-scheduler-schedule-time{background:var(--card-background-color);border:1px solid var(--divider-color);box-sizing:border-box;color:var(--primary-text-color);font:inherit;border-radius:6px;width:100%;min-width:0;min-height:30px;font-size:13px}.ha-vacuum-scheduler-schedule-days{grid-template-columns:repeat(7,minmax(0,1fr));padding:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-schedule-days button{appearance:none;border:0;border-right:1px solid var(--divider-color);color:var(--secondary-text-color);cursor:pointer;font:inherit;background:0 0;justify-content:center;align-items:center;min-width:0;min-height:28px;padding:0;font-size:11px;font-weight:700;line-height:1;display:flex}.ha-vacuum-scheduler-schedule-days button:last-child{border-right:0}.ha-vacuum-scheduler-schedule-days button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-schedule-days button[data-pressed]{background:color-mix(in srgb, var(--primary-color) 16%, transparent);color:var(--primary-color)}.ha-vacuum-scheduler-schedule-days button:disabled,.ha-vacuum-scheduler-schedule-days button[data-disabled]{cursor:default}.ha-vacuum-scheduler-schedule-time{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2px;height:30px;padding:0 5px;display:grid}.ha-vacuum-scheduler-schedule-time input{appearance:textfield;color:var(--primary-text-color);font:inherit;text-align:center;background:0 0;border:0;min-width:0;height:100%;padding:0;font-size:13px;font-weight:700}.ha-vacuum-scheduler-schedule-time input::-webkit-inner-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-schedule-time input::-webkit-outer-spin-button{appearance:none;margin:0}.ha-vacuum-scheduler-schedule-time input:focus{outline:0}.ha-vacuum-scheduler-schedule-time:focus-within{border-color:var(--primary-color)}.ha-vacuum-scheduler-schedule-time span{color:var(--secondary-text-color);font-size:13px;font-weight:700;line-height:1}.ha-vacuum-scheduler-schedule-enabled{justify-self:center;min-width:0;max-width:48px}.ha-vacuum-scheduler-delete-btn{appearance:none;color:var(--error-color);cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;justify-self:center;align-items:center;width:32px;min-width:0;height:32px;padding:0;display:flex}.ha-vacuum-scheduler-delete-btn:hover{background:color-mix(in srgb, var(--error-color) 10%, transparent)}.ha-vacuum-scheduler-delete-btn:disabled{cursor:default;opacity:.45}.ha-vacuum-scheduler-delete-btn ha-icon{--mdc-icon-size:18px}@media (width<=760px){.ha-vacuum-scheduler-section-head{flex-direction:column;align-items:stretch}[data-layout-id=schedule-section]>.ha-vacuum-scheduler-section-head,[data-layout-id=current-run]>.ha-vacuum-scheduler-section-head,[data-layout-id=rooms-section]>.ha-vacuum-scheduler-section-head{flex-direction:row;align-items:center}[data-layout-id=schedule-section] .ha-vacuum-scheduler-add-btn{margin-left:auto}.ha-vacuum-scheduler-rooms{grid-template-columns:1fr}.ha-vacuum-scheduler-room-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ha-vacuum-scheduler-schedule-item{grid-template-columns:20px 48px minmax(0,1fr) 32px}.ha-vacuum-scheduler-schedule-days{grid-area:2/1/auto/-1}.ha-vacuum-scheduler-schedule-time{grid-area:1/3}.ha-vacuum-scheduler-delete-btn,.ha-vacuum-scheduler-drag-handle,.ha-vacuum-scheduler-schedule-enabled{grid-row:1}}@media (width<=420px){.ha-vacuum-scheduler-room-controls{grid-template-columns:1fr}.ha-vacuum-scheduler-compact-field{grid-template-columns:58px minmax(0,1fr)}.ha-vacuum-scheduler-frequency-stepper{grid-template-columns:28px 64px 28px}}.ha-vacuum-scheduler-cleaning-plan-card{color:var(--ha-color-text-primary,var(--primary-text-color));font-family:var(--ha-font-family-body,Roboto, \"Noto Sans\", sans-serif);gap:var(--ha-space-3,12px);padding:var(--ha-space-4,16px);position:relative}.ha-vacuum-scheduler-cleaning-plan-card,.ha-vacuum-scheduler-cleaning-plan-card *{box-sizing:border-box}.ha-vacuum-scheduler-cleaning-plan-card [data-layout-id=current-run],.ha-vacuum-scheduler-cleaning-plan-card>.ha-vacuum-scheduler-view-frame{flex-direction:column;flex:auto;min-height:0;display:flex}.ha-vacuum-scheduler-card-header{align-items:center;gap:var(--ha-space-2,8px);grid-template-columns:minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-card-header-copy{min-width:0}.ha-vacuum-scheduler-card-header-copy h2,.ha-vacuum-scheduler-card-header-copy p{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.ha-vacuum-scheduler-card-header-copy p,.ha-vacuum-scheduler-view-head-copy p{color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-card-header-actions,.ha-vacuum-scheduler-view-head-actions,.ha-vacuum-scheduler-timeline-main,.ha-vacuum-scheduler-timeline-side,.ha-vacuum-scheduler-footer-actions,.ha-vacuum-scheduler-inline-error-actions{align-items:center;gap:var(--ha-space-2,8px);display:flex}.ha-vacuum-scheduler-card-header-actions,.ha-vacuum-scheduler-view-head-actions{flex:none;justify-content:flex-end}.ha-vacuum-scheduler-icon-button{appearance:none;color:var(--ha-color-text-secondary,var(--secondary-text-color));cursor:pointer;background:0 0;border:0;border-radius:50%;justify-content:center;align-items:center;min-width:0;padding:0;display:inline-flex}.ha-vacuum-scheduler-icon-button:hover{background:var(--ha-color-fill-neutral-normal-hover,var(--secondary-background-color));color:var(--ha-color-text-primary,var(--primary-text-color))}.ha-vacuum-scheduler-touch-button{width:40px;height:40px}.ha-vacuum-scheduler-touch-button ha-icon{--mdc-icon-size:21px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);color:var(--ha-color-text-primary,var(--primary-text-color));height:40px;padding:0 var(--ha-space-3,12px);justify-content:center;align-items:center;gap:5px;font-size:12px;display:inline-flex}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button:hover{background:var(--ha-color-fill-neutral-normal-hover,var(--secondary-background-color));border-color:var(--ha-color-border-neutral-normal,var(--divider-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button:disabled{color:var(--ha-color-text-disabled,var(--disabled-text-color));opacity:.55}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-primary-action{background:var(--ha-color-fill-primary-loud-resting,var(--primary-color));border-color:var(--ha-color-border-primary-loud,var(--primary-color));color:var(--ha-color-on-primary-loud,var(--text-primary-color,#fff))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-primary-action:hover{background:var(--ha-color-fill-primary-loud-hover,var(--primary-color));border-color:var(--ha-color-border-primary-loud,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-danger-action{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));border-color:var(--ha-color-border-danger-normal,var(--error-color));color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-view-frame{align-self:stretch;gap:var(--ha-space-3,12px);flex-direction:column;min-width:0;min-height:100%;display:flex}.ha-vacuum-scheduler-view-head{align-items:center;gap:var(--ha-space-2,8px);grid-template-columns:40px minmax(0,1fr) auto;min-height:44px;display:grid}.ha-vacuum-scheduler-view-head-copy{min-width:0}.ha-vacuum-scheduler-view-head-copy h3,.ha-vacuum-scheduler-view-head-copy p{margin:0}.ha-vacuum-scheduler-view-head-copy h3{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px}.ha-vacuum-scheduler-view-head-copy p{font-size:12px}.ha-vacuum-scheduler-view-scroll{align-content:start;gap:var(--ha-space-3,12px);flex:auto;min-width:0;min-height:0;display:grid}.ha-vacuum-scheduler-footer-actions{padding-top:var(--ha-space-2,8px);flex-wrap:wrap;justify-content:flex-end;margin-top:auto}.ha-vacuum-scheduler-flow-actions{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));width:100%;display:grid}.ha-vacuum-scheduler-flow-actions .ha-vacuum-scheduler-action-button{width:100%;height:44px}.ha-vacuum-scheduler-run-actions{grid-template-columns:repeat(3,minmax(0,1fr))}@container (width<=310px){.ha-vacuum-scheduler-flow-actions .ha-vacuum-scheduler-action-button ha-icon{display:none}}@container (width<=360px){.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button ha-icon{display:none}.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button{font-size:11px}}.ha-vacuum-scheduler-quick{--accent:var(--ha-color-on-primary-normal,var(--primary-color));--line:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:minmax(0,1fr);gap:16px;display:grid}.ha-vacuum-scheduler-quick button:not(.ha-vacuum-scheduler-action-button){font:inherit;color:var(--accent);cursor:pointer;overflow-wrap:anywhere;background:0 0;border:0;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:40px;padding:4px;font-size:13px;font-weight:500;display:flex}.ha-vacuum-scheduler-quick button:disabled{opacity:.6;cursor:default}.ha-vacuum-scheduler-quick small{color:var(--secondary-text-color);margin-top:3px;font-size:12px;font-weight:400;display:block}.ha-vacuum-scheduler-quick ha-icon{--mdc-icon-size:20px;flex:none}.ha-vacuum-scheduler-quick :is(.quick-heading,.quick-tools,.quick-favorites){justify-content:space-between;align-items:center;gap:8px;display:flex}.ha-vacuum-scheduler-quick .quick-heading{min-height:40px;margin:-8px 0 2px}.ha-vacuum-scheduler-quick .quick-heading h3{margin:0}.ha-vacuum-scheduler-quick .quick-favorites{flex-wrap:wrap;justify-content:flex-start}.ha-vacuum-scheduler-quick .quick-favorites button{background:color-mix(in srgb, var(--accent) 10%, transparent);text-align:left;border-radius:22px;max-width:100%;padding:6px 12px}.ha-vacuum-scheduler-quick .quick-rooms,.ha-vacuum-scheduler-quick .quick-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;display:grid}.ha-vacuum-scheduler-quick .quick-modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.ha-vacuum-scheduler-quick .quick-rooms button,.ha-vacuum-scheduler-quick .quick-modes button{color:inherit;border:1px solid var(--line);border-radius:12px}.ha-vacuum-scheduler-quick .quick-rooms button{text-align:left;justify-content:space-between;min-height:64px;padding:10px;font-size:15px}.ha-vacuum-scheduler-quick .quick-rooms ha-icon{color:var(--secondary-text-color)}.ha-vacuum-scheduler-quick .quick-modes button{-webkit-hyphens:auto;hyphens:auto;flex-direction:column;padding:8px 2px;font-size:12px}.ha-vacuum-scheduler-quick button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)}.ha-vacuum-scheduler-quick button[aria-pressed=true] ha-icon{color:var(--accent)}.ha-vacuum-scheduler-quick .ha-vacuum-scheduler-primary-action{border-radius:12px;width:100%;height:48px;font-size:16px}.ha-vacuum-scheduler-quick .ha-vacuum-scheduler-primary-action:disabled{color:var(--secondary-text-color);background:var(--secondary-background-color);opacity:1;border-color:#0000}.ha-vacuum-scheduler-favorite label{gap:6px;font-size:13px;font-weight:500;display:grid}.ha-vacuum-scheduler-favorite p{margin-top:6px}.ha-vacuum-scheduler-favorite [role=alert]{color:var(--error-color)}.ha-vacuum-scheduler-favorite input{font:inherit;color:inherit;border:1px solid var(--ha-color-border-neutral-normal,var(--divider-color));background:0 0;border-radius:8px;flex:1;min-width:0;padding:10px;font-size:16px}.ha-vacuum-scheduler-queue .ha-vacuum-scheduler-section-head-actions{margin-bottom:8px}.ha-vacuum-scheduler-queue summary{cursor:pointer;color:var(--primary-color);padding:14px 0;font-size:14px}.ha-vacuum-scheduler-progress{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border-radius:12px;gap:12px;padding:16px;display:grid}.ha-vacuum-scheduler-progress div{overflow-wrap:anywhere;gap:4px;display:grid}.ha-vacuum-scheduler-progress span{color:var(--secondary-text-color);font-size:12px}.ha-vacuum-scheduler-progress progress{accent-color:var(--primary-color);width:100%;height:8px}.ha-vacuum-scheduler-run-actions .ha-vacuum-scheduler-action-button{white-space:normal;overflow-wrap:anywhere;min-width:0;padding:0 4px}.ha-vacuum-scheduler-next-cleanup{border-top:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));align-items:center;gap:var(--ha-space-3,12px);min-height:44px;padding-top:var(--ha-space-2,8px);justify-content:space-between;display:flex}.ha-vacuum-scheduler-next-cleanup .ha-vacuum-scheduler-action-button{white-space:normal;flex-shrink:0;max-width:46%}.ha-vacuum-scheduler-next-cleanup>div{align-items:baseline;gap:var(--ha-space-1,4px) var(--ha-space-2,8px);flex-wrap:wrap;min-width:0;display:flex}.ha-vacuum-scheduler-next-cleanup span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-next-cleanup strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px;font-weight:500}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head{margin-bottom:var(--ha-space-2,8px);flex-direction:row;align-items:center}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-section-head>div{min-width:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-list{gap:6px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border-radius:var(--ha-border-radius-md,8px);gap:var(--ha-space-2,8px);min-height:52px;padding:var(--ha-space-2,8px);border:1px solid #0000}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-item.ha-vacuum-scheduler-running{border-color:var(--ha-color-border-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-main{min-width:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-copy strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px;font-weight:600}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-copy span{color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-timeline-badge{background:var(--ha-color-fill-primary-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-status-failed{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-queue-step-editable{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr) 40px;display:grid}.ha-vacuum-scheduler-queue-step:not(.ha-vacuum-scheduler-queue-step-editable){grid-template-columns:minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-active-step-actions{gap:var(--ha-space-1,4px);display:flex}.ha-vacuum-scheduler-active-step-actions .ha-vacuum-scheduler-action-button{height:36px;padding-inline:var(--ha-space-2,8px)}.ha-vacuum-scheduler-queue-step[data-dragging=true],.ha-vacuum-scheduler-plan-step[data-dragging=true]{box-shadow:var(--ha-card-box-shadow,0 4px 12px #0000002e);opacity:.82;z-index:2}.ha-vacuum-scheduler-plan-step{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr) auto;display:grid}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-icon{--mdc-icon-size:25px}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-side{flex-wrap:nowrap;gap:0}.ha-vacuum-scheduler-sort-handle{touch-action:none;border-radius:50%;justify-content:center;align-items:center;width:40px;height:40px}.ha-vacuum-scheduler-sort-handle ha-icon{--mdc-icon-size:22px}.ha-vacuum-scheduler-selected-room-row{border-color:var(--ha-color-border-primary-normal,var(--primary-color));grid-template-columns:40px minmax(0,1fr) 40px;display:grid}.ha-vacuum-scheduler-settings-order-row{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));grid-template-columns:40px minmax(0,1fr);display:grid}.ha-vacuum-scheduler-available-room-row{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color))}.ha-vacuum-scheduler-picker-section{gap:6px;display:grid}.ha-vacuum-scheduler-picker-section .ha-vacuum-scheduler-section-head{margin-bottom:0}.ha-vacuum-scheduler-compact-empty{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px dashed var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);color:var(--ha-color-text-secondary,var(--secondary-text-color));min-height:44px;padding:var(--ha-space-2,8px) 10px;align-items:center;font-size:12px;display:flex}.ha-vacuum-scheduler-plan-editor{gap:var(--ha-space-2,8px);display:grid}.ha-vacuum-scheduler-plan-editor .ha-vacuum-scheduler-compact-field{grid-template-columns:74px minmax(0,1fr);min-height:52px}.ha-vacuum-scheduler-touch-segments button{min-height:40px}.ha-vacuum-scheduler-inline-error{background:var(--ha-color-fill-danger-normal-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-danger-normal,var(--error-color));border-radius:var(--ha-border-radius-md,8px);gap:var(--ha-space-2,8px);padding:10px;display:grid}.ha-vacuum-scheduler-inline-error-copy{align-items:flex-start;gap:var(--ha-space-2,8px);display:flex}.ha-vacuum-scheduler-inline-error-copy>ha-icon{--mdc-icon-size:22px;color:var(--ha-color-on-danger-normal,var(--error-color));flex:none}.ha-vacuum-scheduler-inline-error-copy>div{gap:2px;display:grid}.ha-vacuum-scheduler-inline-error-copy strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:13px}.ha-vacuum-scheduler-inline-error-copy span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-inline-error-actions{flex-wrap:wrap;justify-content:flex-end}.ha-vacuum-scheduler-confirmation-backdrop,.ha-vacuum-scheduler-confirmation-viewport{position:absolute;inset:0}.ha-vacuum-scheduler-confirmation-backdrop{background:var(--ha-color-overlay-backdrop,#00000070);border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));z-index:30}.ha-vacuum-scheduler-confirmation-viewport{padding:var(--ha-space-4,16px);z-index:31;justify-content:center;align-items:center;display:flex}.ha-vacuum-scheduler-confirmation-dialog{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border:1px solid var(--ha-color-border-neutral-normal,var(--divider-color));border-radius:var(--ha-border-radius-lg,12px);box-shadow:var(--ha-card-box-shadow,0 8px 24px #0000003d);gap:var(--ha-space-3,12px);max-width:320px;padding:var(--ha-space-4,16px);width:100%;display:grid}.ha-vacuum-scheduler-confirmation-dialog>ha-icon{--mdc-icon-size:28px;color:var(--ha-color-on-danger-normal,var(--error-color))}.ha-vacuum-scheduler-confirmation-copy{gap:var(--ha-space-1,4px);display:grid}.ha-vacuum-scheduler-confirmation-title,.ha-vacuum-scheduler-confirmation-description{margin:0}.ha-vacuum-scheduler-confirmation-title{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px;font-weight:600}.ha-vacuum-scheduler-confirmation-description{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:13px;line-height:1.4}.ha-vacuum-scheduler-confirmation-actions{gap:var(--ha-space-2,8px);grid-template-columns:repeat(2,minmax(0,1fr));display:grid}.ha-vacuum-scheduler-confirmation-actions .ha-vacuum-scheduler-action-button{white-space:normal;width:100%;height:auto;min-height:44px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-confirm-action{background:var(--ha-color-fill-danger-loud-resting,var(--error-color));border-color:var(--ha-color-border-danger-loud,var(--error-color));color:var(--ha-color-on-danger-loud,#fff)}.ha-vacuum-scheduler-settings-tabs{z-index:2;position:sticky;top:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group{background:var(--ha-color-form-background,var(--secondary-background-color));border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button{border-color:var(--ha-color-border-neutral-quiet,var(--divider-color));color:var(--ha-color-text-secondary,var(--secondary-text-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button.ha-vacuum-scheduler-selected,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-segment-group button[data-pressed]{background:var(--ha-color-fill-primary-normal-resting,var(--secondary-background-color));color:var(--ha-color-on-primary-normal,var(--primary-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border:0;border-bottom:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:0;min-height:48px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs button{color:var(--ha-color-text-secondary,var(--secondary-text-color));min-height:48px;padding:0 var(--ha-space-3,12px);background:0 0;border:0;border-bottom:3px solid #0000;border-radius:0;font-size:14px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-settings-tabs button[data-pressed]{border-bottom-color:var(--ha-color-border-primary-normal,var(--primary-color));color:var(--ha-color-on-primary-normal,var(--primary-color));background:0 0}.ha-vacuum-scheduler-settings-rooms,.ha-vacuum-scheduler-settings-rooms .ha-vacuum-scheduler-rooms{gap:var(--ha-space-2,8px);display:grid}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings{background:var(--ha-card-background,var(--card-background-color,var(--ha-color-surface-default,#fff)));border-color:var(--ha-card-border-color,var(--ha-color-border-neutral-quiet,var(--divider-color)));border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));gap:0;padding:0;display:grid;overflow:hidden}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-head{min-height:52px;padding:0 var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-title span{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:16px}.ha-vacuum-scheduler-room-settings-meta{gap:var(--ha-space-2,8px);grid-template-columns:repeat(2,auto);display:grid}.ha-vacuum-scheduler-room-settings-meta>span{justify-items:end;line-height:1.2;display:grid}.ha-vacuum-scheduler-room-settings-meta small{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:10px}.ha-vacuum-scheduler-room-settings-meta strong{color:var(--ha-color-text-primary,var(--primary-text-color));font-size:11px;font-weight:500}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-controls{padding-bottom:var(--ha-space-1,4px);grid-template-columns:minmax(0,1fr);gap:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-compact-field{min-height:52px;padding:6px var(--ha-space-3,12px);background:0 0;border-radius:0;grid-template-columns:82px minmax(0,1fr)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-segment-group button{min-height:40px;padding-inline:var(--ha-space-1,4px);font-size:13px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-frequency-stepper{grid-template-columns:40px 56px 40px}.ha-vacuum-scheduler-room-schedule-control{align-items:center;gap:var(--ha-space-1,4px);justify-content:flex-end;min-width:0;display:flex}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field{grid-template-columns:74px minmax(0,1fr)}.ha-vacuum-scheduler-room-schedule-control .ha-vacuum-scheduler-room-enabled-switch{margin-inline:0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field .ha-vacuum-scheduler-frequency-stepper{grid-template-columns:30px 40px 30px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field button{width:30px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-schedule-field input{width:40px;height:40px}.ha-vacuum-scheduler-settings-preferences{gap:var(--ha-space-3,12px);display:grid}.ha-vacuum-scheduler-preference-row{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);align-items:center;gap:var(--ha-space-3,12px);min-height:56px;padding:var(--ha-space-2,8px) var(--ha-space-3,12px);justify-content:space-between;display:flex}.ha-vacuum-scheduler-preference-row>div{gap:2px;display:grid}.ha-vacuum-scheduler-preference-row strong{font-size:13px}.ha-vacuum-scheduler-preference-row span{color:var(--ha-color-text-secondary,var(--secondary-text-color));font-size:12px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-strategy-field{background:var(--ha-color-fill-neutral-quiet-resting,var(--secondary-background-color));border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color));border-radius:var(--ha-border-radius-md,8px);min-height:56px;padding:var(--ha-space-2,8px) var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-rows{gap:var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-item{gap:var(--ha-space-2,8px);grid-template-columns:40px 48px minmax(0,1fr) 40px;padding:10px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-add-btn,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-delete-btn,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-item>.ha-vacuum-scheduler-drag-handle{align-items:center;width:40px;min-width:40px;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-days button,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-time{min-height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-time{grid-area:1/3;height:40px}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-schedule-days{grid-area:2/1/auto/-1}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch{background:var(--ha-color-fill-neutral-loud-resting,var(--switch-unchecked-track-color))}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch:checked,.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-toggle-switch[data-checked]{background:var(--ha-color-fill-primary-loud-resting,var(--switch-checked-track-color))}@media (width<=520px){.ha-vacuum-scheduler-cleaning-plan-card{gap:var(--ha-space-3,12px);padding:var(--ha-space-3,12px)}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-action-button{padding-inline:var(--ha-space-2,8px)}.ha-vacuum-scheduler-card-header-actions{gap:var(--ha-space-1,4px)}.ha-vacuum-scheduler-plan-step{grid-template-columns:40px minmax(0,1fr)}.ha-vacuum-scheduler-plan-step .ha-vacuum-scheduler-timeline-side{grid-column:2;justify-self:end}.ha-vacuum-scheduler-queue-step.ha-vacuum-scheduler-running{grid-template-columns:minmax(0,1fr)}.ha-vacuum-scheduler-queue-step.ha-vacuum-scheduler-running .ha-vacuum-scheduler-timeline-side{justify-self:stretch}.ha-vacuum-scheduler-active-step-actions,.ha-vacuum-scheduler-active-step-actions .ha-vacuum-scheduler-action-button{flex:1 1 0}.ha-vacuum-scheduler-cleaning-plan-card .ha-vacuum-scheduler-room-settings .ha-vacuum-scheduler-room-head{padding-block:var(--ha-space-2,8px);align-items:flex-start}.ha-vacuum-scheduler-room-settings-meta{gap:var(--ha-space-1,4px)}}", Jn = /* @__PURE__ */ ie(/* @__PURE__ */ z(), /* @__PURE__ */ D()), Yn = (e, t) => /* @__PURE__ */ ie(/* @__PURE__ */ ee(), /* @__PURE__ */ w(), /* @__PURE__ */ E(e), /* @__PURE__ */ T(t)), Xn = /* @__PURE__ */ R([
 	"vacuum",
 	"mop",
 	"vacuum_mop",
@@ -2957,7 +2957,7 @@ var ga = ha || fa, _a = typeof CSS < "u" && !!CSS.supports?.("-webkit-backdrop-f
 !_a && ua.includes("firefox"), !_a && ua.includes("chrom");
 // node_modules/.pnpm/@base-ui+utils@0.5.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/utils/platform/screen-reader.mjs
 var va = ga, ya = /jsdom|happydom/.test(ua);
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/utils/event.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/utils/event.mjs
 function ba(e) {
 	e.preventDefault(), e.stopPropagation();
 }
@@ -3008,7 +3008,7 @@ function Da(e, t) {
 function Oa(e) {
 	return "composedPath" in e ? e.composedPath()[0] ?? e.target : e.target;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/utils/constants.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/utils/constants.mjs
 var ka = "data-base-ui-focusable", Aa = "input:not([type='hidden']):not([disabled]),[contenteditable]:not([contenteditable='false']),textarea:not([disabled])", ja = "ArrowLeft", Ma = "ArrowRight", Na = "ArrowUp", Pa = "ArrowDown", Fa = "data-starting-style", Ia = "data-ending-style", La = { [Fa]: "" }, Ra = { [Ia]: "" }, za = { transitionStatus(e) {
 	return e === "starting" ? La : e === "ending" ? Ra : null;
 } }, Ba = "data-open", Va = "data-closed", Ha = "data-anchor-hidden", Ua = "data-popup-open", Wa = "data-pressed", Ga = { [Ua]: "" }, Ka = {
@@ -3029,7 +3029,7 @@ var ka = "data-base-ui-focusable", Aa = "input:not([type='hidden']):not([disable
 	...Qa,
 	...za
 }, eo = "data-trigger-disabled";
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/utils/element.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/utils/element.mjs
 function to(e, t) {
 	if (!Oi(e)) return !1;
 	let n = e;
@@ -3066,7 +3066,7 @@ function so(e) {
 function co(e) {
 	return e ? e.hasAttribute("data-base-ui-focusable") ? e : e.querySelector("[data-base-ui-focusable]") || e : null;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverShared.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverShared.mjs
 function lo(e, t) {
 	return t != null && !wa(t) ? 0 : typeof e == "function" ? e() : e;
 }
@@ -3083,7 +3083,7 @@ function po(e, t) {
 function mo(e) {
 	return e?.includes("mouse") && e !== "mousedown";
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs
 function $(e, t, n, r) {
 	let i = !1, a = !1, o = r ?? xi;
 	return {
@@ -3113,9 +3113,9 @@ function ho(e, t, n) {
 		...r
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/reason-parts.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/reason-parts.mjs
 var go = "none", _o = "trigger-press", vo = "trigger-hover", yo = "trigger-focus", bo = "outside-press", xo = "item-press", So = "close-press", Co = "increment-press", wo = "decrement-press", To = "input-change", Eo = "input-clear", Do = "input-blur", Oo = "input-paste", ko = "focus-out", Ao = "escape-key", jo = "list-navigation", Mo = "keyboard", No = "wheel", Po = "cancel-open", Fo = "disabled", Io = "imperative-action", Lo = "window-resize";
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
 J();
 var Ro = /*#__PURE__*/ Be({
 	hasProvider: !1,
@@ -3201,7 +3201,7 @@ function Bo(e, t = { open: !1 }) {
 		d
 	]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/FocusGuard.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/FocusGuard.mjs
 J();
 var Vo = /*#__PURE__*/ Bt(function(e, t) {
 	let [n, r] = U();
@@ -3317,7 +3317,7 @@ function ms(e) {
 		y: n
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs
 function hs(e, t) {
 	return t < 0 || t >= e.length;
 }
@@ -3365,7 +3365,7 @@ function xs(e) {
 function Ss(e, t = e ? Hi(e) : null) {
 	return !e || !e.isConnected || !t || xs(t) ? !1 : typeof e.checkVisibility == "function" ? e.checkVisibility() : t.display !== "none" && t.display !== "contents";
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/utils/tabbable.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/utils/tabbable.mjs
 var Cs = "a[href],button,input,select,textarea,summary,details,iframe,object,embed,[tabindex],[contenteditable]:not([contenteditable=\"false\"]),audio[controls],video[controls]";
 function ws(e) {
 	let t = e.assignedSlot;
@@ -3479,7 +3479,7 @@ function Ws(e) {
 		delete e.dataset.tabindex, t ? e.setAttribute("tabindex", t) : e.removeAttribute("tabindex");
 	});
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/utils/nodes.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/utils/nodes.mjs
 function Gs(e, t, n = !0) {
 	return e.filter((e) => e.parentId === t).flatMap((t) => [...!n || t.context?.open ? [t] : [], ...Gs(e, t.id, n)]);
 }
@@ -3491,11 +3491,11 @@ function Ks(e, t) {
 	}
 	return n;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/utils/createAttribute.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/utils/createAttribute.mjs
 function qs(e) {
 	return `data-base-ui-${e}`;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/utils/enqueueFocus.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/utils/enqueueFocus.mjs
 var Js = 0;
 function Ys(e, t = {}) {
 	let { preventScroll: n = !1, sync: r = !1, shouldFocus: i } = t;
@@ -3509,7 +3509,7 @@ function Ys(e, t = {}) {
 		Js === o && (cancelAnimationFrame(o), Js = 0);
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/utils/markOthers.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/utils/markOthers.mjs
 var Xs = "data-base-ui-inert", Zs = /* @__PURE__ */ new WeakMap(), Qs = /* @__PURE__ */ new WeakSet(), $s = /* @__PURE__ */ new WeakMap(), ec = 0;
 function tc(e) {
 	return e ? Ai(e) ? e.host : tc(e.parentNode) : null;
@@ -3595,7 +3595,7 @@ function fc(e, t) {
 		...t
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/getStateAttributesProps.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/getStateAttributesProps.mjs
 function pc(e, t) {
 	let n = {};
 	for (let r in e) {
@@ -3607,15 +3607,15 @@ function pc(e, t) {
 	}
 	return n;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/resolveClassName.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/resolveClassName.mjs
 function mc(e, t) {
 	return typeof e == "function" ? e(t) : e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/resolveStyle.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/resolveStyle.mjs
 function hc(e, t) {
 	return typeof e == "function" ? e(t) : e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/merge-props/mergeProps.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/merge-props/mergeProps.mjs
 var gc = {};
 function _c(e, t, n, r, i) {
 	if (!n && !r && !i && !e) return yc(t);
@@ -3696,7 +3696,7 @@ function Oc(e, t) {
 function kc(e) {
 	return typeof e == "object" && !!e && "nativeEvent" in e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/useRenderElement.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/useRenderElement.mjs
 J();
 function Ac(e, t, n = {}) {
 	let r = t.render;
@@ -3742,14 +3742,14 @@ function Ic(e, t) {
 		key: t.key
 	}) : /*#__PURE__*/ pe(e, t);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/constants.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/constants.mjs
 var Lc = { style: { transition: "none" } }, Rc = { fallbackAxisSide: "none" }, zc = { fallbackAxisSide: "end" }, Bc = {
 	clipPath: "inset(50%)",
 	position: "fixed",
 	top: 0,
 	left: 0
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
 J();
 var Vc = /*#__PURE__*/ Be(null), Hc = () => dt(Vc), Uc = qs("portal");
 function Wc(e = {}) {
@@ -3827,7 +3827,7 @@ var Gc = /*#__PURE__*/ Bt(function(e, t) {
 		]
 	})] });
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/utils/createEventEmitter.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/utils/createEventEmitter.mjs
 function Kc() {
 	let e = /* @__PURE__ */ new Map();
 	return {
@@ -3842,17 +3842,17 @@ function Kc() {
 		}
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
 J();
 var qc = /*#__PURE__*/ Be(null), Jc = /*#__PURE__*/ Be(null), Yc = () => dt(qc)?.id || null, Xc = (e) => {
 	let t = dt(Jc);
 	return e ?? t;
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/resolveRef.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/resolveRef.mjs
 function Zc(e) {
 	return e == null ? e : "current" in e ? e.current : e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/components/FloatingFocusManager.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/components/FloatingFocusManager.mjs
 J();
 function Qc(e, t) {
 	let n = Ti(Oa(e));
@@ -4152,7 +4152,7 @@ function ol(e) {
 		})
 	] });
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useClick.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useClick.mjs
 J();
 function sl(e, t = {}) {
 	let { enabled: n = !0, event: r = "click", toggle: i = !0, ignoreMouse: a = !1, stickIfOpen: o = !0, touchOpenDelay: s = 0, reason: c = _o } = t, l = e.context.dataRef, u = G(void 0), d = na(), f = aa(), p = K(() => {
@@ -4206,7 +4206,7 @@ function sl(e, t = {}) {
 	]);
 	return K(() => n ? { reference: p } : xi, [n, p]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useClientPoint.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useClientPoint.mjs
 J();
 function cl(e, t) {
 	let n = null, r = null, i = !1;
@@ -4297,7 +4297,7 @@ function ul(e, t = {}) {
 		trigger: v
 	} : {}, [n, v]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useDismiss.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useDismiss.mjs
 J();
 function dl() {
 	return !1;
@@ -4523,7 +4523,7 @@ function pl(e, t = {}) {
 		te
 	]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useSyncedFloatingRootContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useSyncedFloatingRootContext.mjs
 function ml(e) {
 	let { popupStore: t, treatPopupAsFloatingElement: n = !1, floatingRootContext: r, floatingId: i, nested: a, onOpenChange: o } = e, s = t.useState("open"), c = t.useState("activeTriggerElement"), l = t.useState(n ? "popupElement" : "positionerElement"), u = o;
 	return t.useSyncedValue("floatingId", i), X(() => {
@@ -4542,7 +4542,7 @@ function ml(e) {
 		r
 	]), r.context.onOpenChange = u, r.context.nested = a, r;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/useTransitionStatus.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/useTransitionStatus.mjs
 J();
 function hl(e, t = !1, n = !1, r = !1) {
 	let [i, a] = U(e && t ? "idle" : void 0), [o, s] = U(e && !r);
@@ -4592,14 +4592,14 @@ function hl(e, t = !1, n = !1, r = !1) {
 		transitionStatus: i
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/getFiniteAnimations.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/getFiniteAnimations.mjs
 function gl(e, t) {
 	return e.getAnimations(t).filter((e) => {
 		let t = e.effect?.getTiming();
 		return t?.duration !== 1e400 && t?.iterations !== 1e400;
 	});
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/useAnimationsFinished.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/useAnimationsFinished.mjs
 J();
 var _l = null;
 function vl(e) {
@@ -4651,7 +4651,7 @@ function yl(e, t = !1, n = !1) {
 		} else r.request(l);
 	});
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs
 J();
 function bl(e) {
 	let { enabled: t = !0, open: n, ref: r, batch: i = !1, onComplete: a } = e, o = Z(a), s = yl(r, n, i);
@@ -4668,7 +4668,7 @@ function bl(e) {
 		s
 	]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/useUnmountAfterClose.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/useUnmountAfterClose.mjs
 J();
 function xl(e) {
 	let { open: t, ref: n, preventUnmountOnClose: r, setPreventUnmountOnClose: i, onUnmount: a, animateInitialOpen: o } = e, s = Z(i), { mounted: c, setMounted: l, transitionStatus: u } = hl(t, !1, !1, o), d = !t && r;
@@ -4698,7 +4698,7 @@ function xl(e) {
 		forceUnmount: g
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/popups/popupStoreUtils.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/popups/popupStoreUtils.mjs
 J();
 var Sl = {
 	tabIndex: -1,
@@ -4902,7 +4902,7 @@ function Fl(e, t) {
 		e.state.openMethod !== null && e.set("openMethod", null);
 	}, [e]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/popups/popupTriggerMap.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/popups/popupTriggerMap.mjs
 var Il = class {
 	idMap = /* @__PURE__ */ new Map();
 	add(e, t) {
@@ -4971,7 +4971,7 @@ var Il = class {
 		this.syncOnly || this.dispatchOpenChange(e, t), this.context.onOpenChange?.(e, t);
 	};
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/popups/store.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/popups/store.mjs
 function zl(e, t, n = !1) {
 	return {
 		open: !1,
@@ -5031,13 +5031,13 @@ var Gl = {
 	popupElement: (e) => e.popupElement,
 	positionerElement: (e) => e.positionerElement
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/popups/usePopupHandleStore.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/popups/usePopupHandleStore.mjs
 J();
 function Kl(e) {
 	let t = q((t) => e === void 0 ? yi : e.subscribeStore(t), [e]), n = q(() => e === void 0 ? void 0 : e.store, [e]);
 	return (0, di.useSyncExternalStore)(t, n, () => e?.serverStore);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useFloatingRootContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useFloatingRootContext.mjs
 function ql(e) {
 	let { open: t = !1, onOpenChange: n, elements: r = {} } = e, i = uc(), a = Yc() != null, o = Mr(() => new Rl({
 		open: t,
@@ -5064,7 +5064,7 @@ function ql(e) {
 		o
 	]), o.context.onOpenChange = n, o.context.nested = a, o;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useFocus.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useFocus.mjs
 J();
 var Jl = ha && _a;
 function Yl(e, t = {}) {
@@ -5145,7 +5145,7 @@ function Yl(e, t = {}) {
 		trigger: u
 	} : {}, [n, u]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverInteractionSharedState.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverInteractionSharedState.mjs
 var Xl = class e {
 	pointerType = void 0;
 	interactedInside = !1;
@@ -5180,7 +5180,7 @@ function eu(e) {
 	let t = e.context.dataRef.current, n = Mr(() => t.hoverInteractionState ?? Xl.create()).current;
 	return t.hoverInteractionState ||= n, Qi(t.hoverInteractionState.disposeEffect), t.hoverInteractionState;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverFloatingInteraction.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverFloatingInteraction.mjs
 J();
 function tu(e, t = {}) {
 	let { enabled: n = !0, closeDelay: r = 0, nodeId: i } = t, a = e.useState("open"), o = e.useState("floatingElement"), s = e.useState("domReferenceElement"), { dataRef: c } = e.context, l = Xc(), u = Yc(), d = eu(e), f = aa(), p = Z(() => po(c.current.openEvent?.type, d.interactedInside)), m = Z(() => mo(c.current.openEvent?.type)), h = Z(() => {
@@ -5267,7 +5267,7 @@ function tu(e, t = {}) {
 		f
 	]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverReferenceInteraction.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverReferenceInteraction.mjs
 J();
 var nu = { current: null };
 function ru(e, t = {}) {
@@ -5418,7 +5418,7 @@ function ru(e, t = {}) {
 		D
 	]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useListNavigation.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useListNavigation.mjs
 J();
 function iu(e) {
 	return _a && e.movementX === 0 && e.movementY === 0;
@@ -5675,7 +5675,7 @@ function uu(e, t) {
 		me
 	]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useTypeahead.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useTypeahead.mjs
 J();
 function du(e, t) {
 	let { listRef: n, elementsRef: r, activeIndex: i, onMatch: a, disabledIndices: o, onTyping: s, enabled: c = !0, resetMs: l = 750, selectedIndex: u = null } = t, d = Z(s), f = e.useState("open"), p = aa(), m = G(""), h = G(u ?? i ?? -1), g = G(null), _ = Z((e) => {
@@ -5725,7 +5725,7 @@ function du(e, t) {
 		floating: y
 	} : {}, [c, y]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/safePolygon.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/safePolygon.mjs
 var fu = .1, pu = fu * fu, mu = .5;
 function hu(e, t, n, r, i, a) {
 	return r >= t != a >= t && e <= (i - n) * (t - r) / (a - r) + n;
@@ -6584,7 +6584,7 @@ var vd = (e, t) => {
 		options: [e, t]
 	};
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/root/SelectRootContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/root/SelectRootContext.mjs
 J();
 var Cd = /*#__PURE__*/ Be(void 0), wd = /*#__PURE__*/ Be(void 0);
 function Td() {
@@ -6597,7 +6597,7 @@ function Ed() {
 	if (e === void 0) throw Error(Zr(61));
 	return e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/field/control/FieldControlDataAttributes.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/field/control/FieldControlDataAttributes.mjs
 var Dd = "data-valid", Od = "data-invalid", kd = {
 	badInput: !1,
 	customError: !1,
@@ -6620,7 +6620,7 @@ var Dd = "data-valid", Od = "data-invalid", kd = {
 }, jd = { valid(e) {
 	return e === null ? null : e ? { [Dd]: "" } : { [Od]: "" };
 } };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/field-root-context/FieldRootContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/field-root-context/FieldRootContext.mjs
 J();
 var Md = /*#__PURE__*/ Be({
 	invalid: void 0,
@@ -6658,7 +6658,7 @@ function Nd(e = !0) {
 	if (t.setValidityData === yi && !e) throw Error(Zr(28));
 	return t;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/field-register-control/useRegisterFieldControl.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/field-register-control/useRegisterFieldControl.mjs
 function Pd(e, t, n, r, i = !0, a) {
 	let { registerFieldControl: o } = Nd(), s = Mr(() => Symbol());
 	X(() => {
@@ -6686,11 +6686,11 @@ function Pd(e, t, n, r, i = !0, a) {
 		};
 	}, [o, s]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/useBaseUiId.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/useBaseUiId.mjs
 function Fd(e) {
 	return uc(e, "base-ui");
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/labelable-provider/LabelableContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/labelable-provider/LabelableContext.mjs
 J();
 var Id = /*#__PURE__*/ Be({
 	controlId: void 0,
@@ -6705,7 +6705,7 @@ var Id = /*#__PURE__*/ Be({
 function Ld() {
 	return dt(Id);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/labelable-provider/useLabelableId.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/labelable-provider/useLabelableId.mjs
 J();
 function Rd(e = {}) {
 	let { id: t, enabled: n = !0 } = e, { controlId: r, registerControlId: i, resetControlId: a } = Ld(), o = Fd(), s = Mr(() => Symbol()), c = G(!1), l = G(!1), u = Z(() => {
@@ -6741,7 +6741,7 @@ function zd(e, t, n = Object.is) {
 	for (let i = 0; i < r; i += 1) if (!n(e[i], t[i])) return !1;
 	return !0;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/itemEquality.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/itemEquality.mjs
 var Bd = (e, t) => Object.is(e, t);
 function Vd(e, t, n) {
 	return e == null || t == null ? Object.is(e, t) : n(e, t);
@@ -6770,7 +6770,7 @@ function qd(e, t, n, r, i, a) {
 function Jd(e, t, n) {
 	return e.filter((e) => !Vd(t, e, n));
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/serializeValue.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/serializeValue.mjs
 function Yd(e) {
 	if (e == null) return "";
 	if (typeof e == "string") return e;
@@ -6780,7 +6780,7 @@ function Yd(e) {
 		return String(e);
 	}
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/resolveValueLabel.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/resolveValueLabel.mjs
 J();
 function Xd(e) {
 	return typeof e == "object" && !!e && Array.isArray(e.items);
@@ -6835,7 +6835,7 @@ function nf(e, t, n) {
 function rf(e, t, n) {
 	return e.reduce((e, r, i) => (i > 0 && e.push(", "), e.push(/*#__PURE__*/ Y(_e, { children: nf(r, t, n) }, i)), e), []);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/store.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/store.mjs
 var af = {
 	id: (e) => e.id,
 	labelId: (e) => e.labelId,
@@ -6878,7 +6878,7 @@ var af = {
 	scrollDownArrowVisible: (e) => e.scrollDownArrowVisible,
 	hasScrollArrows: (e) => e.hasScrollArrows
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/form-context/FormContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/form-context/FormContext.mjs
 J();
 var of = /*#__PURE__*/ Be({
 	elementRef: { current: null },
@@ -6891,7 +6891,7 @@ var of = /*#__PURE__*/ Be({
 function sf() {
 	return dt(of);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/useValueChanged.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/useValueChanged.mjs
 J();
 function cf(e, t) {
 	let n = G(e), r = Z(t);
@@ -6912,7 +6912,7 @@ function lf(e) {
 		onPointerDown: n
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/useOpenInteractionType.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/useOpenInteractionType.mjs
 J();
 function uf(e, t) {
 	let { onClick: n, onPointerDown: r } = lf(Z((n, r) => {
@@ -6944,7 +6944,7 @@ function mf(e, t) {
 	let n = ff(e, 0, t), r = n, i = t - n, a = r <= 1, o = i <= 1;
 	return a && o ? r <= i ? 0 : t : a ? 0 : o ? t : n;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/root/SelectRoot.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/root/SelectRoot.mjs
 J();
 function hf(e) {
 	let { id: t, value: n, defaultValue: r = null, onValueChange: i, open: a, defaultOpen: o = !1, onOpenChange: s, name: c, form: l, autoComplete: u, disabled: d = !1, readOnly: f = !1, required: p = !1, modal: m = !0, actionsRef: h, inputRef: g, onOpenChangeComplete: _, items: v, multiple: y = !1, itemToStringLabel: b, itemToStringValue: x, isItemEqualToValue: S = Bd, highlightItemOnHover: C = !0, children: w } = e, { clearErrors: T } = sf(), { setDirty: E, setTouched: D, setFocused: O, validityData: k, setFilled: A, name: j, disabled: M, validation: N, validationMode: P } = Nd(), F = Rd({ id: t }), I = M || d, ee = j ?? c, [L, te] = Hr({
@@ -7218,14 +7218,14 @@ function hf(e) {
 		]
 	});
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/useRegisteredLabelId.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/useRegisteredLabelId.mjs
 function gf(e, t) {
 	let n = Fd(e);
 	return X(() => (t(n), () => {
 		t((e) => e === n ? void 0 : e);
 	}), [n, t]), n;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/labelable-provider/useLabel.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/labelable-provider/useLabel.mjs
 function _f(e = {}) {
 	let { id: t, fallbackControlId: n, native: r = !1, setLabelId: i, focusControl: a } = e, { controlId: o, setLabelId: s } = Ld(), c = gf(t, Z((e) => {
 		s(e), i?.(e);
@@ -7266,14 +7266,14 @@ function vf(e, t) {
 function yf(e) {
 	e.focus({ focusVisible: !0 });
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/resolveAriaLabelledBy.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/resolveAriaLabelledBy.mjs
 function bf(e) {
 	return e == null ? void 0 : `${e}-label`;
 }
 function xf(e, t) {
 	return e ?? t;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/label/SelectLabel.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/label/SelectLabel.mjs
 J();
 var Sf = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, ...a } = e, o = a;
@@ -7293,7 +7293,7 @@ var Sf = /*#__PURE__*/ Bt(function(e, t) {
 		stateAttributesMapping: jd
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/field-root-context/useSetFieldFocused.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/field-root-context/useSetFieldFocused.mjs
 function Cf(e, t, n) {
 	let { setFocused: r, focusOwnerRef: i } = Nd(), a = Z((t) => {
 		(t ? !e : i.current === a) && (i.current = t && a, n?.(t), r(t));
@@ -7307,7 +7307,7 @@ function Cf(e, t, n) {
 		a
 	]), a;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/getPseudoElementBounds.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/getPseudoElementBounds.mjs
 var wf = 5;
 function Tf(e, t) {
 	let n = Ef(t);
@@ -7326,7 +7326,7 @@ function Ef(e) {
 		bottom: t.bottom + f / 2
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs
 J();
 var Df = /*#__PURE__*/ Be(void 0);
 function Of(e = !1) {
@@ -7334,7 +7334,7 @@ function Of(e = !1) {
 	if (t === void 0 && !e) throw Error(Zr(16));
 	return t;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/useFocusableWhenDisabled.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/useFocusableWhenDisabled.mjs
 J();
 function kf(e) {
 	let { focusableWhenDisabled: t, disabled: n, composite: r = !1, tabIndex: i = 0, isNativeButton: a } = e, o = r && t !== !1, s = r && t === !1;
@@ -7353,7 +7353,7 @@ function kf(e) {
 		i
 	]) };
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/dispatchClickWithModifiers.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/dispatchClickWithModifiers.mjs
 function Af(e, t, { detail: n = 0, pointerType: r = "" } = {}) {
 	e.dispatchEvent(new (Ti(e)).PointerEvent("click", {
 		bubbles: !0,
@@ -7367,7 +7367,7 @@ function Af(e, t, { detail: n = 0, pointerType: r = "" } = {}) {
 		metaKey: t.metaKey
 	}));
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/use-button/useButton.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/use-button/useButton.mjs
 J();
 function jf(e = {}) {
 	let { disabled: t = !1, focusableWhenDisabled: n, tabIndex: r = 0, native: i = !0, composite: a } = e, o = G(null), s = Of(!0), c = a ?? s !== void 0, { props: l } = kf({
@@ -7427,7 +7427,7 @@ function Nf(e) {
 	return ki(e) && e.tagName === "A" && !!e.href;
 }
 var Pf = "data-popup-side";
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/trigger/SelectTrigger.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/trigger/SelectTrigger.mjs
 J();
 var Ff = 400, If = {
 	...Za,
@@ -7511,7 +7511,7 @@ var Ff = 400, If = {
 		props: ne
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/value/SelectValue.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/value/SelectValue.mjs
 J();
 var Rf = { value: () => null }, zf = /*#__PURE__*/ Bt(function(e, t) {
 	let { className: n, render: r, children: i, placeholder: a, style: o, ...s } = e, c = Td(), l = c.useState("value"), u = c.useState("items"), d = c.useState("itemToStringLabel"), f = c.useState("hasSelectedValue"), p = !f && a != null && i == null, m = c.useState("hasNullItemLabel", p), h = {
@@ -7525,7 +7525,7 @@ var Rf = { value: () => null }, zf = /*#__PURE__*/ Bt(function(e, t) {
 		stateAttributesMapping: Rf
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/icon/SelectIcon.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/icon/SelectIcon.mjs
 J();
 var Bf = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, ...a } = e;
@@ -7543,7 +7543,7 @@ var Bf = /*#__PURE__*/ Bt(function(e, t) {
 function Vf(e) {
 	return ri(19) ? e : e ? "true" : void 0;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs
 J();
 var Hf = /*#__PURE__*/ Be({
 	register: () => {},
@@ -7554,7 +7554,7 @@ var Hf = /*#__PURE__*/ Be({
 function Uf() {
 	return dt(Hf);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs
 J();
 function Wf(e) {
 	let { children: t, elementsRef: n, labelsRef: r, onMapChange: i } = e, a = Z(i), [, o] = U(0), s = Mr(Kf).current, c = Mr(Gf).current, l = G(0), u = G(!0), d = G(null), f = G(null), p = Z(() => {
@@ -7664,7 +7664,7 @@ function Yf(e) {
 function Xf(e, t) {
 	return e.nextElementSibling === t ? -1 : t.nextElementSibling === e ? 1 : e.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/hooks/useFloating.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/hooks/useFloating.mjs
 J();
 function Zf(e) {
 	let { nodeId: t, externalTree: n, rootContext: r } = e, i = r.useState("referenceElement"), a = r.useState("floatingElement"), o = r.useState("domReferenceElement"), s = r.useState("open"), c = r.useState("floatingId"), [l, u] = U(null), d = G(null), f = Xc(n), p = K(() => ({
@@ -7735,13 +7735,13 @@ function Zf(e) {
 		r
 	]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs
 J();
 var Qf = /*#__PURE__*/ Be(void 0);
 function $f() {
 	return dt(Qf)?.direction ?? "ltr";
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/floating-ui-react/middleware/arrow.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/floating-ui-react/middleware/arrow.mjs
 var ep = (e) => ({
 	name: "arrow",
 	options: e,
@@ -7779,7 +7779,7 @@ var ep = (e) => ({
 	sideX: "left",
 	sideY: "top"
 }, ip = "--available-width", ap = "--available-height", op = "--anchor-width", sp = "--anchor-height", cp = "--transform-origin";
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/useAnchorPositioning.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/useAnchorPositioning.mjs
 J();
 var lp = ip, up = ap;
 function dp(e, t, n) {
@@ -8019,7 +8019,7 @@ function mp(e, t) {
 function hp(e) {
 	return e != null && "current" in e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/positioner/SelectPositionerContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/positioner/SelectPositionerContext.mjs
 J();
 var gp = /*#__PURE__*/ Be(void 0);
 function _p() {
@@ -8027,7 +8027,7 @@ function _p() {
 	if (!e) throw Error(Zr(59));
 	return e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/InternalBackdrop.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/InternalBackdrop.mjs
 J();
 var vp = /*#__PURE__*/ Bt(function(e, t) {
 	let { cutout: n, ...r } = e, i;
@@ -8049,7 +8049,7 @@ var vp = /*#__PURE__*/ Bt(function(e, t) {
 		}
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/popup/utils.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/popup/utils.mjs
 function yp(e, t) {
 	e && Object.assign(e.style, t);
 }
@@ -8059,11 +8059,11 @@ var bp = {
 	overflowX: "hidden",
 	overflowY: "auto"
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/getDisabledMountTransitionStyles.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/getDisabledMountTransitionStyles.mjs
 function xp(e) {
 	return e === "starting" ? Lc : xi;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/usePositioner.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/usePositioner.mjs
 function Sp(e, t, { styles: n, transitionStatus: r, props: i, refs: a, hidden: o, inert: s = !1 }) {
 	let c = { ...n };
 	return s && (c.pointerEvents = "none"), Ac("div", e, {
@@ -8193,7 +8193,7 @@ function Np(e = !0, t = null) {
 		if (e) return Mp.acquire(t);
 	}, [e, t]);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/useAnchoredPopupScrollLock.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/useAnchoredPopupScrollLock.mjs
 J();
 var Pp = 20;
 function Fp(e, t, n, r) {
@@ -8211,7 +8211,7 @@ function Fp(e, t, n, r) {
 		n
 	]), Np(e && (!t || i), r);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/positioner/SelectPositioner.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/positioner/SelectPositioner.mjs
 J();
 var Ip = { position: "fixed" }, Lp = /*#__PURE__*/ Bt(function(e, t) {
 	let { anchor: n, className: r, render: i, positionMethod: a, side: o, align: s, sideOffset: c, alignOffset: l, collisionBoundary: u = "clipping-ancestors", collisionPadding: d, arrowPadding: f, sticky: p, disableAnchorTracking: m, alignItemWithTrigger: h = !0, collisionAvoidance: g = Rc, style: _, ...v } = e, y = Td(), b = Ed(), x = y.useState("open"), S = y.useState("mounted"), C = y.useState("modal"), w = y.useState("value"), T = y.useState("openMethod"), E = y.useState("positionerElement"), D = y.useState("triggerElement"), O = y.useState("isItemEqualToValue"), k = y.useState("transitionStatus"), A = G(null), j = G(null), [M, N] = U(h), P = S && M && T !== "touch";
@@ -8305,7 +8305,7 @@ var Ip = { position: "fixed" }, Lp = /*#__PURE__*/ Bt(function(e, t) {
 		});
 	}
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/toolbar/root/ToolbarRootContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/toolbar/root/ToolbarRootContext.mjs
 J();
 var Bp = /*#__PURE__*/ Be(void 0);
 function Vp(e) {
@@ -8313,7 +8313,7 @@ function Vp(e) {
 	if (t === void 0 && !e) throw Error(Zr(69));
 	return t;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/composite.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/composite/composite.mjs
 var Hp = "ArrowUp", Up = "ArrowDown", Wp = "ArrowLeft", Gp = "ArrowRight", Kp = /* @__PURE__ */ new Set([
 	Hp,
 	Up,
@@ -8368,15 +8368,15 @@ function Qp(e) {
 		scrollPaddingLeft: parseFloat(t.scrollPaddingLeft) || 0
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs
 J();
 var $p = /*#__PURE__*/ Be(void 0), em = { disableStyleElements: !1 };
 function tm() {
 	return dt($p) ?? em;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/positioner/SelectPositionerCssVars.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/positioner/SelectPositionerCssVars.mjs
 var nm = "--transform-origin";
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/popup/SelectPopup.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/popup/SelectPopup.mjs
 J();
 var rm = {
 	...Qa,
@@ -8573,7 +8573,7 @@ function dm(e) {
 		}
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/list/SelectList.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/list/SelectList.mjs
 J();
 var fm = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, ...a } = e, o = Td(), s = o.useState("multiple"), c = o.useState("readOnly"), { alignItemWithTriggerActive: l } = _p(), u = o.useState("hasScrollArrows"), d = o.useState("openMethod"), f = {
@@ -8592,7 +8592,7 @@ var fm = /*#__PURE__*/ Bt(function(e, t) {
 		props: [f, a]
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/list/useCompositeListItem.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/composite/list/useCompositeListItem.mjs
 J();
 function pm(e = {}) {
 	let { guess: t, label: n, metadata: r, textRef: i, index: a } = e, { register: o, unregister: s, subscribeMapChange: c, nextIndexRef: l } = Uf(), u = G(-1), [d, f] = U(a == null && t ? () => {
@@ -8627,7 +8627,7 @@ function pm(e = {}) {
 		index: p
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/item/SelectItemContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/item/SelectItemContext.mjs
 J();
 var mm = /*#__PURE__*/ Be(void 0);
 function hm() {
@@ -8635,7 +8635,7 @@ function hm() {
 	if (!e) throw Error(Zr(57));
 	return e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/item/SelectItem.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/item/SelectItem.mjs
 J();
 var gm = /*#__PURE__*/ Gt(/*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, value: a = null, label: o, disabled: s = !1, nativeButton: c = !1, ...l } = e, u = G(null), d = pm({
@@ -8741,7 +8741,7 @@ var gm = /*#__PURE__*/ Gt(/*#__PURE__*/ Bt(function(e, t) {
 		children: N
 	});
 }));
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/select/item-text/SelectItemText.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/select/item-text/SelectItemText.mjs
 J();
 var _m = /*#__PURE__*/ Gt(/*#__PURE__*/ Bt(function(e, t) {
 	let { index: n, textRef: r, selectedByFocus: i } = hm(), a = Td(), { render: o, className: s, style: c, ...l } = e;
@@ -8760,7 +8760,8 @@ var _m = /*#__PURE__*/ Gt(/*#__PURE__*/ Bt(function(e, t) {
 		props: l
 	});
 }));
-J(), It();
+// src/components/Select.tsx
+J();
 var vm = (e) => {
 	let { options: t } = e;
 	return /* @__PURE__ */ Y(_e, { children: t.map((e) => /* @__PURE__ */ Y(gm, {
@@ -8811,7 +8812,7 @@ var vm = (e) => {
 		})
 	});
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/labelable-provider/useAriaLabelledBy.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/labelable-provider/useAriaLabelledBy.mjs
 J();
 function bm(e, t, n, r = !0, i, a) {
 	let [o, s] = U(), c = Fd(i ? `${i}-label` : void 0), l = !!a?.trim(), u = e ?? (l ? void 0 : t) ?? o;
@@ -8836,7 +8837,7 @@ function Sm(e) {
 	let r = e.labels;
 	return r && r[0];
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/field/control/FieldControl.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/field/control/FieldControl.mjs
 J();
 var Cm = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, id: i, name: a, value: o, disabled: s = !1, onValueChange: c, defaultValue: l, autoFocus: u = !1, style: d, ...f } = e, { state: p, name: m, disabled: h, setTouched: g, setDirty: _, validityData: v, setFilled: y, validationMode: b, validation: x } = Nd(), { clearErrors: S, elementRef: C, submitCountRef: w } = sf(), T = h || s, E = m ?? a, D = {
@@ -8902,7 +8903,7 @@ var Cm = /*#__PURE__*/ Bt(function(e, t) {
 		stateAttributesMapping: jd
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/input/Input.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/input/Input.mjs
 J();
 var wm = /*#__PURE__*/ Bt(function(e, t) {
 	return /*#__PURE__*/ Y(Cm, {
@@ -8910,7 +8911,8 @@ var wm = /*#__PURE__*/ Bt(function(e, t) {
 		...e
 	});
 });
-J(), It();
+// src/components/TextInput.tsx
+J();
 var Tm = (e) => {
 	let { className: t, disabled: n = !1, onChange: r, placeholder: i, value: a } = e;
 	return /* @__PURE__ */ Y(wm, {
@@ -8925,7 +8927,7 @@ var Tm = (e) => {
 	});
 };
 // src/vacuum-scheduler-card-settings.tsx
-It();
+J();
 var Em = (e) => {
 	let t = {
 		...e,
@@ -9060,7 +9062,7 @@ function Mm(e, t) {
 	return [...a, ...o];
 }
 // src/sections/QuickClean.tsx
-It();
+J();
 var Nm = [
 	[
 		"default",
@@ -9187,7 +9189,7 @@ var Nm = [
 		]
 	});
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/root/TooltipRootContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/tooltip/root/TooltipRootContext.mjs
 J();
 var Fm = /*#__PURE__*/ Be(void 0);
 function Im(e) {
@@ -9195,7 +9197,7 @@ function Im(e) {
 	if (t === void 0 && !e) throw Error(Zr(72));
 	return t;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/store/TooltipStore.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/tooltip/store/TooltipStore.mjs
 J();
 var Lm = {
 	...Gl,
@@ -9244,7 +9246,7 @@ function Bm(e) {
 		triggerElements: e
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/root/TooltipRoot.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/tooltip/root/TooltipRoot.mjs
 J();
 var Vm = ci(function(e) {
 	let { disabled: t = !1, defaultOpen: n = !1, open: r, disableHoverablePopup: i = !1, trackCursorAxis: a = "none", actionsRef: o, onOpenChange: s, onOpenChangeComplete: c, handle: l, triggerId: u, defaultTriggerId: d = null, children: f } = e, p = wl((e, t) => new Rm({
@@ -9316,13 +9318,13 @@ function Hm({ store: e, disabled: t, trackCursorAxis: n }) {
 		popupProps: i.floating ?? xi
 	}), null;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/provider/TooltipProviderContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/tooltip/provider/TooltipProviderContext.mjs
 J();
 var Um = /*#__PURE__*/ Be(void 0);
 function Wm() {
 	return dt(Um);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/trigger/TooltipTrigger.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/tooltip/trigger/TooltipTrigger.mjs
 J();
 var Gm = "data-base-ui-tooltip-trigger";
 function Km(e) {
@@ -9416,7 +9418,7 @@ var qm = li(function(e, t) {
 		stateAttributesMapping: Xa
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/portal/TooltipPortalContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/tooltip/portal/TooltipPortalContext.mjs
 J();
 var Jm = /*#__PURE__*/ Be(void 0);
 function Ym() {
@@ -9424,7 +9426,7 @@ function Ym() {
 	if (e === void 0) throw Error(Zr(70));
 	return e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/utils/FloatingPortalLite.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/utils/FloatingPortalLite.mjs
 J();
 var Xm = /*#__PURE__*/ Bt(function(e, t) {
 	let { children: n, container: r, className: i, render: a, style: o, ...s } = e, { node: c, subtree: l } = Wc({
@@ -9435,7 +9437,7 @@ var Xm = /*#__PURE__*/ Bt(function(e, t) {
 	});
 	return !l && !c ? null : /*#__PURE__*/ Y(_e, { children: [l, c && /*#__PURE__*/ Kt(n, c)] });
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/portal/TooltipPortal.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/tooltip/portal/TooltipPortal.mjs
 J();
 var Zm = /*#__PURE__*/ Bt(function(e, t) {
 	let { keepMounted: n = !1, ...r } = e;
@@ -9447,7 +9449,7 @@ var Zm = /*#__PURE__*/ Bt(function(e, t) {
 		})
 	}) : null;
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/positioner/TooltipPositionerContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/tooltip/positioner/TooltipPositionerContext.mjs
 J();
 var Qm = /*#__PURE__*/ Be(void 0);
 function $m() {
@@ -9455,7 +9457,7 @@ function $m() {
 	if (e === void 0) throw Error(Zr(71));
 	return e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/positioner/TooltipPositioner.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/tooltip/positioner/TooltipPositioner.mjs
 J();
 var eh = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, anchor: i, positionMethod: a = "absolute", side: o = "top", align: s = "center", sideOffset: c = 0, alignOffset: l = 0, collisionBoundary: u = "clipping-ancestors", collisionPadding: d = 5, arrowPadding: f = 5, sticky: p = !1, disableAnchorTracking: m = !1, collisionAvoidance: h = zc, style: g, ..._ } = e, v = Im(), y = Ym(), b = v.useState("open"), x = v.useState("mounted"), S = v.useState("trackCursorAxis"), C = v.useState("disableHoverablePopup"), w = v.useState("floatingRootContext"), T = v.useState("instantType"), E = v.useState("transitionStatus"), D = pp({
@@ -9501,7 +9503,7 @@ var eh = /*#__PURE__*/ Bt(function(e, t) {
 		children: O
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/tooltip/popup/TooltipPopup.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/tooltip/popup/TooltipPopup.mjs
 J();
 var th = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, ...a } = e, o = Im(), { side: s, align: c } = $m(), l = o.useState("open"), u = o.useState("instantType"), d = o.useState("transitionStatus"), f = o.useState("popupProps"), p = o.useState("floatingRootContext"), m = o.useState("disabled"), h = o.useState("closeDelay");
@@ -9576,7 +9578,7 @@ var nh = Be(null), rh = ({ children: e, content: t }) => /* @__PURE__ */ Y(Vm, {
 		})]
 	});
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/root/useDialogRoot.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/root/useDialogRoot.mjs
 J();
 function ah({ store: e, parentContext: t, isDrawer: n }) {
 	let r = e.useState("open"), i = e.useState("mounted"), a = e.useState("disablePointerDismissal"), o = e.useState("modal"), s = e.useState("popupElement"), c = e.useState("floatingRootContext"), [l, u] = U(0), [d, f] = U(0), p = l === 0, m = pl(c, {
@@ -9625,7 +9627,7 @@ function ah({ store: e, parentContext: t, isDrawer: n }) {
 		nestedOpenDrawerCount: d
 	}), null;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/root/DialogRootContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/root/DialogRootContext.mjs
 J();
 var oh = /*#__PURE__*/ Be(void 0);
 function sh(e) {
@@ -9633,7 +9635,7 @@ function sh(e) {
 	if (!e && t === void 0) throw Error(Zr(27));
 	return t;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/store/DialogStore.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/store/DialogStore.mjs
 J();
 var ch = {
 	...Gl,
@@ -9685,7 +9687,7 @@ function dh(e) {
 		onOpenChangeComplete: void 0
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/root/useRenderDialogRoot.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/root/useRenderDialogRoot.mjs
 J();
 function fh(e, t) {
 	let { children: n, open: r, defaultOpen: i = !1, onOpenChange: a, onOpenChangeComplete: o, disablePointerDismissal: s = !1, modal: c = !0, actionsRef: l, handle: u, triggerId: d, defaultTriggerId: f = null } = t, p = e === "drawer", m = e === "alert-dialog", h = m ? !0 : c, g = m || s, _ = m ? "alertdialog" : "dialog", v = sh(!0), y = {
@@ -9725,11 +9727,11 @@ function fh(e, t) {
 		]
 	});
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/alert-dialog/root/AlertDialogRoot.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/alert-dialog/root/AlertDialogRoot.mjs
 function ph(e) {
 	return fh("alert-dialog", e);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/backdrop/DialogBackdrop.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/backdrop/DialogBackdrop.mjs
 J();
 var mh = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, forceRender: a = !1, ...o } = e, s = sh(), c = s.useState("open"), l = s.useState("nested"), u = s.useState("mounted");
@@ -9751,7 +9753,7 @@ var mh = /*#__PURE__*/ Bt(function(e, t) {
 		enabled: a || !l
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/close/DialogClose.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/close/DialogClose.mjs
 J();
 var hh = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, disabled: a = !1, nativeButton: o = !0, ...s } = e, c = sh(), l = c.useState("open"), { getButtonProps: u, buttonRef: d } = jf({
@@ -9771,7 +9773,7 @@ var hh = /*#__PURE__*/ Bt(function(e, t) {
 		]
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/description/DialogDescription.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/description/DialogDescription.mjs
 J();
 var gh = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, id: a, ...o } = e, s = sh(), c = Fd(a);
@@ -9780,7 +9782,7 @@ var gh = /*#__PURE__*/ Bt(function(e, t) {
 		props: [{ id: c }, o]
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/portal/DialogPortalContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/portal/DialogPortalContext.mjs
 J();
 var _h = /*#__PURE__*/ Be(void 0);
 function vh() {
@@ -9788,7 +9790,7 @@ function vh() {
 	if (e === void 0) throw Error(Zr(26));
 	return e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/popup/DialogPopupCssVars.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/popup/DialogPopupCssVars.mjs
 var yh = "--nested-dialogs", bh = "data-nested-dialog-open", xh = {
 	...Qa,
 	...za,
@@ -9796,7 +9798,7 @@ var yh = "--nested-dialogs", bh = "data-nested-dialog-open", xh = {
 		return e ? { [bh]: "" } : null;
 	}
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/popup/DialogPopup.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/popup/DialogPopup.mjs
 J();
 var Sh = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, finalFocus: a, initialFocus: o, ...s } = e, c = sh(), l = c.useState("descriptionElementId"), u = c.useState("disablePointerDismissal"), d = c.useState("floatingRootContext"), f = c.useState("popupProps"), p = c.useState("modal"), m = c.useState("mounted"), h = c.useState("nested"), g = c.useState("nestedOpenDialogCount"), _ = c.useState("open"), v = c.useState("openMethod"), y = c.useState("titleElementId"), b = c.useState("transitionStatus"), x = c.useState("role"), S = d.useState("floatingId");
@@ -9849,7 +9851,7 @@ var Sh = /*#__PURE__*/ Bt(function(e, t) {
 		children: E
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/portal/DialogPortal.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/portal/DialogPortal.mjs
 J();
 var Ch = /*#__PURE__*/ Bt(function(e, t) {
 	let { keepMounted: n = !1, ...r } = e, i = sh(), a = i.useState("mounted"), o = i.useState("modal"), s = i.useState("open");
@@ -9865,7 +9867,7 @@ var Ch = /*#__PURE__*/ Bt(function(e, t) {
 		})
 	}) : null;
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/title/DialogTitle.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/title/DialogTitle.mjs
 J();
 var wh = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, id: a, ...o } = e, s = sh(), c = Fd(a);
@@ -9874,7 +9876,7 @@ var wh = /*#__PURE__*/ Bt(function(e, t) {
 		props: [{ id: c }, o]
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/dialog/viewport/DialogViewport.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/dialog/viewport/DialogViewport.mjs
 J();
 var Th = /*#__PURE__*/ Bt(function(e, t) {
 	let { render: n, className: r, style: i, children: a, ...o } = e, s = vh(), c = sh(), l = c.useState("open"), u = c.useState("nested"), d = c.useState("transitionStatus"), f = c.useState("nestedOpenDialogCount"), p = c.useState("mounted"), m = c.useStateSetter("viewportElement");
@@ -12866,13 +12868,13 @@ var l0 = ({ busy: e, current: t, onMarkDone: n, onRemove: r, onSkip: i, passNumb
 		]
 	});
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/toggle-group/ToggleGroupContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/toggle-group/ToggleGroupContext.mjs
 J();
 var h0 = /*#__PURE__*/ Be(void 0);
 function g0() {
 	return dt(h0);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/item/useCompositeItem.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/composite/item/useCompositeItem.mjs
 J();
 function _0(e = {}) {
 	let { highlightItemOnHover: t, highlightedIndex: n, onHighlightedIndexChange: r } = Of(), { ref: i, index: a } = pm(e), o = n === a, s = G(null), c = Nr(i, s);
@@ -12893,7 +12895,7 @@ function _0(e = {}) {
 		index: a
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/item/CompositeItem.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/composite/item/CompositeItem.mjs
 function v0(e) {
 	let { render: t, className: n, style: r, state: i = xi, props: a = bi, refs: o = bi, metadata: s, stateAttributesMapping: c, tag: l = "div", ...u } = e, { compositeProps: d, compositeRef: f } = _0({ metadata: s });
 	return Ac(l, e, {
@@ -12907,7 +12909,7 @@ function v0(e) {
 		stateAttributesMapping: c
 	});
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/toggle/Toggle.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/toggle/Toggle.mjs
 J();
 var y0 = /*#__PURE__*/ Bt(function(e, t) {
 	let { className: n, defaultPressed: r = !1, disabled: i = !1, form: a, onPressedChange: o, pressed: s, render: c, type: l, value: u, nativeButton: d = !0, style: f, ...p } = e, m = Fd(u || void 0), h = g0(), g = h?.value ?? [], _ = (i || h?.disabled) ?? !1, [v, y] = Hr({
@@ -12951,7 +12953,7 @@ var y0 = /*#__PURE__*/ Bt(function(e, t) {
 		props: w
 	}) : T;
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
 J();
 function b0(e) {
 	let { loopFocus: t = !0, orientation: n = "both", grid: r, onLoop: i, direction: a, highlightedIndex: o, onHighlightedIndexChange: s, rootRef: c, enableHomeAndEndKeys: l = !1, stopEventPropagation: u, disabledIndices: d, modifierKeys: f = bi } = e, [p, m] = U(0), h = r != null, g = G(null), _ = Nr(g, c), v = G([]), y = G(!1), b = G(null), x = o ?? p, S = Z((e, t = !1) => {
@@ -13053,7 +13055,7 @@ function S0(e, t) {
 	for (let n of qp) if (!t.includes(n) && e.getModifierState(n)) return !0;
 	return !1;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs
 J();
 function C0(e) {
 	let { render: t, className: n, style: r, refs: i = bi, props: a = bi, state: o = xi, stateAttributesMapping: s, highlightedIndex: c, onHighlightedIndexChange: l, orientation: u, grid: d, loopFocus: f, onLoop: p, enableHomeAndEndKeys: m, onMapChange: h, stopEventPropagation: g = !0, rootRef: _, disabledIndices: v, modifierKeys: y, highlightItemOnHover: b = !1, tag: x = "div", ...S } = e, { props: C, highlightedIndex: w, onHighlightedIndexChange: T, elementsRef: E, onMapChange: D, relayKeyboardEvent: O } = b0({
@@ -13100,13 +13102,13 @@ function C0(e) {
 		})
 	});
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/toolbar/group/ToolbarGroupContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/toolbar/group/ToolbarGroupContext.mjs
 J();
 var w0 = /*#__PURE__*/ Be(void 0);
 function T0() {
 	return dt(w0);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs
 J();
 var E0 = /*#__PURE__*/ Bt(function(e, t) {
 	let { defaultValue: n, disabled: r = !1, loopFocus: i = !0, onValueChange: a, orientation: o = "horizontal", multiple: s = !1, value: c, className: l, render: u, style: d, ...f } = e, p = Vp(!0), m = T0(), h = n ?? bi, g = c !== void 0 || n !== void 0, _ = (p?.disabled ?? !1) || (m?.disabled ?? !1) || r, [v, y] = Hr({
@@ -13152,7 +13154,8 @@ var E0 = /*#__PURE__*/ Bt(function(e, t) {
 		})
 	});
 });
-J(), It();
+// src/components/SegmentedControl.tsx
+J();
 var D0 = (e) => {
 	let { ariaLabel: t, className: n, disabled: r = !1, multiple: i = !1, onChange: a, options: o, value: s } = e, c = Array.isArray(s) ? s : [s];
 	return /* @__PURE__ */ Y(E0, {
@@ -13285,166 +13288,169 @@ var D0 = (e) => {
 	});
 };
 // src/sections/PlanEditor.tsx
-It();
-function k0({ request: e, orderedRooms: t, notice: n, card: r, onClose: i }) {
-	let a = Gn(), { actions: o } = Er(), s = Dr((e) => e.schedulerState), c = s?.active_run, l = Dr((e) => e.loading || e.connecting), u = G(0), [d, f] = U(e.kind === "append" ? {
+J();
+var k0 = 0;
+function A0(e) {
+	return k0 += 1, {
+		draftId: `plan-step-${k0}`,
+		step: e
+	};
+}
+function j0(e) {
+	return e.map(A0);
+}
+function M0({ request: e, orderedRooms: t, notice: n, card: r, onClose: i }) {
+	let a = Gn(), { actions: o } = Er(), s = Dr((e) => e.schedulerState), c = s?.active_run, l = Dr((e) => e.loading || e.connecting), [u, d] = U(e.kind === "append" ? {
 		kind: "room-picker",
 		intent: "append"
-	} : { kind: "plan" }), [p, m] = U(e.kind === "favorite" ? {
+	} : { kind: "plan" }), [f, p] = U(e.kind === "favorite" ? {
 		name: e.original?.name ?? "",
 		previous: e.original
-	} : e.kind), h = (e) => e.map((e) => (u.current += 1, {
-		draftId: `plan-step-${u.current}`,
-		step: e
-	})), [g, _] = U(() => e.kind === "append" ? [] : h(e.steps)), [v, y] = U([]), [b, x] = U(!1), S = [...new Set(g.map((e) => e.step.room_id))], C = async (e) => {
-		let t = await o.previewPlan([...v]);
+	} : e.kind), [m, h] = U(() => e.kind === "append" ? [] : j0(e.steps)), [g, _] = U([]), [v, y] = U(!1), b = [...new Set(m.map((e) => e.step.room_id))], x = async (e) => {
+		let t = await o.previewPlan([...g]);
 		if (t.length === 0) return;
-		let n = h(t);
-		e === "plan-add" ? _((e) => [...e, ...n]) : (m(e), _(n)), y([]), f({ kind: "plan" });
-	}, w = (e) => {
-		_((n) => {
+		let n = j0(t);
+		e === "plan-add" ? h((e) => [...e, ...n]) : (p(e), h(n)), _([]), d({ kind: "plan" });
+	}, S = (e) => {
+		h((n) => {
 			let r = n.findIndex((t) => t.draftId === e);
 			if (r === -1) return n;
 			let i = n[r];
 			if (n.filter((e) => e.step.kind === "mop" && e.step.room_id === i.step.room_id).length >= 2) return n;
 			let a = t.find((e) => e.id === i.step.room_id);
 			if (!a) return n;
-			u.current += 1;
 			let o = [...n];
-			return o.splice(r + 1, 0, {
-				draftId: `plan-step-${u.current}`,
-				step: {
-					kind: "mop",
-					room_id: i.step.room_id,
-					water_volume: i.step.kind === "mop" ? i.step.water_volume : a.water_volume
-				}
-			}), o;
+			return o.splice(r + 1, 0, A0({
+				kind: "mop",
+				room_id: i.step.room_id,
+				water_volume: i.step.kind === "mop" ? i.step.water_volume : a.water_volume
+			})), o;
 		});
-	}, T = p === "custom" || p === "append" ? void 0 : p, E = T?.previous, D = T && s?.favorites?.some((e) => e.id !== E?.id && e.name.toLowerCase() === T.name.trim().toLowerCase()) ? a("Favorite already exists") : T && g.some((e) => !t.some((t) => t.id === e.step.room_id)) ? a("Remove unavailable rooms before saving.") : void 0, O = async () => {
-		let e = g.map((e) => e.step);
+	}, C = f === "custom" || f === "append" ? void 0 : f, w = C?.previous, T = C && s?.favorites?.some((e) => e.id !== w?.id && e.name.toLowerCase() === C.name.trim().toLowerCase()) ? a("Favorite already exists") : C && m.some((e) => !t.some((t) => t.id === e.step.room_id)) ? a("Remove unavailable rooms before saving.") : void 0, E = async () => {
+		let e = m.map((e) => e.step);
 		if (!l && e.length) {
-			if (T) {
-				let t = T.name.trim();
-				if (!t || D) return;
+			if (C) {
+				let t = C.name.trim();
+				if (!t || T) return;
 				await o.saveFavorite({
 					name: t,
 					steps: e,
-					...E && { previous: {
-						id: E.id,
-						revision: E.revision
+					...w && { previous: {
+						id: w.id,
+						revision: w.revision
 					} }
 				}) && i();
-			} else (p === "append" ? await o.appendSteps(e) : await o.startPlan("custom", e)) && i();
+			} else (f === "append" ? await o.appendSteps(e) : await o.startPlan("custom", e)) && i();
 		}
 	};
 	return /* @__PURE__ */ Y(_e, { children: [(() => {
-		if (d.kind === "room-picker") {
-			let e = c?.steps.map((e) => e.room_id) ?? [], r = d.intent === "plan-add" ? [.../* @__PURE__ */ new Set([...S, ...p === "append" ? e : []])] : e;
+		if (u.kind === "room-picker") {
+			let e = c?.steps.map((e) => e.room_id) ?? [], r = u.intent === "plan-add" ? [.../* @__PURE__ */ new Set([...b, ...f === "append" ? e : []])] : e;
 			return /* @__PURE__ */ Y(m0, {
 				busy: l,
 				excludedRoomIds: r,
 				notice: n,
 				rooms: t,
-				selectedRoomIds: v,
-				title: d.intent === "append" ? a("Add rooms to queue") : a("Add rooms to plan"),
+				selectedRoomIds: g,
+				title: u.intent === "append" ? a("Add rooms to queue") : a("Add rooms to plan"),
 				onBack: () => {
-					y([]), d.intent === "plan-add" ? f({ kind: "plan" }) : i();
+					_([]), u.intent === "plan-add" ? d({ kind: "plan" }) : i();
 				},
-				onReview: () => void C(d.intent),
-				onSelectedRoomIdsChange: y
+				onReview: () => void x(u.intent),
+				onSelectedRoomIdsChange: _
 			});
 		}
-		if (d.kind === "task-settings") {
-			let e = t.find((e) => e.id === d.draft.room_id), r = e?.name ?? a("Room unavailable"), i = d.draft.kind === "vacuum" ? "mop" : "vacuum", o = g.filter((e) => e.draftId !== d.draftId && e.step.room_id === d.draft.room_id && e.step.kind === i), s;
-			return e && o.length < (i === "mop" ? 2 : 1) && (s = d.otherMode ?? jm(e, i)), /* @__PURE__ */ Y(O0, {
+		if (u.kind === "task-settings") {
+			let e = t.find((e) => e.id === u.draft.room_id), r = e?.name ?? a("Room unavailable"), i = u.draft.kind === "vacuum" ? "mop" : "vacuum", o = m.filter((e) => e.draftId !== u.draftId && e.step.room_id === u.draft.room_id && e.step.kind === i), s;
+			return e && o.length < (i === "mop" ? 2 : 1) && (s = u.otherMode ?? jm(e, i)), /* @__PURE__ */ Y(O0, {
 				alternative: s,
-				draft: d.draft,
+				draft: u.draft,
 				notice: n,
 				roomName: r,
 				onApply: () => {
-					_((e) => e.map((e) => e.draftId === d.draftId ? {
+					h((e) => e.map((e) => e.draftId === u.draftId ? {
 						...e,
-						step: d.draft
-					} : e)), f({ kind: "plan" });
+						step: u.draft
+					} : e)), d({ kind: "plan" });
 				},
-				onBack: () => f({ kind: "plan" }),
-				onChange: (e) => f({
-					...d,
+				onBack: () => d({ kind: "plan" }),
+				onChange: (e) => d({
+					...u,
 					draft: e,
-					otherMode: e.kind === d.draft.kind ? d.otherMode : d.draft
+					otherMode: e.kind === u.draft.kind ? u.otherMode : u.draft
 				})
 			});
 		}
-		return d.kind === "plan" ? /* @__PURE__ */ Y(f0, {
+		return u.kind === "plan" ? /* @__PURE__ */ Y(f0, {
 			busy: l,
-			entries: g,
+			entries: m,
 			notice: n,
 			rooms: t,
-			favorite: T && {
-				name: T.name,
-				error: D,
-				onChange: (e) => m({
-					...T,
+			favorite: C && {
+				name: C.name,
+				error: T,
+				onChange: (e) => p({
+					...C,
 					name: e
 				}),
-				onDelete: E ? () => x(!0) : void 0
+				onDelete: w ? () => y(!0) : void 0
 			},
-			submitLabel: a(T ? "Save" : p === "append" ? "Add to queue" : "Start cleaning"),
-			title: a(T ? E ? "Edit favorite" : "New favorite" : p === "append" ? "Add to queue" : "Cleaning plan"),
-			onAddMopPass: w,
+			submitLabel: a(C ? "Save" : f === "append" ? "Add to queue" : "Start cleaning"),
+			title: a(C ? w ? "Edit favorite" : "New favorite" : f === "append" ? "Add to queue" : "Cleaning plan"),
+			onAddMopPass: S,
 			onAddRooms: () => {
-				y([]), f({
+				_([]), d({
 					intent: "plan-add",
 					kind: "room-picker"
 				});
 			},
 			onBack: () => {
-				p === "append" ? (y(S), f({
-					intent: p,
+				f === "append" ? (_(b), d({
+					intent: f,
 					kind: "room-picker"
 				})) : i();
 			},
-			onEdit: (e) => f({
+			onEdit: (e) => d({
 				draft: e.step,
 				draftId: e.draftId,
 				kind: "task-settings"
 			}),
-			onRemove: (e) => _((t) => t.filter((t) => t.draftId !== e)),
+			onRemove: (e) => h((t) => t.filter((t) => t.draftId !== e)),
 			onReorder: (e) => {
-				let t = new Map(g.map((e) => [e.draftId, e]));
-				_(e.flatMap((e) => {
+				let t = new Map(m.map((e) => [e.draftId, e]));
+				h(e.flatMap((e) => {
 					let n = t.get(e);
 					return n ? [n] : [];
 				}));
 			},
-			onSubmit: () => void O()
+			onSubmit: () => void E()
 		}) : null;
-	})(), E && /* @__PURE__ */ Y(Eh, {
+	})(), w && /* @__PURE__ */ Y(Eh, {
 		busy: l,
 		cancelLabel: a("Keep"),
 		confirmLabel: a("Remove"),
 		title: a("Delete favorite?"),
-		description: a("“{name}” will be removed for everyone.", { name: E.name }),
+		description: a("“{name}” will be removed for everyone.", { name: w.name }),
 		container: r,
-		open: b,
-		onOpenChange: x,
+		open: v,
+		onOpenChange: y,
 		onConfirm: async () => {
-			let e = await o.deleteFavorite(E);
-			x(!1), e && i();
+			let e = await o.deleteFavorite(w);
+			y(!1), e && i();
 		}
 	})] });
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/switch/root/SwitchRootContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/switch/root/SwitchRootContext.mjs
 J();
-var A0 = /*#__PURE__*/ Be(void 0), j0 = "data-checked", M0 = "data-unchecked", N0 = {
+var N0 = /*#__PURE__*/ Be(void 0), P0 = "data-checked", F0 = "data-unchecked", I0 = {
 	...jd,
 	checked(e) {
-		return e ? { [j0]: "" } : { [M0]: "" };
+		return e ? { [P0]: "" } : { [F0]: "" };
 	}
 };
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/switch/root/SwitchRoot.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/switch/root/SwitchRoot.mjs
 J();
-var P0 = /*#__PURE__*/ Bt(function(e, t) {
+var L0 = /*#__PURE__*/ Bt(function(e, t) {
 	let { checked: n, className: r, defaultChecked: i, "aria-labelledby": a, form: o, id: s, inputRef: c, name: l, nativeButton: u = !1, onCheckedChange: d, readOnly: f = !1, required: p = !1, disabled: m = !1, render: h, uncheckedValue: g, value: _, style: v, ...y } = e, { clearErrors: b } = sf(), { state: x, setTouched: S, setDirty: C, validityData: w, setFilled: T, validationMode: E, disabled: D, name: O, validation: k } = Nd(), { labelId: A } = Ld(), j = D || m, M = O ?? l, N = G(null), P = Nr(N, c, k.inputRef), F = G(null), I = Cf(j, F), ee = Fd(), L = Rd({ id: s }), te = u ? void 0 : L, [R, z] = Hr({
 		controlled: n,
 		default: !!i,
@@ -13533,9 +13539,9 @@ var P0 = /*#__PURE__*/ Bt(function(e, t) {
 			B,
 			(e) => k.getValidationProps(j, e)
 		],
-		stateAttributesMapping: N0
+		stateAttributesMapping: I0
 	});
-	return /*#__PURE__*/ Y(A0.Provider, {
+	return /*#__PURE__*/ Y(N0.Provider, {
 		value: ae,
 		children: [
 			oe,
@@ -13552,12 +13558,9 @@ var P0 = /*#__PURE__*/ Bt(function(e, t) {
 			})
 		]
 	});
-});
-// src/components/Switch.tsx
-J();
-var F0 = (e) => {
+}), R0 = (e) => {
 	let { ariaLabel: t, checked: n, className: r, disabled: i = !1, onChange: a } = e;
-	return /* @__PURE__ */ Y(P0, {
+	return /* @__PURE__ */ Y(L0, {
 		"aria-label": t,
 		checked: n,
 		className: ["ha-vacuum-scheduler-toggle-switch", r].filter(Boolean).join(" "),
@@ -13565,21 +13568,22 @@ var F0 = (e) => {
 		onCheckedChange: a
 	});
 };
-J(), It();
-var I0 = t0, L0 = (e) => {
+// src/sections/MopStrategySection.tsx
+J();
+var z0 = t0, B0 = (e) => {
 	let t = Gn(), { disabled: n, onChange: r, value: i } = e;
 	return /* @__PURE__ */ Y(ym, {
 		className: "ha-vacuum-scheduler-strategy-field",
 		disabled: n,
 		label: t("Execution"),
-		options: I0.map((e) => ({
+		options: z0.map((e) => ({
 			...e,
 			label: t(e.label)
 		})),
 		value: i,
 		onChange: r
 	});
-}, R0 = ({ showHeading: e = !0 }) => {
+}, V0 = ({ showHeading: e = !0 }) => {
 	let t = Gn(), { actions: n } = Er(), r = Dr((e) => e.loading), i = Dr((e) => e.schedulerState?.mop_after_vacuum_strategy ?? "per_room"), a = q((e) => {
 		n.updateMopAfterVacuumStrategy(e);
 	}, [n]);
@@ -13588,7 +13592,7 @@ var I0 = t0, L0 = (e) => {
 		children: [e ? /* @__PURE__ */ Y("div", {
 			className: "ha-vacuum-scheduler-section-head",
 			children: /* @__PURE__ */ Y("h3", { children: t("Preferences") })
-		}) : null, /* @__PURE__ */ Y(L0, {
+		}) : null, /* @__PURE__ */ Y(B0, {
 			disabled: r,
 			value: i,
 			onChange: a
@@ -13596,57 +13600,57 @@ var I0 = t0, L0 = (e) => {
 	});
 };
 // node_modules/.pnpm/@base-ui+utils@0.5.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/utils/stringifyLocale.mjs
-function z0(e) {
-	return Array.isArray(e) ? e.map((e) => z0(e)).join(",") : e == null ? "" : String(e);
+function H0(e) {
+	return Array.isArray(e) ? e.map((e) => H0(e)).join(",") : e == null ? "" : String(e);
 }
 // node_modules/.pnpm/@base-ui+utils@0.5.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/utils/formatNumber.mjs
-var B0 = /* @__PURE__ */ new Map();
-function V0(e, t) {
+var U0 = /* @__PURE__ */ new Map();
+function W0(e, t) {
 	let n = JSON.stringify({
-		locale: z0(e),
+		locale: H0(e),
 		options: t
-	}), r = B0.get(n);
+	}), r = U0.get(n);
 	if (r) return r;
 	let i = new Intl.NumberFormat(e, t);
-	return B0.set(n, i), i;
+	return U0.set(n, i), i;
 }
-function H0(e, t, n) {
-	return e == null ? "" : V0(t, n).format(e);
+function G0(e, t, n) {
+	return e == null ? "" : W0(t, n).format(e);
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/number-field/root/NumberFieldRootContext.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/number-field/root/NumberFieldRootContext.mjs
 J();
-var U0 = /*#__PURE__*/ Be(void 0);
-function W0() {
-	let e = dt(U0);
+var K0 = /*#__PURE__*/ Be(void 0);
+function q0() {
+	let e = dt(K0);
 	if (e === void 0) throw Error(Zr(43));
 	return e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/number-field/utils/stateAttributesMapping.mjs
-var G0 = {
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/number-field/utils/stateAttributesMapping.mjs
+var J0 = {
 	inputValue: () => null,
 	value: () => null,
 	...jd
-}, K0 = "零〇一二三四五六七八九", q0 = /[٠-٩۰-۹０-９]/g, J0 = /[零〇一二三四五六七八九]/g, Y0 = [
+}, Y0 = "零〇一二三四五六七八九", X0 = /[٠-٩۰-۹０-９]/g, Z0 = /[零〇一二三四五六七八九]/g, Q0 = [
 	"%",
 	"٪",
 	"％",
 	"﹪"
-], X0 = ["‰", "؉"], Z0 = /[%٪％﹪]/, Q0 = /[‰؉]/, $0 = /[%٪％﹪]/g, ev = /[‰؉]/g, tv = /[٠-٩۰-۹]/, nv = /[零〇一二三四五六七八九]/, rv = /[0-9٠-٩۰-۹０-９零〇一二三四五六七八九]/;
-function iv(e) {
-	return rv.test(e);
+], $0 = ["‰", "؉"], ev = /[%٪％﹪]/, tv = /[‰؉]/, nv = /[%٪％﹪]/g, rv = /[‰؉]/g, iv = /[٠-٩۰-۹]/, av = /[零〇一二三四五六七八九]/, ov = /[0-9٠-٩۰-۹０-９零〇一二三四五六七八九]/;
+function sv(e) {
+	return ov.test(e);
 }
-var av = [
+var cv = [
 	".",
 	",",
 	"．",
 	"，",
 	"٫",
 	"٬"
-], ov = /\p{Zs}/u, sv = /\p{Cf}/u, cv = /\p{Cf}/gu, lv = [
+], lv = /\p{Zs}/u, uv = /\p{Cf}/u, dv = /\p{Cf}/gu, fv = [
 	"+",
 	"＋",
 	"﹢"
-], uv = [
+], pv = [
 	"-",
 	"−",
 	"－",
@@ -13654,88 +13658,88 @@ var av = [
 	"–",
 	"—",
 	"﹣"
-], dv = (e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-function fv(e, t) {
+], mv = (e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function hv(e, t) {
 	let [n, r = "0"] = String(e).split("e");
 	return Number(`${n}e${Number(r) + t}`);
 }
-var pv = /[-−－‒–—﹣]/gu, mv = /[+＋﹢]/gu, hv = /[-−－‒–—﹣]/, gv = /[+＋﹢]/, _v = 11111.1;
-function vv(e, t) {
-	return V0(e, t).formatToParts(_v);
+var gv = /[-−－‒–—﹣]/gu, _v = /[+＋﹢]/gu, vv = /[-−－‒–—﹣]/, yv = /[+＋﹢]/, bv = 11111.1;
+function xv(e, t) {
+	return W0(e, t).formatToParts(bv);
 }
-function yv(e, t) {
-	let n = vv(e, t), r = {};
+function Sv(e, t) {
+	let n = xv(e, t), r = {};
 	n.forEach((e) => {
 		r[e.type] = e.value;
 	});
 	let i = ".";
-	return V0(e).formatToParts(.1).forEach((e) => {
+	return W0(e).formatToParts(.1).forEach((e) => {
 		e.type === "decimal" && (i = e.value);
 	}), {
 		...r,
 		decimal: i
 	};
 }
-function bv(e, t, n) {
-	let r = e.replace(cv, "").trim();
-	r = r.replace(pv, "-").replace(mv, "+");
+function Cv(e, t, n) {
+	let r = e.replace(dv, "").trim();
+	r = r.replace(gv, "-").replace(_v, "+");
 	let i = !1, a = (e, t) => (t === "-" && (i = !0), "");
 	r = r.replace(/([+-])\s*$/, a).replace(/^\s*([+-])/, a);
 	let o = t;
-	o === void 0 && (tv.test(r) ? o = "ar" : nv.test(r) && (o = "zh"));
-	let { group: s, decimal: c, currency: l, exponentSeparator: u } = yv(o, n), d = V0(o, n).formatToParts(1).filter((e) => e.type === "unit").map((e) => dv(e.value)), f = d.length ? new RegExp(d.join("|"), "g") : null, p = null;
-	s && (p = /\p{Zs}/u.test(s) ? /\p{Zs}/gu : s === "'" || s === "’" ? /['’]/g : new RegExp(dv(s), "g"));
+	o === void 0 && (iv.test(r) ? o = "ar" : av.test(r) && (o = "zh"));
+	let { group: s, decimal: c, currency: l, exponentSeparator: u } = Sv(o, n), d = W0(o, n).formatToParts(1).filter((e) => e.type === "unit").map((e) => mv(e.value)), f = d.length ? new RegExp(d.join("|"), "g") : null, p = null;
+	s && (p = /\p{Zs}/u.test(s) ? /\p{Zs}/gu : s === "'" || s === "’" ? /['’]/g : new RegExp(mv(s), "g"));
 	let m = [
 		[p, ""],
-		[new RegExp(dv(c), "g"), "."],
+		[new RegExp(mv(c), "g"), "."],
 		[/[．٫]/g, "."],
 		[/[，٬]/g, ""],
-		[l ? new RegExp(dv(l), "g") : null, ""],
+		[l ? new RegExp(mv(l), "g") : null, ""],
 		[f, ""],
-		[$0, ""],
-		[ev, ""],
-		[u ? new RegExp(dv(u), "g") : null, "e"],
-		[q0, (e) => String(e.charCodeAt(0) % 16)],
-		[J0, (e) => String(Math.max(K0.indexOf(e) - 1, 0))]
+		[nv, ""],
+		[rv, ""],
+		[u ? new RegExp(mv(u), "g") : null, "e"],
+		[X0, (e) => String(e.charCodeAt(0) % 16)],
+		[Z0, (e) => String(Math.max(Y0.indexOf(e) - 1, 0))]
 	].reduce((e, [t, n]) => t ? e.replace(t, n) : e, r), h = m.lastIndexOf(".");
 	if (h !== -1 && (m = `${m.slice(0, h).replace(/\./g, "")}.${m.slice(h + 1).replace(/\./g, "")}`), /^[-+]?Infinity$/i.test(r) || r.includes("∞")) return null;
-	let g = (i ? "-" : "") + m, _ = parseFloat(g), v = n?.style, y = v === "unit" && n?.unit === "percent", b = Z0.test(e) || v === "percent";
-	return Q0.test(e) ? _ = fv(_, -3) : !y && b && (_ = fv(_, -2)), Number.isFinite(_) ? _ : null;
+	let g = (i ? "-" : "") + m, _ = parseFloat(g), v = n?.style, y = v === "unit" && n?.unit === "percent", b = ev.test(e) || v === "percent";
+	return tv.test(e) ? _ = hv(_, -3) : !y && b && (_ = hv(_, -2)), Number.isFinite(_) ? _ : null;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/number-field/utils/validate.mjs
-var xv = 1e-10, Sv = 1e-10;
-function Cv(e) {
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/number-field/utils/validate.mjs
+var wv = 1e-10, Tv = 1e-10;
+function Ev(e) {
 	return e?.maximumFractionDigits != null || e?.minimumFractionDigits != null || e?.maximumSignificantDigits != null || e?.minimumSignificantDigits != null || e?.roundingIncrement != null || e?.roundingMode != null || e?.roundingPriority != null;
 }
-function wv(e, t) {
+function Dv(e, t) {
 	if (!Number.isFinite(e)) return e;
-	if (!Cv(t)) {
+	if (!Ev(t)) {
 		let t = parseFloat(e.toPrecision(15));
-		return Math.abs(t - e) <= Math.min(2 ** -52 * Math.max(1, Math.abs(e)), Sv) ? t : e;
+		return Math.abs(t - e) <= Math.min(2 ** -52 * Math.max(1, Math.abs(e)), Tv) ? t : e;
 	}
-	let n = V0("en-US", {
+	let n = W0("en-US", {
 		...t,
 		signDisplay: "auto",
 		currencySign: "standard",
 		notation: t.notation === "compact" ? "standard" : t.notation,
 		useGrouping: !1
-	}), r = n.format(e), i = bv(r, "en-US", t);
+	}), r = n.format(e), i = Cv(r, "en-US", t);
 	return i === null ? e : n.format(i) === r ? i : e;
 }
-function Tv(e, t, n, r) {
-	let i = Math.abs(n), a = Math.sign(n), o = i * xv * a, s = e - t + o;
+function Ov(e, t, n, r) {
+	let i = Math.abs(n), a = Math.sign(n), o = i * wv * a, s = e - t + o;
 	return r ? t + Math.round(s / n) * n : t + (a > 0 ? Math.floor(s / i) : Math.ceil(s / i)) * i;
 }
-function Ev(e, t, n, r, i, a, o, s, c) {
+function kv(e, t, n, r, i, a, o, s, c) {
 	if (e === null) return e;
 	let l = e;
-	if (t != null && o && t !== 0 && (l = Tv(l, s || n === -(2 ** 53 - 1) ? i : n, t, s)), c && (l = ff(l, n, r)), t == null && !Cv(a)) return l;
-	let u = wv(l, a);
+	if (t != null && o && t !== 0 && (l = Ov(l, s || n === -(2 ** 53 - 1) ? i : n, t, s)), c && (l = ff(l, n, r)), t == null && !Ev(a)) return l;
+	let u = Dv(l, a);
 	return c ? ff(u, n, r) : u;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.mjs
 J();
-var Dv = /*#__PURE__*/ Bt(function(e, t) {
+var Av = /*#__PURE__*/ Bt(function(e, t) {
 	let { id: n, min: r, max: i, smallStep: a = .1, step: o = 1, largeStep: s = 10, required: c = !1, disabled: l = !1, readOnly: u = !1, form: d, name: f, defaultValue: p = null, value: m, onValueChange: h, onValueCommitted: g, allowWheelScrub: _ = !1, snapOnStep: v = !1, allowOutOfRange: y = !1, format: b, locale: x, render: S, className: C, inputRef: w, style: T, ...E } = e, { setDirty: D, validityData: O, disabled: k, setFilled: A, name: j, state: M, validation: N } = Nd(), { clearErrors: P } = sf(), F = k || l, I = j ?? f, ee = o === "any" ? 1 : o, [L, te] = U(!1), R = r ?? -(2 ** 53 - 1), z = i ?? 2 ** 53 - 1, B = r ?? 0, ne = b?.style, re = G(null), V = Nr(w, N.inputRef), ie = Rd({ id: n }), [ae, oe] = Hr({
 		controlled: m,
 		default: p,
@@ -13747,27 +13751,27 @@ var Dv = /*#__PURE__*/ Bt(function(e, t) {
 	}, [A, ae]);
 	let ce = Zi(), le = Jr(b), ue = G(!1), de = Z((e, t) => {
 		ue.current = !1, g?.(e, t);
-	}), fe = G(!0), pe = G(null), [me, he] = U(() => H0(ae, x, b)), [ge, _e] = U("numeric"), ve = Z(() => {
-		let e = vv(x, b), t = new Set(av), n = (e) => e.forEach((e) => t.add(e)), r = e.find((e) => e.type === "decimal")?.value ?? yv(x, b).decimal;
+	}), fe = G(!0), pe = G(null), [me, he] = U(() => G0(ae, x, b)), [ge, _e] = U("numeric"), ve = Z(() => {
+		let e = xv(x, b), t = new Set(cv), n = (e) => e.forEach((e) => t.add(e)), r = e.find((e) => e.type === "decimal")?.value ?? Sv(x, b).decimal;
 		t.add(r), e.forEach((e) => {
-			e.type !== "integer" && e.type !== "fraction" && e.type !== "exponentInteger" && e.type !== "compact" && (n(Array.from(e.value)), ov.test(e.value) && t.add(" "));
+			e.type !== "integer" && e.type !== "fraction" && e.type !== "exponentInteger" && e.type !== "compact" && (n(Array.from(e.value)), lv.test(e.value) && t.add(" "));
 		});
 		let i = ne === "percent" || ne === "unit" && b?.unit === "percent", a = ne === "percent" || ne === "unit" && b?.unit === "permille";
-		return i && n(Y0), a && n(X0), n(lv), (R < 0 || y) && n(uv), t;
+		return i && n(Q0), a && n($0), n(fv), (R < 0 || y) && n(pv), t;
 	}), ye = Z((e) => e?.altKey ? a : e?.shiftKey ? s : ee), be = Z((e, t) => {
-		let n = t.event, r = t.direction, i = t.reason.startsWith("input-") || t.reason === "none", a = !y || !i, o = Ev(e, r ? ye(n) * r : void 0, R, z, B, le.current, v, n?.altKey ?? !1, a), s = o !== ae || i && (e !== ae || fe.current === !1);
+		let n = t.event, r = t.direction, i = t.reason.startsWith("input-") || t.reason === "none", a = !y || !i, o = kv(e, r ? ye(n) * r : void 0, R, z, B, le.current, v, n?.altKey ?? !1, a), s = o !== ae || i && (e !== ae || fe.current === !1);
 		if (s) {
 			if (h?.(o, t), t.isCanceled) return !1;
 			oe(o), D(o !== O.initialValue), ue.current = !0;
 		}
-		return pe.current = o, fe.current && he(H0(o, x, b)), ce(), s;
+		return pe.current = o, fe.current && he(G0(o, x, b)), ce(), s;
 	}), xe = Z((e, { direction: t, currentValue: n, event: r, reason: i }) => {
 		let a = n ?? se.current, o = r;
 		return typeof a == "number" ? be(a + e * t, $(i, o, void 0, { direction: t })) : be(0, $(i, o));
 	});
 	X(function() {
 		if (!fe.current) return;
-		let e = H0(ae, x, b);
+		let e = G0(ae, x, b);
 		e !== me && he(e);
 	}), X(function() {
 		if (!fa) return;
@@ -13872,9 +13876,9 @@ var Dv = /*#__PURE__*/ Bt(function(e, t) {
 		ref: t,
 		state: Ce,
 		props: E,
-		stateAttributesMapping: G0
+		stateAttributesMapping: J0
 	});
-	return /*#__PURE__*/ Y(U0.Provider, {
+	return /*#__PURE__*/ Y(K0.Provider, {
 		value: we,
 		children: [Te, /*#__PURE__*/ Y("input", {
 			...N.getValidationProps(F, {
@@ -13905,17 +13909,17 @@ var Dv = /*#__PURE__*/ Bt(function(e, t) {
 		})]
 	});
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/number-field/group/NumberFieldGroup.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/number-field/group/NumberFieldGroup.mjs
 J();
-var Ov = /*#__PURE__*/ Bt(function(e, t) {
-	let { render: n, className: r, style: i, ...a } = e, { state: o } = W0();
+var jv = /*#__PURE__*/ Bt(function(e, t) {
+	let { render: n, className: r, style: i, ...a } = e, { state: o } = q0();
 	return Ac("div", e, {
 		ref: t,
 		state: o,
 		props: [{ role: "group" }, a],
-		stateAttributesMapping: G0
+		stateAttributesMapping: J0
 	});
-}), kv = 0, Av = class e extends ia {
+}), Mv = 0, Nv = class e extends ia {
 	static create() {
 		return new e();
 	}
@@ -13925,21 +13929,21 @@ var Ov = /*#__PURE__*/ Bt(function(e, t) {
 		}, e);
 	}
 	clear = () => {
-		this.currentId !== kv && (clearInterval(this.currentId), this.currentId = kv);
+		this.currentId !== Mv && (clearInterval(this.currentId), this.currentId = Mv);
 	};
 };
-function jv() {
-	let e = Mr(Av.create).current;
+function Pv() {
+	let e = Mr(Nv.create).current;
 	return Qi(e.disposeEffect), e;
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/internals/usePressAndHold.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/internals/usePressAndHold.mjs
 J();
-var Mv = 60, Nv = 400, Pv = 8, Fv = 50, Iv = 3;
-function Lv(e) {
+var Fv = 60, Iv = 400, Lv = 8, Rv = 50, zv = 3;
+function Bv(e) {
 	return e === "touch" || e === "pen";
 }
-function Rv(e) {
-	let { disabled: t, tick: n, onStop: r, tickDelay: i = Mv, startDelay: a = Nv, scrollDistance: o = Pv, elementRef: s } = e, c = aa(), l = jv(), u = aa(), d = G(!1), f = G(0), p = G({
+function Vv(e) {
+	let { disabled: t, tick: n, onStop: r, tickDelay: i = Fv, startDelay: a = Iv, scrollDistance: o = Lv, elementRef: s } = e, c = aa(), l = Pv(), u = aa(), d = G(!1), f = G(0), p = G({
 		x: 0,
 		y: 0
 	}), m = G(!1), h = G(!1), g = G(""), _ = G(yi), v = G(yi), y = Z(() => {
@@ -13977,22 +13981,22 @@ function Rv(e) {
 				e.defaultPrevented || e.button || t || (g.current = e.pointerType, h.current = !1, d.current = !0, p.current = {
 					x: e.clientX,
 					y: e.clientY
-				}, Lv(e.pointerType) ? u.start(Fv, () => {
+				}, Bv(e.pointerType) ? u.start(Rv, () => {
 					let t = f.current;
-					f.current = 0, d.current && t < Iv ? (b(e.nativeEvent), h.current = !0) : (h.current = !1, y());
+					f.current = 0, d.current && t < zv ? (b(e.nativeEvent), h.current = !0) : (h.current = !1, y());
 				}) : (e.preventDefault(), b(e.nativeEvent)));
 			},
 			onPointerUp(e) {
-				Lv(e.pointerType) && (d.current = !1);
+				Bv(e.pointerType) && (d.current = !1);
 			},
 			onPointerMove(e) {
-				if (t || !Lv(e.pointerType) || !d.current) return;
+				if (t || !Bv(e.pointerType) || !d.current) return;
 				f.current += 1;
 				let { x: n, y: r } = p.current, i = n - e.clientX, a = r - e.clientY;
 				i ** 2 + a ** 2 > o ** 2 && y();
 			},
 			onMouseEnter(e) {
-				e.defaultPrevented || t || !d.current || m.current || Lv(g.current) || b(e.nativeEvent);
+				e.defaultPrevented || t || !d.current || m.current || Bv(g.current) || b(e.nativeEvent);
 			},
 			onMouseLeave() {
 				m.current || y();
@@ -14001,29 +14005,29 @@ function Rv(e) {
 				m.current || y();
 			}
 		},
-		shouldSkipClick: Z((e) => e.defaultPrevented ? !0 : Lv(g.current) ? h.current : e.detail !== 0)
+		shouldSkipClick: Z((e) => e.defaultPrevented ? !0 : Bv(g.current) ? h.current : e.detail !== 0)
 	};
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/number-field/root/useNumberFieldStepperButton.mjs
-var zv = {
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/number-field/root/useNumberFieldStepperButton.mjs
+var Hv = {
 	WebkitUserSelect: "none",
 	userSelect: "none"
 };
-function Bv(e, t, n) {
-	let { render: r, className: i, disabled: a = !1, nativeButton: o = !0, style: s, ...c } = e, { allowInputSyncRef: l, formatOptionsRef: u, getStepAmount: d, id: f, incrementValue: p, inputRef: m, focusInput: h, maxWithDefault: g, minWithDefault: _, setValue: v, state: y, valueRef: b, locale: x, lastChangedValueRef: S, onValueCommitted: C } = W0(), { disabled: w, readOnly: T, value: E, inputValue: D } = y, O = a || w || E != null && (n ? E >= g : E <= _), k = n ? Co : wo;
+function Uv(e, t, n) {
+	let { render: r, className: i, disabled: a = !1, nativeButton: o = !0, style: s, ...c } = e, { allowInputSyncRef: l, formatOptionsRef: u, getStepAmount: d, id: f, incrementValue: p, inputRef: m, focusInput: h, maxWithDefault: g, minWithDefault: _, setValue: v, state: y, valueRef: b, locale: x, lastChangedValueRef: S, onValueCommitted: C } = q0(), { disabled: w, readOnly: T, value: E, inputValue: D } = y, O = a || w || E != null && (n ? E >= g : E <= _), k = n ? Co : wo;
 	function A(e) {
 		let t = !l.current;
 		if (l.current = !0, !t) {
 			S.current = b.current;
 			return;
 		}
-		let n = bv(D, x, u.current);
+		let n = Cv(D, x, u.current);
 		if (n !== null) {
 			let t = $(k, e);
 			v(n, t), t.isCanceled || (b.current = n);
 		}
 	}
-	let { pointerHandlers: j, shouldSkipClick: M } = Rv({
+	let { pointerHandlers: j, shouldSkipClick: M } = Vv({
 		disabled: O || T,
 		elementRef: m,
 		tick(e) {
@@ -14043,7 +14047,7 @@ function Bv(e, t, n) {
 		"aria-label": n ? "Increase" : "Decrease",
 		"aria-controls": f,
 		tabIndex: -1,
-		style: zv,
+		style: Hv,
 		...j,
 		onClick(e) {
 			let t = O || T;
@@ -14059,7 +14063,7 @@ function Bv(e, t, n) {
 			a !== i && C(a, ho(k, e.nativeEvent));
 		},
 		onPointerDown(e) {
-			e.defaultPrevented || T || e.button || O || (A(e.nativeEvent), S.current = null, Lv(e.pointerType) || h(), j.onPointerDown(e));
+			e.defaultPrevented || T || e.button || O || (A(e.nativeEvent), S.current = null, Bv(e.pointerType) || h(), j.onPointerDown(e));
 		}
 	}, { getButtonProps: P, buttonRef: F } = jf({
 		disabled: O || T,
@@ -14077,22 +14081,22 @@ function Bv(e, t, n) {
 			c,
 			P
 		],
-		stateAttributesMapping: G0
+		stateAttributesMapping: J0
 	});
 }
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/number-field/increment/NumberFieldIncrement.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/number-field/increment/NumberFieldIncrement.mjs
 J();
-var Vv = /*#__PURE__*/ Bt(function(e, t) {
-	return Bv(e, t, !0);
+var Wv = /*#__PURE__*/ Bt(function(e, t) {
+	return Uv(e, t, !0);
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/number-field/decrement/NumberFieldDecrement.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/number-field/decrement/NumberFieldDecrement.mjs
 J();
-var Hv = /*#__PURE__*/ Bt(function(e, t) {
-	return Bv(e, t, !1);
+var Gv = /*#__PURE__*/ Bt(function(e, t) {
+	return Uv(e, t, !1);
 });
-// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@_b63ec943279d1e69b9f82e76a3d245eb/node_modules/@base-ui/react/number-field/input/NumberFieldInput.mjs
+// node_modules/.pnpm/@base-ui+react@1.9.0_@preact+compat@18.3.2_preact@11.3.0__@preact+compat@18.3.2_preact@11.3.0__@types+react@19.3.3/node_modules/@base-ui/react/number-field/input/NumberFieldInput.mjs
 J();
-var Uv = /* @__PURE__ */ new Set([
+var Kv = /* @__PURE__ */ new Set([
 	"Backspace",
 	"Delete",
 	"ArrowLeft",
@@ -14100,8 +14104,8 @@ var Uv = /* @__PURE__ */ new Set([
 	"Tab",
 	"Enter",
 	"Escape"
-]), Wv = /*#__PURE__*/ Bt(function(e, t) {
-	let { render: n, className: r, style: i, ...a } = e, { allowInputSyncRef: o, formatOptionsRef: s, getAllowedNonNumericKeys: c, getStepAmount: l, id: u, incrementValue: d, inputMode: f, max: p, min: m, name: h, nameProp: g, setValue: _, state: v, setInputValue: y, locale: b, inputRef: x, onValueCommitted: S, lastChangedValueRef: C, hasPendingCommitRef: w, valueRef: T } = W0(), { disabled: E, readOnly: D, required: O, value: k, inputValue: A } = v, { clearErrors: j } = sf(), { validationMode: M, setTouched: N, invalid: P, shouldValidateOnChange: F, validation: I } = Nd(), { labelId: ee } = Ld(), L = Cf(E, x), te = G(!1), R = G(null);
+]), qv = /*#__PURE__*/ Bt(function(e, t) {
+	let { render: n, className: r, style: i, ...a } = e, { allowInputSyncRef: o, formatOptionsRef: s, getAllowedNonNumericKeys: c, getStepAmount: l, id: u, incrementValue: d, inputMode: f, max: p, min: m, name: h, nameProp: g, setValue: _, state: v, setInputValue: y, locale: b, inputRef: x, onValueCommitted: S, lastChangedValueRef: C, hasPendingCommitRef: w, valueRef: T } = q0(), { disabled: E, readOnly: D, required: O, value: k, inputValue: A } = v, { clearErrors: j } = sf(), { validationMode: M, setTouched: N, invalid: P, shouldValidateOnChange: F, validation: I } = Nd(), { labelId: ee } = Ld(), L = Cf(E, x), te = G(!1), R = G(null);
 	return Pd(x, u, k, void 0, !E, g), X(() => {
 		if (R.current != null) {
 			let e = R.current;
@@ -14140,10 +14144,10 @@ var Uv = /* @__PURE__ */ new Set([
 						M === "onBlur" && I.commit(null), (t || n || k !== null) && S(null, ho(Eo, e.nativeEvent));
 						return;
 					}
-					let r = s.current, i = bv(A, b, r);
+					let r = s.current, i = Cv(A, b, r);
 					if (i === null) return;
-					let a = Cv(r), c;
-					c = !t && !a ? k : a ? wv(i, r) : i;
+					let a = Ev(r), c;
+					c = !t && !a ? k : a ? Dv(i, r) : i;
 					let l = ho(Do, e.nativeEvent), u = k !== c, d = t || u || n, f = c;
 					if (u) {
 						let t = $(Do, e.nativeEvent);
@@ -14154,7 +14158,7 @@ var Uv = /* @__PURE__ */ new Set([
 						f = C.current, f === k && (te.current = !1);
 					}
 					M === "onBlur" && I.commit(f), d && S(f, l);
-					let p = H0(f, b, r);
+					let p = G0(f, b, r);
 					A !== p && y(p);
 				},
 				onChange(e) {
@@ -14166,17 +14170,17 @@ var Uv = /* @__PURE__ */ new Set([
 						return;
 					}
 					let n = c();
-					if (!Array.from(t).every((e) => iv(e) || hv.test(e) || n.has(e) || sv.test(e))) return;
-					let r = bv(t, b, s.current);
+					if (!Array.from(t).every((e) => sv(e) || vv.test(e) || n.has(e) || uv.test(e))) return;
+					let r = Cv(t, b, s.current);
 					y(t), r !== null && _(r, $(To, e.nativeEvent));
 				},
 				onKeyDown(e) {
 					if (e.defaultPrevented || D || E) return;
-					let t = e.nativeEvent, n = !o.current, r = c(), i = r.has(e.key), { decimal: a, currency: u, percentSign: f } = yv(b, s.current), h = e.currentTarget.selectionStart, g = e.currentTarget.selectionEnd, v = h === 0 && g === A.length, y = (e) => h != null && g != null && e >= h && e < g;
-					[[hv, pv], [gv, mv]].forEach(([t, n]) => {
+					let t = e.nativeEvent, n = !o.current, r = c(), i = r.has(e.key), { decimal: a, currency: u, percentSign: f } = Sv(b, s.current), h = e.currentTarget.selectionStart, g = e.currentTarget.selectionEnd, v = h === 0 && g === A.length, y = (e) => h != null && g != null && e >= h && e < g;
+					[[vv, gv], [yv, _v]].forEach(([t, n]) => {
 						if (t.test(e.key) && Array.from(r).some((e) => t.test(e))) {
 							let e = A.search(n), t = e !== -1 && y(e);
-							i = !(hv.test(A) || gv.test(A)) || v || t;
+							i = !(vv.test(A) || yv.test(A)) || v || t;
 						}
 					}), [
 						a,
@@ -14188,11 +14192,11 @@ var Uv = /* @__PURE__ */ new Set([
 							i = e === -1 || v || n;
 						}
 					});
-					let x = Uv.has(e.key), w = e.key === "ArrowUp" || e.key === "ArrowDown";
-					if (e.which === 229 || e.altKey && !w || e.ctrlKey || e.metaKey || i || iv(e.key) || x) return;
+					let x = Kv.has(e.key), w = e.key === "ArrowUp" || e.key === "ArrowDown";
+					if (e.which === 229 || e.altKey && !w || e.ctrlKey || e.metaKey || i || sv(e.key) || x) return;
 					let O = null;
 					if (e.key === "Home" && m != null ? O = m : e.key === "End" && p != null && (O = p), e.key.length > 1 && !w && O === null) return;
-					let k = n ? bv(A, b, s.current) : null, j = l(e);
+					let k = n ? Cv(A, b, s.current) : null, j = l(e);
 					e.preventDefault(), e.stopPropagation();
 					let M = ho(Mo, t), N = !1;
 					(w || O !== null) && (o.current = !0), w ? (n || (C.current = T.current), N = d(j, {
@@ -14211,22 +14215,23 @@ var Uv = /* @__PURE__ */ new Set([
 						return;
 					}
 					e.preventDefault();
-					let n = e.currentTarget, r = n.selectionStart, i = n.selectionEnd, a = A.slice(0, r) + t + A.slice(i), c = bv(a, b, s.current);
+					let n = e.currentTarget, r = n.selectionStart, i = n.selectionEnd, a = A.slice(0, r) + t + A.slice(i), c = Cv(a, b, s.current);
 					c !== null && (o.current = !1, R.current = r + t.length, _(c, $(Oo, e.nativeEvent)), y(a));
 				}
 			},
 			a,
 			(e) => I.getValidationProps(E, e)
 		],
-		stateAttributesMapping: G0
+		stateAttributesMapping: J0
 	});
 });
-J(), It();
-var Gv = (e) => {
+// src/components/NumberStepper.tsx
+J();
+var Jv = (e) => {
 	let { ariaLabel: t, className: n, decrementLabel: r, disabled: i = !1, incrementLabel: a, max: o, min: s, onChange: c, step: l = 1, value: u } = e, [d, f] = U(), p = q((e) => {
 		f(void 0), e !== null && e !== u && c(e);
 	}, [c, u]);
-	return /* @__PURE__ */ Y(Dv, {
+	return /* @__PURE__ */ Y(Av, {
 		className: "ha-vacuum-scheduler-number-stepper-root",
 		disabled: i,
 		max: o,
@@ -14235,20 +14240,20 @@ var Gv = (e) => {
 		value: d === void 0 ? u : d,
 		onValueChange: f,
 		onValueCommitted: p,
-		children: /* @__PURE__ */ Y(Ov, {
+		children: /* @__PURE__ */ Y(jv, {
 			className: n,
 			children: [
 				/* @__PURE__ */ Y(rh, {
 					content: r,
-					children: /* @__PURE__ */ Y(Hv, {
+					children: /* @__PURE__ */ Y(Gv, {
 						"aria-label": r,
 						children: /* @__PURE__ */ Y("ha-icon", { icon: "mdi:minus" })
 					})
 				}),
-				/* @__PURE__ */ Y(Wv, { "aria-label": t }),
+				/* @__PURE__ */ Y(qv, { "aria-label": t }),
 				/* @__PURE__ */ Y(rh, {
 					content: a,
-					children: /* @__PURE__ */ Y(Vv, {
+					children: /* @__PURE__ */ Y(Wv, {
 						"aria-label": a,
 						children: /* @__PURE__ */ Y("ha-icon", { icon: "mdi:plus" })
 					})
@@ -14256,7 +14261,7 @@ var Gv = (e) => {
 			]
 		})
 	});
-}, Kv = [{
+}, Yv = [{
 	content: 1,
 	title: "1 mop pass",
 	value: "1"
@@ -14264,13 +14269,13 @@ var Gv = (e) => {
 	content: 2,
 	title: "2 mop passes",
 	value: "2"
-}], qv = {
+}], Xv = {
 	1: 1,
 	2: 2
-}, Jv = {
+}, Zv = {
 	1: "1",
 	2: "2"
-}, Yv = (e) => {
+}, Qv = (e) => {
 	let t = Gn(), { room: n, loading: r = !1, onUpdateRoom: i, onUpdateRoomValue: a } = e;
 	return /* @__PURE__ */ Y("article", {
 		className: "ha-vacuum-scheduler-room-settings",
@@ -14297,7 +14302,7 @@ var Gv = (e) => {
 					}), /* @__PURE__ */ Y("div", {
 						className: "ha-vacuum-scheduler-room-schedule-control",
 						children: [
-							/* @__PURE__ */ Y(F0, {
+							/* @__PURE__ */ Y(R0, {
 								ariaLabel: `${n.name} · ${t("automatic schedule")}`,
 								checked: n.enabled,
 								className: "ha-vacuum-scheduler-room-enabled-switch",
@@ -14310,7 +14315,7 @@ var Gv = (e) => {
 								className: "ha-vacuum-scheduler-control-label",
 								children: t("Every")
 							}),
-							/* @__PURE__ */ Y(Gv, {
+							/* @__PURE__ */ Y(Jv, {
 								ariaLabel: `${n.name} · ${t("frequency days")}`,
 								className: "ha-vacuum-scheduler-frequency-stepper",
 								decrementLabel: t("Decrease days"),
@@ -14414,13 +14419,13 @@ var Gv = (e) => {
 					}), /* @__PURE__ */ Y(D0, {
 						ariaLabel: `${n.name} · ${t("mop passes")}`,
 						disabled: r || n.cleaning_mode === "vacuum",
-						options: Kv.map((e) => ({
+						options: Yv.map((e) => ({
 							...e,
 							title: e.title && t(e.title)
 						})),
-						value: Jv[n.mop_passes],
+						value: Zv[n.mop_passes],
 						onChange: (e) => {
-							Array.isArray(e) || i(n, { mop_passes: qv[e] });
+							Array.isArray(e) || i(n, { mop_passes: Xv[e] });
 						}
 					})]
 				}),
@@ -14436,8 +14441,8 @@ var Gv = (e) => {
 	});
 };
 // src/sections/ScheduleSection.tsx
-It();
-var Xv = ({ item: e, busy: t, onToggleDay: n, onToggleEnabled: r, onTimeChange: i, onRemove: a, onFocusSelect: o }) => {
+J();
+var $v = ({ item: e, busy: t, onToggleDay: n, onToggleEnabled: r, onTimeChange: i, onRemove: a, onFocusSelect: o }) => {
 	let s = Gn(), { attributes: c, listeners: l, setActivatorNodeRef: u, setNodeRef: d, transform: f, transition: p } = H1({ id: e.id }), m = e.days, [h, g] = U(), _ = (t) => {
 		let n = n0(e.time, t);
 		return {
@@ -14476,7 +14481,7 @@ var Xv = ({ item: e, busy: t, onToggleDay: n, onToggleEnabled: r, onTimeChange: 
 				"aria-label": `${s("Reorder schedule")} ${e.time}`,
 				children: /* @__PURE__ */ Y("ha-icon", { icon: "mdi:drag" })
 			}),
-			/* @__PURE__ */ Y(F0, {
+			/* @__PURE__ */ Y(R0, {
 				ariaLabel: s("Schedule enabled"),
 				className: "ha-vacuum-scheduler-schedule-enabled",
 				disabled: t,
@@ -14535,7 +14540,7 @@ var Xv = ({ item: e, busy: t, onToggleDay: n, onToggleEnabled: r, onTimeChange: 
 			})
 		]
 	});
-}, Zv = ({ showHeading: e = !0 }) => {
+}, ey = ({ showHeading: e = !0 }) => {
 	let t = Gn(), { actions: n } = Er(), r = Dr((e) => e.schedulerState?.schedule ?? []), i = Dr((e) => e.loading), a = ({ active: e, over: t }) => {
 		!i && t && e.id !== t.id && n.schedule.reorderSchedule(String(e.id), String(t.id));
 	}, o = q((e, t) => {
@@ -14577,7 +14582,7 @@ var Xv = ({ item: e, busy: t, onToggleDay: n, onToggleEnabled: r, onTimeChange: 
 					children: /* @__PURE__ */ Y("ul", {
 						className: "ha-vacuum-scheduler-schedule-rows",
 						"aria-label": t("Schedule entries"),
-						children: r.map((e) => /* @__PURE__ */ Y(Xv, {
+						children: r.map((e) => /* @__PURE__ */ Y($v, {
 							item: e,
 							busy: i,
 							onToggleDay: o,
@@ -14593,8 +14598,8 @@ var Xv = ({ item: e, busy: t, onToggleDay: n, onToggleEnabled: r, onTimeChange: 
 	});
 };
 // src/sections/CleaningPlanSettingsView.tsx
-It();
-var Qv = ({ busy: e, position: t, room: n }) => {
+J();
+var ty = ({ busy: e, position: t, room: n }) => {
 	let r = Gn(), { attributes: i, listeners: a, setActivatorNodeRef: o, setNodeRef: s, transform: c, transition: l } = H1({
 		disabled: e,
 		id: n.id
@@ -14621,7 +14626,7 @@ var Qv = ({ busy: e, position: t, room: n }) => {
 			children: /* @__PURE__ */ Y("strong", { children: n.name })
 		})]
 	});
-}, $v = ({ initialTab: e = "rooms", notice: t, onBack: n, onEditFavorite: r }) => {
+}, ny = ({ initialTab: e = "rooms", notice: t, onBack: n, onEditFavorite: r }) => {
 	let i = Gn(), { actions: a } = Er(), o = Dr((e) => e.schedulerState), s = Dr((e) => e.loading), [c, l] = U(e), [u, d] = U(!1), f = Am(o?.rooms ?? [], o?.room_order ?? []), p = f.map((e) => e.id);
 	return u ? /* @__PURE__ */ Y("div", {
 		className: "ha-vacuum-scheduler-view-frame",
@@ -14647,7 +14652,7 @@ var Qv = ({ busy: e, position: t, room: n }) => {
 						children: /* @__PURE__ */ Y("ul", {
 							"aria-label": i("Room display order"),
 							className: "ha-vacuum-scheduler-timeline-list",
-							children: f.map((e, t) => /* @__PURE__ */ Y(Qv, {
+							children: f.map((e, t) => /* @__PURE__ */ Y(ty, {
 								busy: s,
 								position: t + 1,
 								room: e
@@ -14721,7 +14726,7 @@ var Qv = ({ busy: e, position: t, room: n }) => {
 						children: f.length === 0 ? /* @__PURE__ */ Y("div", {
 							className: "ha-vacuum-scheduler-empty ha-vacuum-scheduler-section-empty",
 							children: [/* @__PURE__ */ Y("ha-icon", { icon: "mdi:home-search" }), /* @__PURE__ */ Y("strong", { children: i("No rooms configured") })]
-						}) : f.map((e) => /* @__PURE__ */ Y(Yv, {
+						}) : f.map((e) => /* @__PURE__ */ Y(Qv, {
 							onMarkRoomClean: () => void a.markRoomClean(e),
 							loading: s,
 							room: e,
@@ -14729,19 +14734,19 @@ var Qv = ({ busy: e, position: t, room: n }) => {
 							onUpdateRoomValue: (e, t, n) => void a.updateRoomValue(e, t, n)
 						}, e.id))
 					})
-				}) : c === "schedule" ? /* @__PURE__ */ Y(Zv, { showHeading: !1 }) : /* @__PURE__ */ Y("div", {
+				}) : c === "schedule" ? /* @__PURE__ */ Y(ey, { showHeading: !1 }) : /* @__PURE__ */ Y("div", {
 					className: "ha-vacuum-scheduler-settings-preferences",
 					children: [
 						/* @__PURE__ */ Y("div", {
 							className: "ha-vacuum-scheduler-preference-row",
-							children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("strong", { children: i("Automation") }), /* @__PURE__ */ Y("span", { children: i("Run enabled schedules automatically") })] }), /* @__PURE__ */ Y(F0, {
+							children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("strong", { children: i("Automation") }), /* @__PURE__ */ Y("span", { children: i("Run enabled schedules automatically") })] }), /* @__PURE__ */ Y(R0, {
 								ariaLabel: i("Automatic cleaning"),
 								checked: o?.enabled ?? !1,
 								disabled: s,
 								onChange: (e) => void a.updateGlobal({ enabled: e })
 							})]
 						}),
-						/* @__PURE__ */ Y(R0, { showHeading: !1 }),
+						/* @__PURE__ */ Y(V0, { showHeading: !1 }),
 						o?.favorites?.map((e) => /* @__PURE__ */ Y("div", {
 							className: "ha-vacuum-scheduler-preference-row",
 							children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("strong", { children: e.name }), /* @__PURE__ */ Y("span", { children: i("Shared favorite") })] }), /* @__PURE__ */ Y("button", {
@@ -14758,7 +14763,7 @@ var Qv = ({ busy: e, position: t, room: n }) => {
 			]
 		})]
 	});
-}, ey = {
+}, ry = {
 	Battery: "mdi:battery",
 	Dock: "mdi:ev-station",
 	Fan: "mdi:fan",
@@ -14768,7 +14773,7 @@ var Qv = ({ busy: e, position: t, room: n }) => {
 	State: "mdi:information-outline",
 	Water: "mdi:water",
 	Error: "mdi:alert-circle"
-}, ty = ({ showHeading: e = !0 }) => {
+}, iy = ({ showHeading: e = !0 }) => {
 	let t = Gn(), n = c0(Dr((e) => e.schedulerState));
 	return /* @__PURE__ */ Y("section", { children: [e ? /* @__PURE__ */ Y("div", {
 		className: "ha-vacuum-scheduler-section-head",
@@ -14779,13 +14784,14 @@ var Qv = ({ busy: e, position: t, room: n }) => {
 			className: "ha-vacuum-scheduler-status-chip",
 			children: [/* @__PURE__ */ Y("div", {
 				className: "ha-vacuum-scheduler-status-chip-label",
-				children: [/* @__PURE__ */ Y("ha-icon", { icon: ey[e] ?? "mdi:circle-small" }), /* @__PURE__ */ Y("strong", { children: t(e) })]
+				children: [/* @__PURE__ */ Y("ha-icon", { icon: ry[e] ?? "mdi:circle-small" }), /* @__PURE__ */ Y("strong", { children: t(e) })]
 			}), /* @__PURE__ */ Y("span", { children: t(n) })]
 		}, e))
 	})] });
 };
-J(), It();
-function ny(e) {
+// src/sections/VacuumSchedulerCardContent.tsx
+J();
+function ay(e) {
 	let t = e?.trim();
 	return t && ![
 		"unknown",
@@ -14793,7 +14799,7 @@ function ny(e) {
 		"no error"
 	].includes(t.toLowerCase()) ? t : void 0;
 }
-function ry(e) {
+function oy(e) {
 	switch (e.status) {
 		case "waiting_for_charge": return "Waiting for full charge";
 		case "paused":
@@ -14804,34 +14810,28 @@ function ry(e) {
 		case "running": return e.current_step_id ? "Cleaning" : e.steps.some((e) => e.status === "pending") ? "Preparing next" : "Finishing";
 	}
 }
-var iy = ({ config: e }) => {
-	let t = Gn(), { actions: n } = Er(), r = Dr((e) => e.config), i = Dr((e) => e.schedulerState), a = Dr((e) => e.loading || e.connecting), o = Dr((e) => e.errorMessage ?? e.connectionError), s = K(() => e === void 0 ? r : ce(e), [e, r]), [c, l] = U(null), [u, d] = U({ kind: "main" }), f = dt(Rn), [p, m] = U("default"), [h, g] = U([]), [_, v] = U(!1), [y, b] = U(), x = i?.scheduler_id ?? s.selected_scheduler_id ?? "default";
-	lt(() => {
-		d({ kind: "main" }), v(!1), b(void 0);
-	}, [x]);
-	let S = Am(i?.rooms ?? [], i?.room_order ?? []), C = new Set(i?.due_room_ids ?? []), w = S.filter((e) => e.due || C.has(e.id)), T = i?.active_run ?? null, E = T?.status === "waiting_for_charge", D = i?.vacuum_status?.battery_level ? `${i.vacuum_status.battery_level}%` : t("battery unknown"), O = ny(i?.vacuum_status?.error), k = (E && O?.toLowerCase() === "low battery" ? void 0 : O) ?? ny(i?.last_error), A = ny(o) ?? k, j = A !== void 0 && y !== A;
-	W(() => {
-		A || b(void 0);
-	}, [A]);
-	let M = i?.vacuum_status?.state, N = [t(j ? "Needs attention" : T ? ry(T) : M ?? "Ready"), D].join(" · "), P = i?.enabled ? i.next_scheduled ? new Intl.DateTimeFormat(f, {
+var sy = ({ config: e }) => {
+	let t = Gn(), { actions: n } = Er(), r = Dr((e) => e.config), i = Dr((e) => e.schedulerState), a = Dr((e) => e.loading || e.connecting), o = Dr((e) => e.errorMessage ?? e.connectionError), s = K(() => e === void 0 ? r : ce(e), [e, r]), [c, l] = U(null), [u, d] = U({ kind: "main" }), f = dt(Rn), [p, m] = U("default"), [h, g] = U([]), [_, v] = U(!1), [y, b] = U(), x = i?.scheduler_id ?? s.selected_scheduler_id ?? "default", [S, C] = U(x);
+	S !== x && (C(x), d({ kind: "main" }), v(!1), b(void 0), g([]), m("default"));
+	let w = Am(i?.rooms ?? [], i?.room_order ?? []), T = new Set(i?.due_room_ids ?? []), E = w.filter((e) => e.due || T.has(e.id)), D = i?.active_run ?? null, O = D?.run_id, [k, A] = U(O);
+	k !== O && (A(O), v(!1), g([]), m("default"));
+	let j = D?.status === "waiting_for_charge", M = i?.vacuum_status?.battery_level ? `${i.vacuum_status.battery_level}%` : t("battery unknown"), N = ay(i?.vacuum_status?.error), P = (j && N?.toLowerCase() === "low battery" ? void 0 : N) ?? ay(i?.last_error), F = ay(o) ?? P, [I, ee] = U(F);
+	I !== F && (ee(F), F || b(void 0));
+	let L = F !== void 0 && y !== F, te = i?.vacuum_status?.state, R = [t(L ? "Needs attention" : D ? oy(D) : te ?? "Ready"), M].join(" · "), z = i?.enabled ? i.next_scheduled ? new Intl.DateTimeFormat(f, {
 		day: "numeric",
 		hour: "2-digit",
 		minute: "2-digit",
 		month: "short"
-	}).format(new Date(i.next_scheduled)) : t("Not scheduled") : t("Automation off"), F = i?.dismissed_today;
-	lt(() => {
-		v(!1), g([]), m("default");
-	}, [T?.run_id, x]);
-	let I = j ? /* @__PURE__ */ Y(Dh, {
-		active: T !== null,
-		message: T && k === A ? `${t(A)}. ${t("The queue remains unchanged.")}` : t(A),
-		title: t(k === A ? "Vacuum needs attention" : i ? "Action failed" : "Scheduler unavailable"),
+	}).format(new Date(i.next_scheduled)) : t("Not scheduled") : t("Automation off"), B = i?.dismissed_today, ne = L ? /* @__PURE__ */ Y(Dh, {
+		active: D !== null,
+		message: D && P === F ? `${t(F)}. ${t("The queue remains unchanged.")}` : t(F),
+		title: t(P === F ? "Vacuum needs attention" : i ? "Action failed" : "Scheduler unavailable"),
 		onDismiss: () => {
-			o && n.dismissError(), b(A);
+			o && n.dismissError(), b(F);
 		},
-		onResume: T && k === A && !a && T.available_actions.includes("resume") ? () => void n.resumeActiveRun() : void 0,
-		onSendHome: !a && T?.available_actions.includes("home") ? () => void n.sendVacuumHome() : void 0
-	}) : null, ee = (e, t, n = !1) => d({
+		onResume: D && P === F && !a && D.available_actions.includes("resume") ? () => void n.resumeActiveRun() : void 0,
+		onSendHome: !a && D?.available_actions.includes("home") ? () => void n.sendVacuumHome() : void 0
+	}) : null, re = (e, t, n = !1) => d({
 		kind: "editor",
 		request: {
 			kind: "favorite",
@@ -14852,11 +14852,11 @@ var iy = ({ config: e }) => {
 				/* @__PURE__ */ Y(ih, {
 					onOpenSettings: () => d({ kind: "settings" }),
 					onOpenStatus: () => d({ kind: "status" }),
-					subtitle: N,
+					subtitle: R,
 					title: s.title ?? t("Vacuum Scheduler")
 				}),
-				I,
-				T ? /* @__PURE__ */ Y(u0, {
+				ne,
+				D ? /* @__PURE__ */ Y(u0, {
 					onAddRooms: () => d({
 						kind: "editor",
 						request: { kind: "append" }
@@ -14864,14 +14864,14 @@ var iy = ({ config: e }) => {
 					onCancel: () => v(!0)
 				}) : /* @__PURE__ */ Y(Pm, {
 					state: i,
-					rooms: S,
-					dueRooms: w,
+					rooms: w,
+					dueRooms: E,
 					selected: h,
 					mode: p,
 					busy: a,
 					onSelect: g,
 					onMode: m,
-					onFavorite: ee,
+					onFavorite: re,
 					onEdit: (e) => d({
 						kind: "editor",
 						request: {
@@ -14880,14 +14880,14 @@ var iy = ({ config: e }) => {
 						}
 					})
 				}, x),
-				T === null ? /* @__PURE__ */ Y("div", {
+				D === null ? /* @__PURE__ */ Y("div", {
 					className: "ha-vacuum-scheduler-next-cleanup",
-					children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("span", { children: t("Next cleanup") }), /* @__PURE__ */ Y("strong", { children: P })] }), i.enabled && i.next_scheduled && w.length > 0 ? /* @__PURE__ */ Y("button", {
+					children: [/* @__PURE__ */ Y("div", { children: [/* @__PURE__ */ Y("span", { children: t("Next cleanup") }), /* @__PURE__ */ Y("strong", { children: z })] }), i.enabled && i.next_scheduled && E.length > 0 ? /* @__PURE__ */ Y("button", {
 						className: "ha-vacuum-scheduler-action-button",
-						disabled: a || F,
+						disabled: a || B,
 						type: "button",
 						onClick: () => void n.dismissToday(),
-						children: t(F ? "Skipped today" : "Skip today")
+						children: t(B ? "Skipped today" : "Skip today")
 					}) : null]
 				}) : null
 			] }) : /* @__PURE__ */ Y(_e, { children: [
@@ -14897,7 +14897,7 @@ var iy = ({ config: e }) => {
 					subtitle: t("Scheduler unavailable"),
 					title: s.title ?? t("Vacuum Scheduler")
 				}),
-				I,
+				ne,
 				/* @__PURE__ */ Y("div", {
 					className: "ha-vacuum-scheduler-empty",
 					children: t(a ? "Loading" : "Vacuum Scheduler is not configured.")
@@ -14910,21 +14910,21 @@ var iy = ({ config: e }) => {
 						title: t("Vacuum status")
 					}), /* @__PURE__ */ Y("div", {
 						className: "ha-vacuum-scheduler-view-scroll",
-						children: [I, /* @__PURE__ */ Y(ty, { showHeading: !1 })]
+						children: [ne, /* @__PURE__ */ Y(iy, { showHeading: !1 })]
 					})]
 				});
-				if (u.kind === "settings") return /* @__PURE__ */ Y($v, {
+				if (u.kind === "settings") return /* @__PURE__ */ Y(ny, {
 					initialTab: u.preferences ? "preferences" : "rooms",
-					onEditFavorite: (e) => ee(e.steps, e, !0),
-					notice: I,
+					onEditFavorite: (e) => re(e.steps, e, !0),
+					notice: ne,
 					onBack: () => d({ kind: "main" })
 				});
 				if (u.kind === "editor") {
 					let { request: e } = u;
-					return /* @__PURE__ */ Y(k0, {
+					return /* @__PURE__ */ Y(M0, {
 						request: e,
-						orderedRooms: S,
-						notice: I,
+						orderedRooms: w,
+						notice: ne,
 						card: c,
 						onClose: () => d(e.kind === "favorite" && e.fromSettings ? {
 							kind: "settings",
@@ -14948,29 +14948,30 @@ var iy = ({ config: e }) => {
 			onOpenChange: v
 		})]
 	});
-}, ay = p({
+}, cy = /* @__PURE__ */ new WeakMap(), ly = p({
 	assertConfig: de,
 	styles: qn,
 	styleId: "vacuum-scheduler-card",
 	disconnected: (e) => {
-		e.__reactRoot?.unmount(), e.__vacuumSchedulerStore?.dispose(), delete e.__reactRoot, delete e.__vacuumSchedulerBackend, delete e.__vacuumSchedulerCardConfig, delete e.__vacuumSchedulerStore;
+		let t = cy.get(e);
+		t?.root?.unmount(), t?.store?.dispose(), cy.delete(e);
 	},
 	render: (e, t) => {
-		let n = ce(t.config), r = t.hass ?? {};
-		!e.__vacuumSchedulerBackend || n.selected_scheduler_id !== e.__vacuumSchedulerCardConfig?.selected_scheduler_id ? (e.__vacuumSchedulerStore?.dispose(), e.__vacuumSchedulerBackend = new mr(r, n), e.__vacuumSchedulerStore = wr(e.__vacuumSchedulerBackend)) : e.__vacuumSchedulerBackend.updateHass(r), e.__vacuumSchedulerCardConfig = n;
-		let i = e.querySelector(":scope > div");
-		i || (i = document.createElement("div"), e.appendChild(i)), e.__reactRoot ||= Kn(i), e.__reactRoot.render(/* @__PURE__ */ Y(Rn.Provider, {
+		let n = ce(t.config), r = t.hass ?? {}, i = cy.get(e);
+		i || (i = {}, cy.set(e, i)), !i.backend || !i.store || n.selected_scheduler_id !== i.config?.selected_scheduler_id ? (i.store?.dispose(), i.backend = new mr(r, n), i.store = wr(i.backend)) : i.backend.updateHass(r), i.config = n;
+		let a = e.querySelector(":scope > div");
+		a || (a = document.createElement("div"), e.appendChild(a)), i.root || (i.root = Kn(a)), i.root.render(/* @__PURE__ */ Y(Rn.Provider, {
 			value: zn(t.hass),
 			children: /* @__PURE__ */ Y("ha-card", {
 				"data-layout-id": "card-shell",
 				children: /* @__PURE__ */ Y(Tr, {
-					store: e.__vacuumSchedulerStore,
-					children: /* @__PURE__ */ Y(iy, { config: n }, n.selected_scheduler_id)
+					store: i.store,
+					children: /* @__PURE__ */ Y(sy, { config: n }, n.selected_scheduler_id)
 				})
 			})
 		}));
 	}
-}), oy = class extends ay {
+}), uy = class extends ly {
 	static getConfigElement() {
 		return customElements.get("vacuum-scheduler-card-editor") || customElements.define(Om, km), document.createElement(Om);
 	}
@@ -14986,11 +14987,11 @@ var iy = ({ config: e }) => {
 			min_columns: 6
 		};
 	}
-}, sy = {
+}, dy = {
 	description: "Vacuum Scheduler room cadence and Valetudo run control card.",
 	documentationURL: "https://github.com/tarik02/ha-vacuum-scheduler-integration",
 	name: "Vacuum Scheduler Card",
 	type: se
 };
-u(se, oy), d(sy);
+u(se, uy), d(dy);
 export { se as CARD_TAG_NAME, oe as CARD_TYPE };

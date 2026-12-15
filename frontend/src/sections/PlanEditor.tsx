@@ -1,5 +1,4 @@
-import type { ReactNode } from 'react';
-import { useState, useRef } from 'preact/hooks';
+import { useState, type ReactNode } from 'react';
 import { useTranslate } from '../i18n';
 import { roomStep } from '../cleaning-plan';
 import type { CleaningFavorite, VacuumSchedulerPlanStep, VacuumSchedulerRoom } from '../domain';
@@ -48,6 +47,17 @@ interface PlanEditorProps {
   onClose: () => void;
 }
 
+let nextDraftId = 0;
+
+function createDraftEntry(step: VacuumSchedulerPlanStep): CleaningPlanDraftEntry {
+  nextDraftId += 1;
+  return { draftId: `plan-step-${nextDraftId}`, step };
+}
+
+function createDraftEntries(steps: readonly VacuumSchedulerPlanStep[]): CleaningPlanDraftEntry[] {
+  return steps.map(createDraftEntry);
+}
+
 export function PlanEditor({
   request,
   orderedRooms,
@@ -60,7 +70,6 @@ export function PlanEditor({
   const schedulerState = useVacuumSchedulerCardStoreSelector((state) => state.schedulerState);
   const activeRun = schedulerState?.active_run;
   const loading = useVacuumSchedulerCardStoreSelector((state) => state.loading || state.connecting);
-  const draftIdRef = useRef(0);
   const [view, setView] = useState<CleaningPlanView>(
     request.kind === 'append' ? { kind: 'room-picker', intent: 'append' } : { kind: 'plan' },
   );
@@ -69,11 +78,6 @@ export function PlanEditor({
       ? { name: request.original?.name ?? '', previous: request.original }
       : request.kind,
   );
-  const createDraftEntries = (steps: readonly VacuumSchedulerPlanStep[]) =>
-    steps.map((step) => {
-      draftIdRef.current += 1;
-      return { draftId: `plan-step-${draftIdRef.current}`, step };
-    });
 
   const [planEntries, setPlanEntries] = useState<CleaningPlanDraftEntry[]>(() =>
     request.kind === 'append' ? [] : createDraftEntries(request.steps),
@@ -115,16 +119,16 @@ export function PlanEditor({
       if (!room) {
         return current;
       }
-      draftIdRef.current += 1;
       const next = [...current];
-      next.splice(entryIndex + 1, 0, {
-        draftId: `plan-step-${draftIdRef.current}`,
-        step: {
+      next.splice(
+        entryIndex + 1,
+        0,
+        createDraftEntry({
           kind: 'mop',
           room_id: entry.step.room_id,
           water_volume: entry.step.kind === 'mop' ? entry.step.water_volume : room.water_volume,
-        },
-      });
+        }),
+      );
       return next;
     });
   };

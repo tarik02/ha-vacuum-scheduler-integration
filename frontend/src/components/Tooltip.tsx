@@ -1,9 +1,9 @@
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
-import * as React from 'react';
+import { createContext, useContext, type ReactElement } from 'react';
 
-export const TooltipContainer = React.createContext<HTMLElement | null>(null);
+export const TooltipContainer = createContext<HTMLElement | null>(null);
 interface TooltipProps {
-  readonly children: React.ReactElement;
+  readonly children: ReactElement;
   readonly content: string;
 }
 
@@ -11,7 +11,7 @@ const Tooltip = ({ children, content }: TooltipProps) => (
   <BaseTooltip.Root>
     <BaseTooltip.Trigger render={children} />
 
-    <BaseTooltip.Portal container={React.useContext(TooltipContainer)}>
+    <BaseTooltip.Portal container={useContext(TooltipContainer)}>
       <BaseTooltip.Positioner className="ha-vacuum-scheduler-ui-tooltip-positioner" sideOffset={6}>
         <BaseTooltip.Popup className="ha-vacuum-scheduler-ui-tooltip">{content}</BaseTooltip.Popup>
       </BaseTooltip.Positioner>

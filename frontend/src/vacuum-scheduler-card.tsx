@@ -24,61 +24,63 @@ import {
 
 import VacuumSchedulerCardContent from './sections/VacuumSchedulerCardContent';
 
-declare global {
-  interface HTMLElement {
-    __reactRoot?: Root;
-    __vacuumSchedulerBackend?: HomeAssistantSchedulerBackend;
-    __vacuumSchedulerCardConfig?: NormalizedVacuumSchedulerCardConfig;
-    __vacuumSchedulerStore?: VacuumSchedulerCardStore;
-  }
+type Root = ReturnType<typeof createRoot>;
+
+interface CardRuntimeState {
+  root?: Root;
+  backend?: HomeAssistantSchedulerBackend;
+  config?: NormalizedVacuumSchedulerCardConfig;
+  store?: VacuumSchedulerCardStore;
 }
 
-type Root = ReturnType<typeof createRoot>;
+const cardRuntimeStates = new WeakMap<HTMLElement, CardRuntimeState>();
 
 const BaseVacuumSchedulerCard = createHomeAssistantCardElement<VacuumSchedulerCardConfig>({
   assertConfig: assertVacuumSchedulerCardConfig,
   styles: cardStyles,
   styleId: 'vacuum-scheduler-card',
   disconnected: (element) => {
-    element.__reactRoot?.unmount();
-    element.__vacuumSchedulerStore?.dispose();
-    delete element.__reactRoot;
-    delete element.__vacuumSchedulerBackend;
-    delete element.__vacuumSchedulerCardConfig;
-    delete element.__vacuumSchedulerStore;
+    const runtime = cardRuntimeStates.get(element);
+    runtime?.root?.unmount();
+    runtime?.store?.dispose();
+    cardRuntimeStates.delete(element);
   },
   render: (element, props) => {
     const config = normalizeVacuumSchedulerCardConfig(props.config);
     const hass = (props.hass as HomeAssistantWithConnection | undefined) ?? {};
-    if (
-      !element.__vacuumSchedulerBackend ||
-      config.selected_scheduler_id !== element.__vacuumSchedulerCardConfig?.selected_scheduler_id
-    ) {
-      element.__vacuumSchedulerStore?.dispose();
-      element.__vacuumSchedulerBackend = new HomeAssistantSchedulerBackend(hass, config);
-      element.__vacuumSchedulerStore = createVacuumSchedulerCardStore(
-        element.__vacuumSchedulerBackend,
-      );
-    } else {
-      element.__vacuumSchedulerBackend.updateHass(hass);
+    let runtime = cardRuntimeStates.get(element);
+    if (!runtime) {
+      runtime = {};
+      cardRuntimeStates.set(element, runtime);
     }
-    element.__vacuumSchedulerCardConfig = config;
+    if (
+      !runtime.backend ||
+      !runtime.store ||
+      config.selected_scheduler_id !== runtime.config?.selected_scheduler_id
+    ) {
+      runtime.store?.dispose();
+      runtime.backend = new HomeAssistantSchedulerBackend(hass, config);
+      runtime.store = createVacuumSchedulerCardStore(runtime.backend);
+    } else {
+      runtime.backend.updateHass(hass);
+    }
+    runtime.config = config;
     let container = element.querySelector(':scope > div') as HTMLElement | null;
     if (!container) {
       container = document.createElement('div');
       element.appendChild(container);
     }
 
-    if (!element.__reactRoot) {
-      element.__reactRoot = createRoot(container);
+    if (!runtime.root) {
+      runtime.root = createRoot(container);
     }
 
-    element.__reactRoot.render(
+    runtime.root.render(
       <Language.Provider
         value={cardLanguage(props.hass as HomeAssistantWithConnection | undefined)}
       >
         <ha-card data-layout-id="card-shell">
-          <VacuumSchedulerCardStoreProvider store={element.__vacuumSchedulerStore!}>
+          <VacuumSchedulerCardStoreProvider store={runtime.store}>
             <VacuumSchedulerCardContent key={config.selected_scheduler_id} config={config} />
           </VacuumSchedulerCardStoreProvider>
         </ha-card>

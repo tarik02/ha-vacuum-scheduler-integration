@@ -1,6 +1,5 @@
 import { useTranslate } from '../i18n';
-import type { ReactNode } from 'react';
-import { useState } from 'preact/hooks';
+import { useState, type ReactNode } from 'react';
 import { SortableList } from '../components/SortableList';
 import type { DragEndEvent } from '@dnd-kit/core';
 import {

@@ -1,6 +1,5 @@
 import { NumberField } from '@base-ui/react/number-field';
-import * as React from 'react';
-import { useCallback, useState } from 'preact/hooks';
+import { useCallback, useState } from 'react';
 
 import Tooltip from './Tooltip';
 

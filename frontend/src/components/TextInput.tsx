@@ -1,6 +1,5 @@
 import { Input as BaseInput } from '@base-ui/react/input';
-import * as React from 'react';
-import { useCallback } from 'preact/hooks';
+import { useCallback } from 'react';
 
 interface TextInputProps {
   readonly className?: string;

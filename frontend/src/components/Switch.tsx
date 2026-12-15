@@ -1,5 +1,4 @@
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
-import * as React from 'react';
 
 interface SwitchProps {
   readonly ariaLabel: string;

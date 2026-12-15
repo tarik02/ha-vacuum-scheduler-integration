@@ -1,6 +1,5 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
-import * as React from 'react';
-import { useCallback } from 'preact/hooks';
+import { useCallback } from 'react';
 
 export interface SelectOption<Value extends string> {
   readonly label: string;

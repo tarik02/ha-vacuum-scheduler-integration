@@ -1,7 +1,6 @@
-import { useContext, type ReactNode } from 'react';
+import { useContext, useMemo, useState, type ReactNode } from 'react';
 import { Language, useTranslate } from '../i18n';
 import QuickClean, { type QuickMode } from './QuickClean';
-import { useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
 
 import { TooltipContainer } from '../components/Tooltip';
 import CardHeader from '../components/CardHeader';
@@ -85,12 +84,15 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
   const [dismissedError, setDismissedError] = useState<string | undefined>();
   const schedulerKey =
     schedulerState?.scheduler_id ?? normalizedConfig.selected_scheduler_id ?? 'default';
-
-  useLayoutEffect(() => {
+  const [prevSchedulerKey, setPrevSchedulerKey] = useState(schedulerKey);
+  if (prevSchedulerKey !== schedulerKey) {
+    setPrevSchedulerKey(schedulerKey);
     setView({ kind: 'main' });
     setCancelConfirmationOpen(false);
     setDismissedError(undefined);
-  }, [schedulerKey]);
+    setQuickRooms([]);
+    setMode('default');
+  }
 
   const orderedRooms = orderVacuumSchedulerRooms(
     schedulerState?.rooms ?? [],
@@ -99,6 +101,14 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
   const dueIds = new Set(schedulerState?.due_room_ids ?? []);
   const dueRooms = orderedRooms.filter((room) => room.due || dueIds.has(room.id));
   const activeRun = schedulerState?.active_run ?? null;
+  const activeRunId = activeRun?.run_id;
+  const [prevRunId, setPrevRunId] = useState(activeRunId);
+  if (prevRunId !== activeRunId) {
+    setPrevRunId(activeRunId);
+    setCancelConfirmationOpen(false);
+    setQuickRooms([]);
+    setMode('default');
+  }
   const waitingForCharge = activeRun?.status === 'waiting_for_charge';
   const batteryLabel = schedulerState?.vacuum_status?.battery_level
     ? `${schedulerState.vacuum_status.battery_level}%`
@@ -108,10 +118,14 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
   const activeError =
     (retryingLowBattery ? undefined : vacuumError) ?? visibleIssue(schedulerState?.last_error);
   const visibleError = visibleIssue(errorMessage) ?? activeError;
+  const [prevVisibleError, setPrevVisibleError] = useState(visibleError);
+  if (prevVisibleError !== visibleError) {
+    setPrevVisibleError(visibleError);
+    if (!visibleError) {
+      setDismissedError(undefined);
+    }
+  }
   const errorVisible = visibleError !== undefined && dismissedError !== visibleError;
-  useEffect(() => {
-    if (!visibleError) setDismissedError(undefined);
-  }, [visibleError]);
   const vacuumState = schedulerState?.vacuum_status?.state;
   const statusLabel = errorVisible
     ? 'Needs attention'
@@ -130,12 +144,6 @@ const VacuumSchedulerCardContent = ({ config }: VacuumSchedulerCardContentProps)
       : t('Not scheduled')
     : t('Automation off');
   const scheduleSkippedToday = schedulerState?.dismissed_today;
-
-  useLayoutEffect(() => {
-    setCancelConfirmationOpen(false);
-    setQuickRooms([]);
-    setMode('default');
-  }, [activeRun?.run_id, schedulerKey]);
   const notice: ReactNode = errorVisible ? (
     <InlineErrorNotice
       active={activeRun !== null}

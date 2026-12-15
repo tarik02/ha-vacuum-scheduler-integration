@@ -22,17 +22,14 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "@mdi/js": "^7.4.47",
-    "custom-card-helpers": "^2.2.1",
-    "date-fns": "^4.4.0",
     "preact": "^11.3.0",
     "react": "npm:@preact/compat@^18.3.2",
     "react-dom": "npm:@preact/compat@^18.3.2",
     "use-sync-external-store": "^1.7.0",
-    "valibot": "^1.6.0",
-    "vite-plus": "^1.10.0"
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
+    "@mdi/js": "^7.4.47",
     "@playwright/test": "^1.66.0",
     "@prefresh/vite": "^4.0.2",
     "@storybook/addon-docs": "^11.0.5",
@@ -41,12 +38,14 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/use-sync-external-store": "^1.7.0",
+    "custom-card-helpers": "^2.2.1",
     "jsdom": "^31.2.0",
     "mrmime": "^2.0.1",
     "rimraf": "^6.1.4",
     "storybook": "^11.0.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
+    "vite-plus": "^1.10.0",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.29.0"

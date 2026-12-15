@@ -1,5 +1,5 @@
 import { useTranslate } from './i18n';
-import { useCallback, useMemo, useEffect, useState } from 'preact/hooks';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CARD_TYPE,
   normalizeVacuumSchedulerCardConfig,

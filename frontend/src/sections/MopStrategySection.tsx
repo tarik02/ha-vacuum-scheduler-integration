@@ -1,6 +1,5 @@
 import { useTranslate } from '../i18n';
-import * as React from 'react';
-import { useCallback } from 'preact/hooks';
+import { useCallback } from 'react';
 
 import Select, { type SelectOption } from '../components/Select';
 import { MOP_AFTER_VACUUM_STRATEGY_OPTIONS } from '../vacuum-scheduler-card-view-helpers';

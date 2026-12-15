@@ -1,10 +1,9 @@
 import { Toggle } from '@base-ui/react/toggle';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
-import * as React from 'react';
-import { useCallback } from 'preact/hooks';
+import { useCallback, type ReactNode } from 'react';
 
 export interface SegmentedControlOption<Value extends string> {
-  readonly content: React.ReactNode;
+  readonly content: ReactNode;
   readonly title?: string;
   readonly value: Value;
 }

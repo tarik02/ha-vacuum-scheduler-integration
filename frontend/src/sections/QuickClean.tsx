@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useState } from 'react';
 import { createVacuumSchedulerPlan } from '../cleaning-plan';
 import type {
   CleaningFavorite,

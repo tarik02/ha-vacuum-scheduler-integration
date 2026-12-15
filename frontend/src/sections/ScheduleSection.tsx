@@ -1,6 +1,5 @@
 import { useTranslate } from '../i18n';
-import type { FocusEvent } from 'react';
-import { useCallback, useState } from 'preact/hooks';
+import { useCallback, useState, type FocusEvent } from 'react';
 import { SortableList } from '../components/SortableList';
 import type { DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
