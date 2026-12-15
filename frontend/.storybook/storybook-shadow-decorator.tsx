@@ -2,7 +2,7 @@ import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Decorator } from '@storybook/preact-vite';
 import type { ReactNode } from 'react';
-import cardStyles from '../src/styles.css?raw';
+import cardStyles from '../src/styles.css?inline';
 import storyShellStyles from '../stories/support/story-shell.css?raw';
 
 const shadowScopeClass = 'story-scope';
