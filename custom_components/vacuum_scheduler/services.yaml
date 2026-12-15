@@ -1,0 +1,47 @@
+clean_due_rooms:
+  fields:
+    scheduler_id:
+      selector:
+        text:
+    dry_run:
+      selector:
+        boolean:
+clean_rooms:
+  fields:
+    scheduler_id:
+      selector:
+        text:
+    room_ids:
+      required: true
+      selector:
+        object:
+    dry_run:
+      selector:
+        boolean:
+dismiss_today:
+  fields:
+    scheduler_id:
+      selector:
+        text:
+mark_room_clean:
+  fields:
+    scheduler_id:
+      selector:
+        text:
+    room_ids:
+      required: true
+      selector:
+        object:
+update_room_config:
+  fields:
+    scheduler_id:
+      selector:
+        text:
+    room_id:
+      required: true
+      selector:
+        text:
+    config:
+      required: true
+      selector:
+        object:

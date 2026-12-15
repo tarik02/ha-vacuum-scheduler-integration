@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14"
+      - name: Package integration
+        run: |
+          python scripts/bump_version "$GITHUB_REF_NAME"
+          cd custom_components/vacuum_scheduler
+          zip -r ../../vacuum-scheduler.zip . -x '*/__pycache__/*' '*.pyc'
+      - name: Attach integration to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" vacuum-scheduler.zip --clobber

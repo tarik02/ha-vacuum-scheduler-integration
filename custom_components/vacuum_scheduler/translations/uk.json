@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Планувальник прибирання",
+        "data": {
+          "name": "Назва",
+          "vacuum_entity": "Робот-пилосос",
+          "mqtt_prefix": "Префікс MQTT Valetudo"
+        }
+      }
+    },
+    "error": {
+      "valetudo_required": "Виберіть пилосос Valetudo, який Home Assistant виявив через MQTT."
+    },
+    "abort": {
+      "already_configured": "Для цього пилососа вже налаштовано планувальник."
+    }
+  }
+}
